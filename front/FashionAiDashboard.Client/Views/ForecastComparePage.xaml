@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:conv="clr-namespace:FashionAiDashboard.Client.Converters"
+             x:Class="FashionAiDashboard.Client.Views.ForecastComparePage"
+             Title="예측대조"
+             BackgroundColor="{StaticResource Bg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+
+            <Label Text="예측대조" Style="{StaticResource PageTitleStyle}" />
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                <Border Grid.Column="0" Style="{StaticResource ChartCardStyle}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="검증 기간" Style="{StaticResource CaptionStyle}" />
+                        <Label Text="{Binding ValidationPeriodText}" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource ChartCardStyle}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="평균 오차율 (MAPE)" Style="{StaticResource CaptionStyle}" />
+                        <Label Text="{Binding MapeText}" Style="{StaticResource StatValueStyle}" TextColor="{StaticResource Accent}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource ChartCardStyle}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="목표 정확도 대비 달성률" Style="{StaticResource CaptionStyle}" />
+                        <Label Text="{Binding AchievementRateText}" Style="{StaticResource StatValueStyle}" TextColor="{StaticResource TextPrimary}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Picker Grid.Column="0" Title="기간" ItemsSource="{Binding PeriodOptions}" SelectedItem="{Binding SelectedPeriod}" HorizontalOptions="Fill" />
+                <Picker Grid.Column="1" Title="카테고리" ItemsSource="{Binding CategoryOptions}" SelectedItem="{Binding SelectedCategory}" HorizontalOptions="Fill" />
+            </Grid>
+
+            <Label Text="예측-실측 추이 [POWERBI 들어갈 자리]" Style="{StaticResource SectionTitleStyle}" />
+            <HorizontalStackLayout Spacing="8">
+                <BoxView WidthRequest="16" HeightRequest="3" Color="{StaticResource Accent}" VerticalOptions="Center" />
+                <Label Text="실측 (실선)" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                <BoxView WidthRequest="16" HeightRequest="3" Color="{StaticResource BorderDefault}" VerticalOptions="Center" Margin="16,0,0,0" />
+                <Label Text="예측 (점선)" FontSize="12" TextColor="{StaticResource TextMuted}" />
+            </HorizontalStackLayout>
+            <Border Style="{StaticResource ChartCardStyle}" Padding="0">
+                <GraphicsView x:Name="ForecastChartView" HeightRequest="220" />
+            </Border>
+
+            <Label Text="카테고리별 오차율 [POWERBI 들어갈 자리]" Style="{StaticResource SectionTitleStyle}" />
+            <Border Style="{StaticResource ChartCardStyle}" Padding="20">
+                <GraphicsView x:Name="CategoryErrorChartView" HeightRequest="200" />
+            </Border>
+
+            <Label Text="SKU별 오차 상세" Style="{StaticResource SectionTitleStyle}" />
+            <Grid ColumnDefinitions="0.9*,1.5*,0.8*,0.8*,0.8*" BackgroundColor="{StaticResource Surface}" Padding="12,8">
+                <Label Grid.Column="0" Text="SKU" FontAttributes="Bold" FontSize="12" TextColor="{StaticResource TextPrimary}" />
+                <Label Grid.Column="1" Text="스타일명" FontAttributes="Bold" FontSize="12" TextColor="{StaticResource TextPrimary}" />
+                <Label Grid.Column="2" Text="실측" FontAttributes="Bold" FontSize="12" TextColor="{StaticResource TextPrimary}" />
+                <Label Grid.Column="3" Text="예측" FontAttributes="Bold" FontSize="12" TextColor="{StaticResource TextPrimary}" />
+                <Label Grid.Column="4" Text="오차율" FontAttributes="Bold" FontSize="12" TextColor="{StaticResource TextPrimary}" />
+            </Grid>
+            <CollectionView ItemsSource="{Binding SkuErrorList}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="0.9*,1.5*,0.8*,0.8*,0.8*" Padding="12,8">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectSkuCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Grid.GestureRecognizers>
+                            <Label Grid.Column="0" Text="{Binding SkuCode}" FontFamily="Courier" FontSize="12" TextColor="{StaticResource TextPrimary}" />
+                            <Label Grid.Column="1" Text="{Binding StyleName}" FontSize="12" TextColor="{StaticResource TextPrimary}" />
+                            <Label Grid.Column="2" Text="{Binding Actual}" FontSize="12" TextColor="{StaticResource TextPrimary}" />
+                            <Label Grid.Column="3" Text="{Binding Predicted}" FontSize="12" TextColor="{StaticResource TextPrimary}" />
+                            <Label Grid.Column="4" Text="{Binding ErrorRatePercent, StringFormat='{0:F1}%'}" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="{Binding HighlightedSkuCode, StringFormat='선택된 SKU: {0}'}" FontSize="13" TextColor="{StaticResource TextMuted}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

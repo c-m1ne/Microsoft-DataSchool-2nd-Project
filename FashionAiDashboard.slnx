@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/FashionAiDashboard.Api/FashionAiDashboard.Api.csproj" />
+  </Folder>
+  <Folder Name="/front/">
+    <Project Path="front/FashionAiDashboard.Client/FashionAiDashboard.Client.csproj" />
+  </Folder>
+</Solution>

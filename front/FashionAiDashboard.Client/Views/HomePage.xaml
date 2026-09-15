@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FashionAiDashboard.Client.Views.HomePage"
+             Title="홈"
+             BackgroundColor="{StaticResource Bg}">
+
+    <Grid>
+
+        <ScrollView>
+            <VerticalStackLayout Padding="32" Spacing="28">
+
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="안녕하세요, 이서연 님" FontSize="14" TextColor="{StaticResource TextMuted}" />
+                    <Label Text="오늘의 대시보드" Style="{StaticResource PageTitleStyle}" />
+                </VerticalStackLayout>
+
+                <Grid x:Name="KpiCardsGrid" ColumnDefinitions="*,*,*,*,*,*" ColumnSpacing="14" />
+
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="최근 14일 매출 추이" Style="{StaticResource SectionTitleStyle}" />
+                    <Border x:Name="SalesTrendCard" Style="{StaticResource ChartCardStyle}" Padding="20">
+                        <GraphicsView x:Name="SalesTrendView" HeightRequest="170" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="카테고리별 재고 현황" Style="{StaticResource SectionTitleStyle}" />
+                    <Border x:Name="CategoryInventoryCard" Style="{StaticResource ChartCardStyle}" Padding="20">
+                        <GraphicsView x:Name="CategoryInventoryView" HeightRequest="190" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- ===== 팀 일정 캘린더 ===== -->
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="팀 일정" Style="{StaticResource SectionTitleStyle}" />
+                    <Border Style="{StaticResource ChartCardStyle}">
+                        <VerticalStackLayout Spacing="14">
+
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <Button Grid.Column="0" Text="‹" Command="{Binding PrevMonthCommand}"
+                                        Style="{StaticResource SecondaryButtonStyle}" WidthRequest="44" Padding="0" />
+                                <Label Grid.Column="1" Text="{Binding CurrentMonthText}" FontSize="19" FontAttributes="Bold"
+                                       TextColor="{StaticResource TextPrimary}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                <Button Grid.Column="2" Text="›" Command="{Binding NextMonthCommand}"
+                                        Style="{StaticResource SecondaryButtonStyle}" WidthRequest="44" Padding="0" />
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*,*,*,*,*,*" ColumnSpacing="4">
+                                <Label Grid.Column="0" Text="일" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" HorizontalOptions="Center" />
+                                <Label Grid.Column="1" Text="월" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" HorizontalOptions="Center" />
+                                <Label Grid.Column="2" Text="화" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" HorizontalOptions="Center" />
+                                <Label Grid.Column="3" Text="수" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" HorizontalOptions="Center" />
+                                <Label Grid.Column="4" Text="목" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" HorizontalOptions="Center" />
+                                <Label Grid.Column="5" Text="금" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" HorizontalOptions="Center" />
+                                <Label Grid.Column="6" Text="토" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource TextMuted}" HorizontalOptions="Center" />
+                            </Grid>
+
+                            <CollectionView ItemsSource="{Binding CalendarDays}" HeightRequest="860">
+                                <CollectionView.ItemsLayout>
+                                    <GridItemsLayout Orientation="Vertical" Span="7" HorizontalItemSpacing="5" VerticalItemSpacing="5" />
+                                </CollectionView.ItemsLayout>
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border StrokeThickness="1.5" Stroke="{StaticResource BorderSubtle}"
+                                                StrokeShape="RoundRectangle 12" HeightRequest="138" Padding="8">
+                                            <Border.Triggers>
+                                                <DataTrigger TargetType="Border" Binding="{Binding HasEvents}" Value="True">
+                                                    <Setter Property="BackgroundColor" Value="#26F33283" />
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="Border" Binding="{Binding HasEvents}" Value="False">
+                                                    <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
+                                                </DataTrigger>
+                                            </Border.Triggers>
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectDayCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                            </Border.GestureRecognizers>
+
+                                            <Grid RowDefinitions="Auto,*">
+
+                                                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                                                    <Label Grid.Column="0" Text="{Binding Day}" FontSize="15" FontAttributes="Bold">
+                                                        <Label.Triggers>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding IsCurrentMonth}" Value="False">
+                                                                <Setter Property="TextColor" Value="{StaticResource TextDisabled}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding IsCurrentMonth}" Value="True">
+                                                                <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+                                                            </DataTrigger>
+                                                        </Label.Triggers>
+                                                    </Label>
+                                                    <Border Grid.Column="1" IsVisible="{Binding IsToday}"
+                                                            BackgroundColor="{StaticResource Accent}" StrokeThickness="0"
+                                                            StrokeShape="RoundRectangle 8" Padding="6,2">
+                                                        <Label Text="오늘" FontSize="9.5" FontAttributes="Bold" TextColor="White" />
+                                                    </Border>
+                                                </Grid>
+
+                                                <VerticalStackLayout Grid.Row="1" Spacing="3" Margin="0,5,0,0">
+                                                    <CollectionView ItemsSource="{Binding EventSummaries}">
+                                                        <CollectionView.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <Border BackgroundColor="{StaticResource Accent}" StrokeThickness="0"
+                                                                        StrokeShape="RoundRectangle 6" Padding="6,3" Margin="0,0,0,3">
+                                                                    <Label Text="{Binding .}" FontSize="11" FontAttributes="Bold"
+                                                                           TextColor="White" LineBreakMode="TailTruncation" />
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </CollectionView.ItemTemplate>
+                                                    </CollectionView>
+
+                                                    <Label Text="{Binding ExtraCountText}" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource Accent}"
+                                                           IsVisible="{Binding HasExtra}" />
+                                                </VerticalStackLayout>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ===== 날짜 클릭 시 일정 요약 팝업 ===== -->
+        <Grid IsVisible="{Binding IsDayPopupOpen}">
+            <BoxView Color="Black" Opacity="0.55">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding CloseDayPopupCommand}" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+
+            <Border Style="{StaticResource CardStyle}" WidthRequest="480" HorizontalOptions="Center" VerticalOptions="Center">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="{Binding SelectedDate, StringFormat='{0:yyyy년 M월 d일} 일정'}"
+                           FontSize="21" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+
+                    <CollectionView ItemsSource="{Binding SelectedDateEvents}" HeightRequest="220">
+                        <CollectionView.EmptyView>
+                            <Label Text="등록된 일정이 없습니다." FontSize="14" TextColor="{StaticResource TextMuted}" />
+                        </CollectionView.EmptyView>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto" Padding="0,10">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                        <HorizontalStackLayout Spacing="10">
+                                            <Label Text="{Binding HourText}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource Accent}" />
+                                            <Label Text="{Binding TaskType}" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                                        </HorizontalStackLayout>
+                                        <Label FontSize="13" TextColor="{StaticResource TextMuted}">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{Binding StaffName}" />
+                                                    <Span Text=" · " />
+                                                    <Span Text="{Binding StaffTitle}" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                        <Label Text="{Binding Detail}" FontSize="13" TextColor="{StaticResource TextPrimary}" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1" Text="삭제" FontSize="12"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteEventCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="Transparent" TextColor="{StaticResource StatusRejected}"
+                                            VerticalOptions="Start" Padding="8,4" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Button Text="일정 추가하기" Command="{Binding OpenAddFormCommand}" Style="{StaticResource PrimaryButtonStyle}" FontSize="16" HeightRequest="50" />
+                    <Button Text="닫기" Command="{Binding CloseDayPopupCommand}" BackgroundColor="Transparent" TextColor="{StaticResource TextMuted}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- ===== 일정 추가 입력 폼 팝업 ===== -->
+        <Grid IsVisible="{Binding IsAddFormOpen}">
+            <BoxView Color="Black" Opacity="0.65">
+                <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding CloseAddFormCommand}" />
+                </BoxView.GestureRecognizers>
+            </BoxView>
+
+            <ScrollView HorizontalOptions="Center" VerticalOptions="Center" MaximumHeightRequest="700">
+                <Border Style="{StaticResource CardStyle}" WidthRequest="580">
+                    <VerticalStackLayout Spacing="16">
+
+                        <Label Text="일정 추가" FontSize="21" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Label Text="{Binding SelectedDate, StringFormat='{0:yyyy년 M월 d일}'}" FontSize="14" TextColor="{StaticResource TextMuted}" />
+
+                        <Label Text="작성자" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <FlexLayout BindableLayout.ItemsSource="{Binding StaffOptions}" Wrap="Wrap" JustifyContent="Start">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource BorderSubtle}"
+                                            StrokeThickness="1" StrokeShape="RoundRectangle 18" Padding="16,10" Margin="0,0,10,10">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.PickStaffCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{Binding Name}" FontSize="14" TextColor="{StaticResource TextPrimary}" LineBreakMode="NoWrap" />
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+                        <Label Text="{Binding SelectedStaff.Name, StringFormat='선택됨: {0}'}" FontSize="13" TextColor="{StaticResource Accent}" />
+
+                        <Label Text="업무 종류" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <FlexLayout BindableLayout.ItemsSource="{Binding TaskTypeOptions}" Wrap="Wrap" JustifyContent="Start">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BackgroundColor="Transparent" Stroke="{StaticResource Accent}"
+                                            StrokeThickness="1.5" StrokeShape="RoundRectangle 18" Padding="16,10" Margin="0,0,10,10">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.PickTaskTypeCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{Binding .}" FontSize="13" TextColor="{StaticResource Accent}" LineBreakMode="NoWrap" />
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+                        <Label Text="{Binding SelectedTaskType, StringFormat='선택됨: {0}'}" FontSize="13" TextColor="{StaticResource Accent}" />
+
+                        <Label Text="시간 (시작 ~ 종료)" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="10">
+                            <Picker Grid.Column="0" Title="시작" ItemsSource="{Binding HourOptions}" SelectedItem="{Binding SelectedStartHour}" FontSize="15" />
+                            <Label Grid.Column="1" Text="~" FontSize="16" TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                            <Picker Grid.Column="2" Title="종료" ItemsSource="{Binding HourOptions}" SelectedItem="{Binding SelectedEndHour}" FontSize="15" />
+                        </Grid>
+
+                        <Label Text="상세 내용" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+                        <Editor Placeholder="진행할 업무 내용을 입력하세요" Text="{Binding DetailText}" HeightRequest="100" AutoSize="TextChanges" FontSize="14" />
+
+                        <Label Text="{Binding FormErrorText}" TextColor="{StaticResource StatusRejected}" FontSize="13" />
+
+                        <HorizontalStackLayout Spacing="14" HorizontalOptions="Center">
+                            <Button Text="저장" Command="{Binding SaveEventCommand}" Style="{StaticResource PrimaryButtonStyle}" WidthRequest="160" FontSize="15" />
+                            <Button Text="취소" Command="{Binding CloseAddFormCommand}" Style="{StaticResource SecondaryButtonStyle}" WidthRequest="160" FontSize="15" />
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+            </ScrollView>
+        </Grid>
+
+    </Grid>
+</ContentPage>

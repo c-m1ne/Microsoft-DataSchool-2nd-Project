@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:FashionAiDashboard.Client.Views"
+       x:Class="FashionAiDashboard.Client.AppShell"
+       Title="Fashion AI Dashboard"
+       FlyoutBehavior="Locked"
+       FlyoutWidth="240"
+       BackgroundColor="{StaticResource SidebarBg}">
+
+    <!-- 사이드바 전체를 직접 구성 (네이티브 플라이아웃 리스트를 쓰지 않음 — 색상 강제 적용을 위해) -->
+    <Shell.FlyoutContent>
+        <Grid BackgroundColor="{StaticResource SidebarBg}" RowDefinitions="Auto,*,Auto">
+
+            <!-- 상단 로고 -->
+            <Grid Grid.Row="0" Padding="20,28,20,20" ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <Border Grid.Column="0" WidthRequest="36" HeightRequest="36" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 10" BackgroundColor="{StaticResource Accent}">
+                    <Label Text="FA" TextColor="White" FontAttributes="Bold" FontSize="14"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+                <Label Grid.Column="1" Text="Fashion AI" TextColor="White" FontAttributes="Bold" FontSize="16"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <!-- 내비게이션 버튼 5개 -->
+            <VerticalStackLayout Grid.Row="1" Spacing="6" Padding="14,4">
+
+                <Border x:Name="NavHome" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="16,13">
+                    <Label Text="홈" TextColor="{StaticResource Accent}" FontSize="14.5" />
+                </Border>
+
+                <Border x:Name="NavCollab" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="16,13">
+                    <Label Text="협업 허브" TextColor="{StaticResource Accent}" FontSize="14.5" />
+                </Border>
+
+                <Border x:Name="NavApproval" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="16,13">
+                    <Label Text="승인이력" TextColor="{StaticResource Accent}" FontSize="14.5" />
+                </Border>
+
+                <Border x:Name="NavForecast" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="16,13">
+                    <Label Text="예측대조" TextColor="{StaticResource Accent}" FontSize="14.5" />
+                </Border>
+
+                <Border x:Name="NavLookup" StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="16,13">
+                    <Label Text="데이터 조회" TextColor="{StaticResource Accent}" FontSize="14.5" />
+                </Border>
+
+            </VerticalStackLayout>
+
+            <!-- 하단 로그인 사용자 (클릭 시 로그아웃) -->
+            <Border Grid.Row="2" x:Name="ProfileFooter" BackgroundColor="Transparent" StrokeThickness="1" Stroke="#1AFFFFFF"
+                    StrokeShape="RoundRectangle 12" Margin="16,0,16,20" Padding="12">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                    <Border Grid.Column="0" WidthRequest="34" HeightRequest="34" StrokeThickness="0"
+                            StrokeShape="Ellipse" BackgroundColor="{StaticResource Accent}">
+                        <Label x:Name="ProfileInitialLabel" Text="이" TextColor="White" FontAttributes="Bold" FontSize="13"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                        <Label x:Name="ProfileNameLabel" Text="이서연" TextColor="White" FontSize="13" FontAttributes="Bold" />
+                        <Label x:Name="ProfileTitleLabel" Text="메인 MD" TextColor="#80FFFFFF" FontSize="11" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2" Text="⎋" FontSize="16" TextColor="#80FFFFFF" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+        </Grid>
+    </Shell.FlyoutContent>
+
+    <!-- 라우트 등록용 (화면엔 표시 안 됨, FlyoutContent가 리스트 렌더링을 대체함) -->
+    <FlyoutItem Title="홈">
+        <ShellContent ContentTemplate="{DataTemplate views:HomePage}" Route="home" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="협업 허브">
+        <ShellContent ContentTemplate="{DataTemplate views:CollabHubPage}" Route="collabhub" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="승인이력">
+        <ShellContent ContentTemplate="{DataTemplate views:ApprovalHistoryPage}" Route="approvalhistory" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="예측대조">
+        <ShellContent ContentTemplate="{DataTemplate views:ForecastComparePage}" Route="forecastcompare" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="데이터 조회">
+        <ShellContent ContentTemplate="{DataTemplate views:DataLookupPage}" Route="datalookup" />
+    </FlyoutItem>
+
+</Shell>

@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ===== Brand Accent (Poppy Pink 계열, 다크/라이트 공통 유지) ===== -->
+    <Color x:Key="Accent">#F33283</Color>
+    <Color x:Key="AccentHover">#FF80B4</Color>
+    <Color x:Key="AccentSoft">#FFADD7</Color>
+
+    <!-- ===== 다크 테마 베이스 ===== -->
+    <Color x:Key="Surface">#1B1B20</Color>
+    <Color x:Key="Bg">#101014</Color>
+    <Color x:Key="SidebarBg">#0A0A0D</Color>
+    <Color x:Key="TextPrimary">#FFFFFF</Color>
+    <Color x:Key="TextOnDark">#FFFFFF</Color>
+
+    <!-- ===== White 투명도 스케일 ===== -->
+    <Color x:Key="BorderSubtle">#14FFFFFF</Color>
+    <Color x:Key="BorderDefault">#29FFFFFF</Color>
+    <Color x:Key="TextMuted">#99FFFFFF</Color>
+    <Color x:Key="TextDisabled">#66FFFFFF</Color>
+    <Color x:Key="GridLine">#14FFFFFF</Color>
+
+    <!-- ===== 시맨틱 상태 색상 ===== -->
+    <Color x:Key="StatusApproved">#22C55E</Color>
+    <Color x:Key="StatusRejected">#EF4444</Color>
+    <Color x:Key="StatusPending">#F59E0B</Color>
+
+    <!-- ===== risk_score 앰버 램프 ===== -->
+    <Color x:Key="RiskLevel1">#FEF3C7</Color>
+    <Color x:Key="RiskLevel2">#FDE68A</Color>
+    <Color x:Key="RiskLevel3">#FBBF24</Color>
+    <Color x:Key="RiskLevel4">#F59E0B</Color>
+    <Color x:Key="RiskLevel5">#B45309</Color>
+
+    <!-- ===== 로그인/랜딩 전용 보라 그라데이션 ===== -->
+    <Color x:Key="AuthBgTop">#241536</Color>
+    <Color x:Key="AuthBgBottom">#6C4AA6</Color>
+
+    <!-- ===== MAUI 기본 템플릿 호환용 별칭 ===== -->
+    <Color x:Key="Primary">#F33283</Color>
+    <Color x:Key="PrimaryDark">#B8215E</Color>
+    <Color x:Key="PrimaryDarkText">#FFFFFF</Color>
+    <Color x:Key="Secondary">#FF80B4</Color>
+    <Color x:Key="SecondaryDarkText">#000000</Color>
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+    <Color x:Key="OffBlack">#1A1A1A</Color>
+    <Color x:Key="Magenta">#F33283</Color>
+    <Color x:Key="MidnightBlue">#000000</Color>
+    <Color x:Key="Gray100">#F9F9F9</Color>
+    <Color x:Key="Gray200">#F0F0F0</Color>
+    <Color x:Key="Gray300">#E0E0E0</Color>
+    <Color x:Key="Gray400">#C0C0C0</Color>
+    <Color x:Key="Gray500">#9E9E9E</Color>
+    <Color x:Key="Gray600">#6E6E6E</Color>
+    <Color x:Key="Gray900">#212121</Color>
+    <Color x:Key="Gray950">#141414</Color>
+
+</ResourceDictionary>

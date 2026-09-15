@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FashionAiDashboard.Client.Views.AuthFlowPage"
+             BackgroundColor="Black">
+
+    <Grid x:Name="RootGrid">
+        <Grid.GestureRecognizers>
+            <PointerGestureRecognizer PointerMoved="OnAuroraPointerMoved" />
+        </Grid.GestureRecognizers>
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#08050D" Offset="0.0" />
+                <GradientStop Color="#1C1030" Offset="0.55" />
+                <GradientStop Color="#2A1642" Offset="1.0" />
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <!-- 오로라 배경: 스플래시/로그인 화면 공통으로 계속 움직임 -->
+        <GraphicsView x:Name="AuroraView" />
+
+        <!-- 랜딩 스플래시 레이어 -->
+        <Grid x:Name="SplashLayer">
+            <Grid RowDefinitions="*,Auto,*" HorizontalOptions="Center" VerticalOptions="Center">
+
+                <Label Grid.Row="1" x:Name="SplashLabel" FontSize="76" FontAttributes="Bold" TextColor="White"
+                       HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label.Shadow>
+                        <Shadow Brush="{StaticResource Accent}" Opacity="0.55" Radius="18" Offset="0,6" />
+                    </Label.Shadow>
+                </Label>
+
+                <Button Grid.Row="2" x:Name="GoToLoginButton" Text="로그인 하러가기"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        HorizontalOptions="Center" VerticalOptions="Start" Margin="0,48,0,0"
+                        Opacity="0" IsVisible="False" />
+
+            </Grid>
+        </Grid>
+
+        <!-- 로그인 레이어 (처음엔 투명 + 숨김, 크로스페이드로 나타남) -->
+        <Grid x:Name="LoginLayer" Opacity="0" IsVisible="False">
+            <Border WidthRequest="460" HorizontalOptions="Center" VerticalOptions="Center"
+                    BackgroundColor="#26FFFFFF" Stroke="#33FFFFFF" StrokeThickness="1"
+                    StrokeShape="RoundRectangle 28" Padding="44,48">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Opacity="0.4" Radius="36" Offset="0,16" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="24">
+                    <Label Text="Login" FontSize="32" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="아이디" FontSize="13" TextColor="#B3FFFFFF" />
+                        <Entry Placeholder="team51 ~ team55" PlaceholderColor="#80FFFFFF" TextColor="White"
+                               FontSize="17" HeightRequest="48" Text="{Binding Username}" />
+                        <BoxView HeightRequest="1" Color="#33FFFFFF" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="비밀번호" FontSize="13" TextColor="#B3FFFFFF" />
+                        <Entry Placeholder="비밀번호" PlaceholderColor="#80FFFFFF" TextColor="White"
+                               FontSize="17" HeightRequest="48" IsPassword="True" Text="{Binding Password}" />
+                        <BoxView HeightRequest="1" Color="#33FFFFFF" />
+                    </VerticalStackLayout>
+
+                    <Label Text="{Binding ErrorText}" TextColor="{StaticResource StatusRejected}" FontSize="13" HorizontalOptions="Center" />
+
+                    <Button Text="로그인" Command="{Binding LoginCommand}" Style="{StaticResource PrimaryButtonStyle}"
+                            FontSize="18" HeightRequest="54" HorizontalOptions="Fill" />
+
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="White" HeightRequest="22" />
+
+                    <Label Text="데모 계정: team51~55 / 비밀번호 1234" FontSize="12.5" TextColor="#80FFFFFF" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentPage>
