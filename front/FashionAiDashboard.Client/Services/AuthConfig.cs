@@ -10,8 +10,7 @@ public static class AuthConfig
     // "API 표시"에서 추가한 범위. api://{ClientId}/access_as_user 형태여야 한다.
     public static readonly string[] Scopes = { $"api://{ClientId}/access_as_user" };
 
-    // 로컬 개발 중인 백엔드 주소. MacCatalyst 앱은 Mac 자체에서 실행되므로
-    // dotnet run으로 띄운 로컬 서버를 localhost로 바로 호출할 수 있다.
-    // 배포 단계에서는 실제 Azure App Service 주소로 바꿔야 한다.
-    public const string ApiBaseUrl = "http://localhost:5110";
+    // Azure App Service에 배포된 백엔드 주소 (Solar-backend-api, Korea Central).
+    // 로컬에서 백엔드를 직접 띄워 테스트하고 싶으면 아래 줄을 http://localhost:5110 으로 바꿔서 쓰면 된다.
+    public const string ApiBaseUrl = "https://solar-backend-api-fagkdne3abcceffg.koreacentral-01.azurewebsites.net";
 }
