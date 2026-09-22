@@ -7,3 +7,4 @@ obj/
 **/Platforms/*/obj/
 **/Platforms/*/bin/
 *.Backup.tmp
+tools/RealtimeDataSimulator/appsettings.Local.json
