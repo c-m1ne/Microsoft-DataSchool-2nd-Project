@@ -45,6 +45,7 @@ public static class MockDataService
 
             list.Add(new ReorderRecommendation
             {
+                Id = i,
                 SkuCode = $"SKU-{1000 + i}",
                 StyleName = $"샘플 스타일 {i}",
                 CategoryCode = categories[_rnd.Next(categories.Length)],
@@ -169,7 +170,6 @@ public static class MockDataService
             new() { Title = "재고 회전율", ValueText = "4.6회", SubText = "목표 5.0회", IsPositiveTrend = false },
             new() { Title = "반품율", ValueText = "12.3%", SubText = "임계치 18% 이내", IsPositiveTrend = true },
             new() { Title = "평균 주문금액", ValueText = "₩58,200", SubText = "전월 대비 +2.1%", IsPositiveTrend = true },
-            new() { Title = "전환율 (CVR)", ValueText = "2.4%", SubText = "목표 2~3%", IsPositiveTrend = true },
             new() { Title = "재구매율", ValueText = "30%", SubText = "표본 기준 추정치", IsPositiveTrend = true },
         };
         return _cachedKpiCards;
@@ -245,7 +245,9 @@ public static class MockDataService
             Department = p.Dept,
             Initial = p.Name.Substring(0, 1),
             AvatarColorHex = colors[i % colors.Length],
-            EmailPlaceholder = p.Email
+            EmailPlaceholder = p.Email,
+            // 실제 프레즌스 연동 전까지는 고정 패턴으로 온라인/자리비움 표시
+            IsOnline = i % 4 != 0
         }).ToList();
 
         return _cachedStaffMembers;
@@ -260,11 +262,11 @@ public static class MockDataService
 
         _cachedBoardPosts = new List<BoardPost>
         {
-            new() { Author = Find("김남준"), TimeText = "오늘 오전 9:10", Content = "이번 주 금요일까지 프로모션 기획안 리뷰 부탁드립니다. 예산 승인 건도 같이 확인할게요." },
-            new() { Author = Find("최민"), TimeText = "어제 오후 6:45", Content = "Dataverse 파이프라인 야간 배치 정상 완료했습니다. 오늘 아침 재고 스냅샷 반영됐어요." },
-            new() { Author = Find("임현제"), TimeText = "어제 오후 3:20", Content = "이번 주 예측 모델 held-out 검증 결과 MAPE 개선됐습니다. 예측대조 화면에서 확인 가능합니다." },
-            new() { Author = Find("배주현"), TimeText = "2일 전", Content = "신상품 5,000벌 입고 예정일 공유드립니다. 재고 부족 SKU는 별도로 알림 드릴게요." },
-            new() { Author = Find("박지민"), TimeText = "3일 전", Content = "샘플 2차 수정본 오늘 중으로 업로드 예정입니다. 체형 패턴 QC 완료되는 대로 공유드릴게요." },
+            new() { Id = "seed1", Author = Find("김남준"), TimeText = "오늘 오전 9:10", Title = "", Content = "이번 주 금요일까지 프로모션 기획안 리뷰 부탁드립니다. 예산 승인 건도 같이 확인할게요." },
+            new() { Id = "seed2", Author = Find("최민"), TimeText = "어제 오후 6:45", Title = "", Content = "Dataverse 파이프라인 야간 배치 정상 완료했습니다. 오늘 아침 재고 스냅샷 반영됐어요." },
+            new() { Id = "seed3", Author = Find("임현제"), TimeText = "어제 오후 3:20", Title = "", Content = "이번 주 예측 모델 held-out 검증 결과 MAPE 개선됐습니다. 예측대조 화면에서 확인 가능합니다." },
+            new() { Id = "seed4", Author = Find("배주현"), TimeText = "2일 전", Title = "", Content = "신상품 5,000벌 입고 예정일 공유드립니다. 재고 부족 SKU는 별도로 알림 드릴게요." },
+            new() { Id = "seed5", Author = Find("박지민"), TimeText = "3일 전", Title = "", Content = "샘플 2차 수정본 오늘 중으로 업로드 예정입니다. 체형 패턴 QC 완료되는 대로 공유드릴게요." },
         };
 
         return _cachedBoardPosts;

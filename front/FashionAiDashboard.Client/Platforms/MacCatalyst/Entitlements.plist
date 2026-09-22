@@ -1,14 +1,22 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
     <!-- See https://aka.ms/maui-publish-app-store#add-entitlements for more information about adding entitlements.-->
     <dict>
-        <!-- App Sandbox must be enabled to distribute a MacCatalyst app through the Mac App Store. -->
+        <!-- App Sandbox와 keychain-access-groups는 App Store 배포용 프로비저닝 프로파일이
+             있어야 유효하게 서명된다. 로컬 개발/디버그 실행에서는 프로파일이 없어 값이 제대로
+             치환되지 않고("$(AppIdentifierPrefix)" 그대로 남음), 그 결과 RBS가 앱 실행 자체를
+             거부한다(RBSRequestErrorDomain Code=5). 그래서 로컬 테스트 동안은 비활성화해두고,
+             나중에 배포용 프로비저닝 프로파일을 구성할 때 다시 켠다. -->
+        <!--
         <key>com.apple.security.app-sandbox</key>
         <true/>
-        <!-- When App Sandbox is enabled, this value is required to open outgoing network connections. -->
+        <key>keychain-access-groups</key>
+        <array>
+            <string>$(AppIdentifierPrefix)com.microsoft.adalcache</string>
+        </array>
+        -->
         <key>com.apple.security.network.client</key>
         <true/>
     </dict>
 </plist>
-

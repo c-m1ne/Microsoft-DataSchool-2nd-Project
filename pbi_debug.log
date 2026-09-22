@@ -1,0 +1,1277 @@
+[10:48:23.145] [TokenProvider] GetAccessTokenAsync 시작
+[10:48:23.147] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[10:48:23.149] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[10:48:23.149] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[10:48:23.156] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1898
+[10:48:23.161] [HomeViewModel] LoadPowerBiAsync 시작
+[10:48:23.162] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[10:48:23.162] [TokenProvider] GetAccessTokenAsync 시작
+[10:48:23.162] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[10:48:23.163] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[10:48:23.163] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[10:48:23.163] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1898
+[10:48:23.164] [PowerBiApiService] 토큰 획득 결과: 길이=1898
+[10:48:23.164] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[10:48:27.251] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[10:48:27.252] [PowerBiApiService] 응답 본문 길이=2212
+[10:48:27.263] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1785, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[10:48:27.263] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[10:48:27.267] [HomeViewModel] MainThread 델리게이트 실행 시작
+[10:48:27.277] [HomeViewModel] MainThread 델리게이트 - 모든 소스 세팅 완료, PowerBiStatusVisible=false
+[10:48:27.277] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[10:48:27.277] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[10:51:06.497] [HomeViewModel] LoadPowerBiAsync 시작
+[10:51:06.505] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[10:51:06.507] [TokenProvider] GetAccessTokenAsync 시작
+[10:51:06.507] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[10:51:06.516] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[10:51:06.516] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[10:51:06.518] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1898
+[10:51:06.519] [PowerBiApiService] 토큰 획득 결과: 길이=1898
+[10:51:06.535] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[10:51:07.284] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[10:51:07.285] [PowerBiApiService] 응답 본문 길이=2216
+[10:51:07.293] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1789, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[10:51:07.294] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[10:51:07.296] [HomeViewModel] MainThread 델리게이트 실행 시작
+[10:51:07.317] [HomeViewModel] MainThread 델리게이트 - 모든 소스 세팅 완료, PowerBiStatusVisible=false
+[10:51:07.317] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[10:51:07.317] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[10:52:47.822] [TokenProvider] GetAccessTokenAsync 시작
+[10:52:47.825] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[10:52:47.828] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[10:52:47.828] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[10:52:47.834] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1903
+[10:52:47.837] [HomeViewModel] LoadPowerBiAsync 시작
+[10:52:47.838] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[10:52:47.838] [TokenProvider] GetAccessTokenAsync 시작
+[10:52:47.838] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[10:52:47.839] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[10:52:47.839] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[10:52:47.840] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1903
+[10:52:47.840] [PowerBiApiService] 토큰 획득 결과: 길이=1903
+[10:52:47.840] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[10:52:51.518] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[10:52:51.519] [PowerBiApiService] 응답 본문 길이=2208
+[10:52:51.530] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1781, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[10:52:51.530] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[10:52:51.533] [HomeViewModel] MainThread 델리게이트 실행 시작
+[10:52:51.542] [HomeViewModel] MainThread 델리게이트 - 모든 소스 세팅 완료, PowerBiStatusVisible=false
+[10:52:51.542] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[10:52:51.542] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[10:52:59.109] [HomeViewModel] LoadPowerBiAsync 시작
+[10:52:59.111] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[10:52:59.112] [TokenProvider] GetAccessTokenAsync 시작
+[10:52:59.112] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[10:52:59.119] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[10:52:59.120] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[10:52:59.123] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1903
+[10:52:59.124] [PowerBiApiService] 토큰 획득 결과: 길이=1903
+[10:52:59.129] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[10:52:59.417] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[10:52:59.417] [PowerBiApiService] 응답 본문 길이=2208
+[10:52:59.418] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1781, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[10:52:59.419] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[10:52:59.419] [HomeViewModel] MainThread 델리게이트 실행 시작
+[10:52:59.429] [HomeViewModel] MainThread 델리게이트 - 모든 소스 세팅 완료, PowerBiStatusVisible=false
+[10:52:59.430] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[10:52:59.430] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[11:14:32.451] [TokenProvider] GetAccessTokenAsync 시작
+[11:14:32.453] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:14:32.457] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:14:32.457] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:14:32.463] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1898
+[11:14:32.477] [HomeViewModel] LoadPowerBiAsync 시작
+[11:14:32.478] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[11:14:32.478] [TokenProvider] GetAccessTokenAsync 시작
+[11:14:32.478] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:14:32.479] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:14:32.479] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:14:32.480] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1898
+[11:14:32.480] [PowerBiApiService] 토큰 획득 결과: 길이=1898
+[11:14:32.481] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[11:14:36.432] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[11:14:36.434] [PowerBiApiService] 응답 본문 길이=2208
+[11:14:36.445] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1781, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[11:14:36.445] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[11:14:36.454] [HomeViewModel] MainThread 델리게이트 실행 시작
+[11:14:36.457] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[11:14:36.458] [HomePage] ApplyPowerBiVisuals 시작
+[11:14:36.470] [HomePage] KpiSales ForceLoadHtml 호출 완료
+[11:14:36.471] [HomePage] KpiInventoryTurn ForceLoadHtml 호출 완료
+[11:14:36.472] [HomePage] KpiReturnRate ForceLoadHtml 호출 완료
+[11:14:36.473] [HomePage] KpiAvgOrder ForceLoadHtml 호출 완료
+[11:14:36.473] [HomePage] SalesTrendChart ForceLoadHtml 호출 완료
+[11:14:36.474] [HomePage] CategoryInventoryChart ForceLoadHtml 호출 완료
+[11:14:36.474] [HomePage] ApplyPowerBiVisuals 종료
+[11:14:36.474] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[11:14:36.474] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[11:14:36.475] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[11:19:05.589] [TokenProvider] GetAccessTokenAsync 시작
+[11:19:05.592] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:19:05.601] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:19:05.602] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:19:05.613] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1898
+[11:19:05.636] [HomeViewModel] LoadPowerBiAsync 시작
+[11:19:05.638] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[11:19:05.639] [TokenProvider] GetAccessTokenAsync 시작
+[11:19:05.639] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:19:05.640] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:19:05.641] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:19:05.642] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1898
+[11:19:05.642] [PowerBiApiService] 토큰 획득 결과: 길이=1898
+[11:19:05.643] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[11:19:09.436] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[11:19:09.437] [PowerBiApiService] 응답 본문 길이=2212
+[11:19:09.446] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1785, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[11:19:09.446] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[11:19:09.452] [HomeViewModel] MainThread 델리게이트 실행 시작
+[11:19:09.455] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[11:19:09.455] [HomePage] ApplyPowerBiVisuals 시작
+[11:19:09.461] [HomePage] KpiSales ForceLoadHtml 호출 완료
+[11:19:09.462] [HomePage] KpiInventoryTurn ForceLoadHtml 호출 완료
+[11:19:09.463] [HomePage] KpiReturnRate ForceLoadHtml 호출 완료
+[11:19:09.463] [HomePage] KpiAvgOrder ForceLoadHtml 호출 완료
+[11:19:09.464] [HomePage] SalesTrendChart ForceLoadHtml 호출 완료
+[11:19:09.464] [HomePage] CategoryInventoryChart ForceLoadHtml 호출 완료
+[11:19:09.465] [HomePage] ApplyPowerBiVisuals 종료
+[11:19:09.465] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[11:19:09.465] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[11:19:09.465] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[11:22:34.986] [TokenProvider] GetAccessTokenAsync 시작
+[11:22:34.989] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:22:34.994] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:22:34.994] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:22:35.000] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1899
+[11:22:35.028] [HomeViewModel] LoadPowerBiAsync 시작
+[11:22:35.029] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[11:22:35.030] [TokenProvider] GetAccessTokenAsync 시작
+[11:22:35.030] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:22:35.031] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:22:35.031] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:22:35.032] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1899
+[11:22:35.032] [PowerBiApiService] 토큰 획득 결과: 길이=1899
+[11:22:35.032] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[11:22:38.987] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[11:22:38.993] [PowerBiApiService] 응답 본문 길이=2212
+[11:22:39.011] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1785, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[11:22:39.012] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[11:22:39.047] [HomeViewModel] MainThread 델리게이트 실행 시작
+[11:22:39.051] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[11:22:39.051] [HomePage] ApplyPowerBiVisuals 시작 - WebView 자체를 새로 만들어 교체
+[11:22:39.497] [HomePage] KpiSales WebView 교체 완료 (html 길이=5874)
+[11:22:39.510] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5874)
+[11:22:39.520] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5874)
+[11:22:39.527] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5874)
+[11:22:39.540] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5875)
+[11:22:39.559] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5875)
+[11:22:39.560] [HomePage] ApplyPowerBiVisuals 종료
+[11:22:39.560] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[11:22:39.560] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[11:22:39.562] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[11:22:44.499] [HomeViewModel] LoadPowerBiAsync 시작
+[11:22:44.501] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[11:22:44.502] [TokenProvider] GetAccessTokenAsync 시작
+[11:22:44.503] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:22:44.509] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:22:44.510] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:22:44.512] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1899
+[11:22:44.512] [PowerBiApiService] 토큰 획득 결과: 길이=1899
+[11:22:44.517] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[11:22:44.847] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[11:22:44.850] [PowerBiApiService] 응답 본문 길이=2208
+[11:22:44.852] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1781, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[11:22:44.852] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[11:22:44.852] [HomeViewModel] MainThread 델리게이트 실행 시작
+[11:22:44.856] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[11:22:44.856] [HomePage] ApplyPowerBiVisuals 시작 - WebView 자체를 새로 만들어 교체
+[11:22:44.890] [HomePage] KpiSales WebView 교체 완료 (html 길이=5870)
+[11:22:44.902] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5870)
+[11:22:44.909] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5870)
+[11:22:44.920] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5870)
+[11:22:44.927] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5871)
+[11:22:44.937] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5871)
+[11:22:44.937] [HomePage] ApplyPowerBiVisuals 종료
+[11:22:44.937] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[11:22:44.938] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[11:22:44.938] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[11:29:49.079] [TokenProvider] GetAccessTokenAsync 시작
+[11:29:49.081] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:29:49.084] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:29:49.085] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:29:49.090] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1898
+[11:29:49.101] [HomeViewModel] LoadPowerBiAsync 시작
+[11:29:49.102] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[11:29:49.102] [TokenProvider] GetAccessTokenAsync 시작
+[11:29:49.102] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:29:49.103] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:29:49.103] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:29:49.104] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1898
+[11:29:49.104] [PowerBiApiService] 토큰 획득 결과: 길이=1898
+[11:29:49.104] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[11:29:53.145] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[11:29:53.147] [PowerBiApiService] 응답 본문 길이=2208
+[11:29:53.168] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1781, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[11:29:53.169] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[11:29:53.186] [HomeViewModel] MainThread 델리게이트 실행 시작
+[11:29:53.188] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[11:29:53.189] [HomePage] ApplyPowerBiVisuals 시작 - WebView 자체를 새로 만들어 교체 (+진단 로그)
+[11:29:53.277] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:29:53.281] [HomePage] KpiSales WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:29:53.286] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:29:53.287] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:29:53.294] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:29:53.295] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:29:53.299] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:29:53.300] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:29:53.305] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:29:53.306] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:29:53.312] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:29:53.314] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:29:53.314] [HomePage] ApplyPowerBiVisuals 종료
+[11:29:53.314] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[11:29:53.315] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[11:29:53.315] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[11:29:54.118] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:29:54.125] [HomePage] KpiSales 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:29:54.126] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:29:54.126] [HomePage] KpiInventoryTurn 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:29:54.127] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:29:54.127] [HomePage] KpiReturnRate 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:29:54.127] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:29:54.128] [HomePage] KpiAvgOrder 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:29:54.128] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:29:54.128] [HomePage] SalesTrendChart 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:29:54.130] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:29:54.130] [HomePage] CategoryInventoryChart 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:29:57.509] [TokenProvider] GetAccessTokenAsync 시작
+[11:29:57.511] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:29:57.512] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:29:57.513] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:29:57.514] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1898
+[11:29:57.964] [TokenProvider] GetAccessTokenAsync 시작
+[11:29:57.965] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:29:57.966] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:29:57.966] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:29:57.968] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1898
+[11:29:58.023] [HomePage] KpiSales HandlerChanged 발생 - Handler=null, PlatformView=null
+[11:29:58.023] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=null, PlatformView=null
+[11:29:58.024] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=null, PlatformView=null
+[11:29:58.024] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=null, PlatformView=null
+[11:29:58.025] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=null, PlatformView=null
+[11:29:58.026] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=null, PlatformView=null
+[11:29:59.073] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:29:59.082] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:29:59.086] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:29:59.092] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:29:59.105] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:29:59.113] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:30:03.578] [HomeViewModel] LoadPowerBiAsync 시작
+[11:30:03.581] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[11:30:03.582] [TokenProvider] GetAccessTokenAsync 시작
+[11:30:03.583] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:30:03.590] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:30:03.591] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:30:03.595] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1898
+[11:30:03.595] [PowerBiApiService] 토큰 획득 결과: 길이=1898
+[11:30:03.597] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[11:30:04.030] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[11:30:04.031] [PowerBiApiService] 응답 본문 길이=2208
+[11:30:04.047] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1781, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[11:30:04.048] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[11:30:04.048] [HomeViewModel] MainThread 델리게이트 실행 시작
+[11:30:04.051] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[11:30:04.051] [HomePage] ApplyPowerBiVisuals 시작 - WebView 자체를 새로 만들어 교체 (+진단 로그)
+[11:30:04.068] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:30:04.074] [HomePage] KpiSales WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:30:04.081] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:30:04.083] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:30:04.087] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:30:04.089] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:30:04.095] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:30:04.097] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:30:04.103] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:30:04.105] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:30:04.111] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:30:04.114] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:30:04.114] [HomePage] ApplyPowerBiVisuals 종료
+[11:30:04.115] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[11:30:04.115] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[11:30:04.115] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[11:30:04.876] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:30:04.876] [HomePage] KpiSales 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:30:04.884] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:30:04.885] [HomePage] KpiInventoryTurn 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:30:04.890] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:30:04.890] [HomePage] KpiReturnRate 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:30:04.898] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:30:04.898] [HomePage] KpiAvgOrder 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:30:04.906] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:30:04.906] [HomePage] SalesTrendChart 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:30:04.917] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:30:04.917] [HomePage] CategoryInventoryChart 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:30:09.696] [HomeViewModel] LoadPowerBiAsync 시작
+[11:30:09.708] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[11:30:09.708] [TokenProvider] GetAccessTokenAsync 시작
+[11:30:09.709] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:30:09.712] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:30:09.717] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:30:09.719] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1898
+[11:30:09.720] [PowerBiApiService] 토큰 획득 결과: 길이=1898
+[11:30:09.721] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[11:30:10.039] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[11:30:10.040] [PowerBiApiService] 응답 본문 길이=2208
+[11:30:10.043] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1781, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[11:30:10.043] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[11:30:10.044] [HomeViewModel] MainThread 델리게이트 실행 시작
+[11:30:10.046] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[11:30:10.046] [HomePage] ApplyPowerBiVisuals 시작 - WebView 자체를 새로 만들어 교체 (+진단 로그)
+[11:30:10.056] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:30:10.062] [HomePage] KpiSales WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:30:10.067] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:30:10.072] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:30:10.077] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:30:10.082] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:30:10.089] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:30:10.095] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:30:10.103] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:30:10.111] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:30:10.121] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:30:10.125] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:30:10.126] [HomePage] ApplyPowerBiVisuals 종료
+[11:30:10.126] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[11:30:10.126] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[11:30:10.126] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[11:30:10.889] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:30:10.889] [HomePage] KpiSales 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:30:10.890] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:30:10.890] [HomePage] KpiInventoryTurn 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:30:10.890] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:30:10.891] [HomePage] KpiReturnRate 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:30:10.896] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:30:10.896] [HomePage] KpiAvgOrder 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:30:10.913] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:30:10.913] [HomePage] SalesTrendChart 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:30:10.926] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:30:10.926] [HomePage] CategoryInventoryChart 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:17.339] [TokenProvider] GetAccessTokenAsync 시작
+[11:38:17.342] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:38:17.344] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:38:17.345] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:38:17.351] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1904
+[11:38:17.363] [HomeViewModel] LoadPowerBiAsync 시작
+[11:38:17.365] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[11:38:17.365] [TokenProvider] GetAccessTokenAsync 시작
+[11:38:17.366] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:38:17.366] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:38:17.366] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:38:17.367] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1904
+[11:38:17.367] [PowerBiApiService] 토큰 획득 결과: 길이=1904
+[11:38:17.368] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[11:38:21.952] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[11:38:21.954] [PowerBiApiService] 응답 본문 길이=2216
+[11:38:21.974] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1789, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[11:38:21.975] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[11:38:21.989] [HomeViewModel] MainThread 델리게이트 실행 시작
+[11:38:21.992] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[11:38:21.993] [HomePage] ApplyPowerBiVisuals 시작 - WebView 자체를 새로 만들어 교체 (+진단 로그)
+[11:38:22.071] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:22.085] [HomePage] KpiSales WebView 교체 완료 (html 길이=5878), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:22.090] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:22.095] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5878), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:22.098] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:22.101] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5878), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:22.104] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:22.110] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5878), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:22.113] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:22.117] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5879), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:22.120] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:22.123] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5879), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:22.123] [HomePage] ApplyPowerBiVisuals 종료
+[11:38:22.123] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[11:38:22.124] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[11:38:22.124] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[11:38:22.937] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:38:22.947] [HomePage] KpiSales 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:22.948] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:38:22.949] [HomePage] KpiInventoryTurn 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:22.950] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:38:22.951] [HomePage] KpiReturnRate 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:22.952] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:38:22.952] [HomePage] KpiAvgOrder 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:22.953] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:38:22.954] [HomePage] SalesTrendChart 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:22.955] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:38:22.956] [HomePage] CategoryInventoryChart 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:27.378] [HomeViewModel] LoadPowerBiAsync 시작
+[11:38:27.382] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[11:38:27.382] [TokenProvider] GetAccessTokenAsync 시작
+[11:38:27.384] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:38:27.393] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:38:27.393] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:38:27.396] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1904
+[11:38:27.396] [PowerBiApiService] 토큰 획득 결과: 길이=1904
+[11:38:27.403] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[11:38:27.877] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[11:38:27.878] [PowerBiApiService] 응답 본문 길이=2212
+[11:38:27.881] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1785, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[11:38:27.883] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[11:38:27.884] [HomeViewModel] MainThread 델리게이트 실행 시작
+[11:38:27.892] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[11:38:27.897] [HomePage] ApplyPowerBiVisuals 시작 - WebView 자체를 새로 만들어 교체 (+진단 로그)
+[11:38:27.970] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:27.980] [HomePage] KpiSales WebView 교체 완료 (html 길이=5874), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:27.984] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:27.986] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5874), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:27.988] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:27.990] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5874), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:27.992] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:27.994] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5874), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:27.998] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:27.999] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5875), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:28.002] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:28.003] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5875), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:28.004] [HomePage] ApplyPowerBiVisuals 종료
+[11:38:28.004] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[11:38:28.005] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[11:38:28.006] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[11:38:28.704] [HomeViewModel] LoadPowerBiAsync 시작
+[11:38:28.704] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[11:38:28.704] [TokenProvider] GetAccessTokenAsync 시작
+[11:38:28.705] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:38:28.706] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:38:28.706] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:38:28.709] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1904
+[11:38:28.709] [PowerBiApiService] 토큰 획득 결과: 길이=1904
+[11:38:28.710] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[11:38:28.812] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:38:28.813] [HomePage] KpiSales 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:28.813] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:38:28.813] [HomePage] KpiInventoryTurn 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:28.814] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:38:28.814] [HomePage] KpiReturnRate 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:28.814] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:38:28.815] [HomePage] KpiAvgOrder 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:28.815] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:38:28.815] [HomePage] SalesTrendChart 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:28.816] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:38:28.816] [HomePage] CategoryInventoryChart 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:29.042] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[11:38:29.043] [PowerBiApiService] 응답 본문 길이=2208
+[11:38:29.044] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1781, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[11:38:29.044] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[11:38:29.044] [HomeViewModel] MainThread 델리게이트 실행 시작
+[11:38:29.046] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[11:38:29.046] [HomePage] ApplyPowerBiVisuals 시작 - WebView 자체를 새로 만들어 교체 (+진단 로그)
+[11:38:29.052] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:29.054] [HomePage] KpiSales WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:29.059] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:29.060] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:29.065] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:29.066] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:29.073] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:29.081] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:29.088] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:29.090] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:29.097] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:38:29.100] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:38:29.101] [HomePage] ApplyPowerBiVisuals 종료
+[11:38:29.102] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[11:38:29.102] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[11:38:29.108] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[11:38:29.860] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:38:29.861] [HomePage] KpiSales 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:29.862] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:38:29.863] [HomePage] KpiInventoryTurn 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:29.867] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:38:29.867] [HomePage] KpiReturnRate 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:29.882] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:38:29.882] [HomePage] KpiAvgOrder 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:29.974] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:38:29.974] [HomePage] SalesTrendChart 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:38:29.975] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:38:29.975] [HomePage] CategoryInventoryChart 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=file:///Users/minchoi1130/Desktop/FashionAiDashboard.Client.V1/front/FashionAiDashboard.Client/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app/, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:43:30.704] [TokenProvider] GetAccessTokenAsync 시작
+[11:43:30.707] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:43:30.712] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:43:30.713] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:43:30.723] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1904
+[11:43:30.738] [HomeViewModel] LoadPowerBiAsync 시작
+[11:43:30.739] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[11:43:30.740] [TokenProvider] GetAccessTokenAsync 시작
+[11:43:30.740] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:43:30.741] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:43:30.741] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:43:30.742] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1904
+[11:43:30.742] [PowerBiApiService] 토큰 획득 결과: 길이=1904
+[11:43:30.742] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[11:43:35.409] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[11:43:35.412] [PowerBiApiService] 응답 본문 길이=2212
+[11:43:35.436] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1785, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[11:43:35.437] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[11:43:35.447] [HomeViewModel] MainThread 델리게이트 실행 시작
+[11:43:35.448] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[11:43:35.449] [HomePage] ApplyPowerBiVisuals 시작 - HTML을 임시 파일로 저장 후 UrlWebViewSource로 로드 (+진단 로그)
+[11:43:35.451] [HomePage] KpiSales 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiSales_114335450.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_114335450.html
+[11:43:35.540] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:43:35.550] [HomePage] KpiSales WebView 교체 완료 (html 길이=5874), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:43:35.551] [HomePage] KpiInventoryTurn 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_114335551.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_114335551.html
+[11:43:35.555] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:43:35.558] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5874), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:43:35.559] [HomePage] KpiReturnRate 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_114335558.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_114335558.html
+[11:43:35.562] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:43:35.564] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5874), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:43:35.565] [HomePage] KpiAvgOrder 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_114335564.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_114335564.html
+[11:43:35.569] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:43:35.571] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5874), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:43:35.572] [HomePage] SalesTrendChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_114335571.html -> file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_114335571.html
+[11:43:35.575] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:43:35.577] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5875), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:43:35.577] [HomePage] CategoryInventoryChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_114335577.html -> file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_114335577.html
+[11:43:35.582] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:43:35.584] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5875), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:43:35.584] [HomePage] ApplyPowerBiVisuals 종료
+[11:43:35.584] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[11:43:35.584] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[11:43:35.585] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[11:43:36.434] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:43:36.549] [HomePage] KpiReturnRate 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_114335558.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:43:36.550] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:43:36.550] [HomePage] KpiInventoryTurn 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_114335551.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:43:36.550] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:43:36.551] [HomePage] KpiSales 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_114335450.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:43:36.551] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:43:36.551] [HomePage] KpiAvgOrder 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_114335564.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:43:36.551] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:43:36.552] [HomePage] SalesTrendChart 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_114335571.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:43:36.552] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:43:36.552] [HomePage] CategoryInventoryChart 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_114335577.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:43:42.917] [HomeViewModel] LoadPowerBiAsync 시작
+[11:43:42.919] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[11:43:42.920] [TokenProvider] GetAccessTokenAsync 시작
+[11:43:42.920] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:43:42.923] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:43:42.924] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:43:42.932] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1904
+[11:43:42.933] [PowerBiApiService] 토큰 획득 결과: 길이=1904
+[11:43:42.939] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[11:43:43.176] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[11:43:43.176] [PowerBiApiService] 응답 본문 길이=2208
+[11:43:43.178] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1781, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[11:43:43.178] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[11:43:43.179] [HomeViewModel] MainThread 델리게이트 실행 시작
+[11:43:43.184] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[11:43:43.184] [HomePage] ApplyPowerBiVisuals 시작 - HTML을 임시 파일로 저장 후 UrlWebViewSource로 로드 (+진단 로그)
+[11:43:43.184] [HomePage] KpiSales 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiSales_114343184.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_114343184.html
+[11:43:43.223] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:43:43.234] [HomePage] KpiSales WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:43:43.235] [HomePage] KpiInventoryTurn 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_114343234.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_114343234.html
+[11:43:43.239] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:43:43.241] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:43:43.242] [HomePage] KpiReturnRate 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_114343242.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_114343242.html
+[11:43:43.245] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:43:43.247] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:43:43.247] [HomePage] KpiAvgOrder 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_114343247.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_114343247.html
+[11:43:43.250] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:43:43.252] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:43:43.252] [HomePage] SalesTrendChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_114343252.html -> file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_114343252.html
+[11:43:43.255] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:43:43.256] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:43:43.257] [HomePage] CategoryInventoryChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_114343257.html -> file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_114343257.html
+[11:43:43.261] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:43:43.264] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:43:43.264] [HomePage] ApplyPowerBiVisuals 종료
+[11:43:43.264] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[11:43:43.265] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[11:43:43.265] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[11:43:44.038] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:43:44.040] [HomePage] KpiSales 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_114343184.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:43:44.043] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:43:44.043] [HomePage] KpiInventoryTurn 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_114343234.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:43:44.047] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:43:44.048] [HomePage] KpiReturnRate 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_114343242.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:43:44.053] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:43:44.053] [HomePage] KpiAvgOrder 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_114343247.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:43:44.140] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:43:44.140] [HomePage] SalesTrendChart 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_114343252.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:43:44.141] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:43:44.148] [HomePage] CategoryInventoryChart 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_114343257.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:44:57.800] [TokenProvider] GetAccessTokenAsync 시작
+[11:44:57.802] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:44:57.804] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:44:57.804] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:44:57.810] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1903
+[11:44:57.819] [HomeViewModel] LoadPowerBiAsync 시작
+[11:44:57.820] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[11:44:57.820] [TokenProvider] GetAccessTokenAsync 시작
+[11:44:57.821] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:44:57.821] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:44:57.821] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:44:57.822] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1903
+[11:44:57.822] [PowerBiApiService] 토큰 획득 결과: 길이=1903
+[11:44:57.823] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[11:45:02.294] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[11:45:02.301] [PowerBiApiService] 응답 본문 길이=2212
+[11:45:02.353] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1785, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[11:45:02.355] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[11:45:02.380] [HomeViewModel] MainThread 델리게이트 실행 시작
+[11:45:02.384] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[11:45:02.385] [HomePage] ApplyPowerBiVisuals 시작 - HTML을 임시 파일로 저장 후 UrlWebViewSource로 로드 (+진단 로그)
+[11:45:02.389] [HomePage] KpiSales 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiSales_114502387.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_114502387.html
+[11:45:02.525] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:45:02.540] [HomePage] KpiSales WebView 교체 완료 (html 길이=5874), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:45:02.543] [HomePage] KpiInventoryTurn 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_114502542.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_114502542.html
+[11:45:02.548] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:45:02.551] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5874), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:45:02.555] [HomePage] KpiReturnRate 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_114502552.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_114502552.html
+[11:45:02.563] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:45:02.568] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5874), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:45:02.570] [HomePage] KpiAvgOrder 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_114502569.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_114502569.html
+[11:45:02.577] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:45:02.581] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5874), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:45:02.582] [HomePage] SalesTrendChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_114502582.html -> file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_114502582.html
+[11:45:02.590] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:45:02.593] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5875), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:45:02.594] [HomePage] CategoryInventoryChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_114502593.html -> file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_114502593.html
+[11:45:02.599] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:45:02.602] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5875), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:45:02.602] [HomePage] ApplyPowerBiVisuals 종료
+[11:45:02.603] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[11:45:02.603] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[11:45:02.604] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[11:45:03.354] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:45:03.361] [HomePage] KpiSales (800ms) 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_114502387.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:45:03.363] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:45:03.364] [HomePage] KpiInventoryTurn (800ms) 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_114502542.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:45:03.372] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:45:03.372] [HomePage] KpiReturnRate (800ms) 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_114502552.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:45:03.389] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:45:03.390] [HomePage] KpiAvgOrder (800ms) 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_114502569.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:45:03.394] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:45:03.394] [HomePage] SalesTrendChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_114502582.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:45:03.404] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:45:03.404] [HomePage] CategoryInventoryChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_114502593.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:45:06.368] [HomePage] KpiSales (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:45:06.371] [HomePage] KpiSales (3000ms) 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_114502387.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:45:06.375] [HomePage] KpiInventoryTurn (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:45:06.377] [HomePage] KpiInventoryTurn (3000ms) 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_114502542.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:45:06.378] [HomePage] KpiReturnRate (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:45:06.378] [HomePage] KpiReturnRate (3000ms) 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_114502552.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:45:06.392] [HomePage] KpiAvgOrder (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=98, IsVisible=True
+[11:45:06.393] [HomePage] KpiAvgOrder (3000ms) 네이티브 WKWebView - Frame={{21, 21}, {240.20001220703125, 98}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_114502569.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:45:06.394] [HomePage] SalesTrendChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:45:06.395] [HomePage] SalesTrendChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_114502582.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:45:06.406] [HomePage] CategoryInventoryChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:45:06.408] [HomePage] CategoryInventoryChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_114502593.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.ContentView
+[11:55:45.426] [TokenProvider] GetAccessTokenAsync 시작
+[11:55:45.428] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:55:45.433] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:55:45.433] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:55:45.439] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1903
+[11:55:45.453] [HomeViewModel] LoadPowerBiAsync 시작
+[11:55:45.454] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[11:55:45.455] [TokenProvider] GetAccessTokenAsync 시작
+[11:55:45.455] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:55:45.455] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:55:45.456] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:55:45.457] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1903
+[11:55:45.457] [PowerBiApiService] 토큰 획득 결과: 길이=1903
+[11:55:45.457] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[11:55:49.278] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[11:55:49.279] [PowerBiApiService] 응답 본문 길이=2208
+[11:55:49.287] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1781, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[11:55:49.287] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[11:55:49.295] [HomeViewModel] MainThread 델리게이트 실행 시작
+[11:55:49.297] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[11:55:49.297] [HomePage] ApplyPowerBiVisuals 시작 (v5 - Border 클리핑 제거, Grid 형제 배치 + WebView 자체 CornerRadius)
+[11:55:49.299] [HomePage] KpiSales 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiSales_115549298.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_115549298.html
+[11:55:49.330] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:55:49.331] [HomePage] KpiSales 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[11:55:49.336] [HomePage] KpiSales WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:55:49.338] [HomePage] KpiInventoryTurn 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_115549337.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_115549337.html
+[11:55:49.343] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:55:49.344] [HomePage] KpiInventoryTurn 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[11:55:49.349] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:55:49.350] [HomePage] KpiReturnRate 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_115549349.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_115549349.html
+[11:55:49.353] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:55:49.353] [HomePage] KpiReturnRate 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[11:55:49.356] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:55:49.357] [HomePage] KpiAvgOrder 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_115549357.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_115549357.html
+[11:55:49.363] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:55:49.363] [HomePage] KpiAvgOrder 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[11:55:49.366] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:55:49.367] [HomePage] SalesTrendChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_115549367.html -> file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_115549367.html
+[11:55:49.379] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:55:49.380] [HomePage] SalesTrendChart 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[11:55:49.383] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:55:49.384] [HomePage] CategoryInventoryChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_115549384.html -> file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_115549384.html
+[11:55:49.388] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:55:49.388] [HomePage] CategoryInventoryChart 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[11:55:49.393] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:55:49.394] [HomePage] ApplyPowerBiVisuals 종료
+[11:55:49.394] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[11:55:49.395] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[11:55:49.396] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[11:55:50.242] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:55:50.251] [HomePage] CategoryInventoryChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_115549384.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:55:50.252] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:55:50.253] [HomePage] SalesTrendChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_115549367.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:55:50.254] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[11:55:50.254] [HomePage] KpiAvgOrder (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_115549357.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:55:50.254] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[11:55:50.255] [HomePage] KpiReturnRate (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_115549349.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:55:50.255] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[11:55:50.255] [HomePage] KpiInventoryTurn (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_115549337.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:55:50.256] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[11:55:50.256] [HomePage] KpiSales (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_115549298.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:55:53.258] [HomePage] SalesTrendChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:55:53.263] [HomePage] SalesTrendChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_115549367.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:55:53.265] [HomePage] CategoryInventoryChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:55:53.266] [HomePage] CategoryInventoryChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_115549384.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:55:53.266] [HomePage] KpiAvgOrder (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[11:55:53.267] [HomePage] KpiAvgOrder (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_115549357.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:55:53.268] [HomePage] KpiInventoryTurn (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[11:55:53.269] [HomePage] KpiInventoryTurn (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_115549337.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:55:53.273] [HomePage] KpiReturnRate (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[11:55:53.274] [HomePage] KpiReturnRate (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_115549349.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:55:53.275] [HomePage] KpiSales (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[11:55:53.275] [HomePage] KpiSales (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_115549298.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:56:10.174] [HomeViewModel] LoadPowerBiAsync 시작
+[11:56:10.176] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[11:56:10.176] [TokenProvider] GetAccessTokenAsync 시작
+[11:56:10.176] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[11:56:10.182] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[11:56:10.182] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[11:56:10.185] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1903
+[11:56:10.185] [PowerBiApiService] 토큰 획득 결과: 길이=1903
+[11:56:10.195] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[11:56:10.650] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[11:56:10.651] [PowerBiApiService] 응답 본문 길이=2208
+[11:56:10.656] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1781, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[11:56:10.657] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[11:56:10.658] [HomeViewModel] MainThread 델리게이트 실행 시작
+[11:56:10.667] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[11:56:10.667] [HomePage] ApplyPowerBiVisuals 시작 (v5 - Border 클리핑 제거, Grid 형제 배치 + WebView 자체 CornerRadius)
+[11:56:10.669] [HomePage] KpiSales 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiSales_115610668.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_115610668.html
+[11:56:10.726] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:56:10.727] [HomePage] KpiSales 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[11:56:10.739] [HomePage] KpiSales WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:56:10.740] [HomePage] KpiInventoryTurn 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_115610739.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_115610739.html
+[11:56:10.743] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:56:10.743] [HomePage] KpiInventoryTurn 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[11:56:10.748] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:56:10.749] [HomePage] KpiReturnRate 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_115610748.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_115610748.html
+[11:56:10.753] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:56:10.753] [HomePage] KpiReturnRate 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[11:56:10.756] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:56:10.757] [HomePage] KpiAvgOrder 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_115610757.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_115610757.html
+[11:56:10.760] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:56:10.761] [HomePage] KpiAvgOrder 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[11:56:10.765] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:56:10.770] [HomePage] SalesTrendChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_115610765.html -> file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_115610765.html
+[11:56:10.774] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:56:10.775] [HomePage] SalesTrendChart 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[11:56:10.778] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:56:10.778] [HomePage] CategoryInventoryChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_115610778.html -> file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_115610778.html
+[11:56:10.784] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[11:56:10.784] [HomePage] CategoryInventoryChart 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[11:56:10.787] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[11:56:10.787] [HomePage] ApplyPowerBiVisuals 종료
+[11:56:10.788] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[11:56:10.788] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[11:56:10.788] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[11:56:11.642] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[11:56:11.657] [HomePage] KpiInventoryTurn (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_115610739.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:56:11.658] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:56:11.659] [HomePage] SalesTrendChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_115610765.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:56:11.660] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[11:56:11.661] [HomePage] KpiSales (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_115610668.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:56:11.661] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[11:56:11.662] [HomePage] KpiReturnRate (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_115610748.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:56:11.663] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:56:11.664] [HomePage] CategoryInventoryChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_115610778.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:56:11.664] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[11:56:11.665] [HomePage] KpiAvgOrder (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_115610757.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:56:14.715] [HomePage] KpiReturnRate (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[11:56:14.720] [HomePage] KpiReturnRate (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_115610748.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:56:14.721] [HomePage] CategoryInventoryChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:56:14.721] [HomePage] CategoryInventoryChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_115610778.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:56:14.722] [HomePage] KpiSales (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[11:56:14.722] [HomePage] KpiSales (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_115610668.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:56:14.723] [HomePage] SalesTrendChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[11:56:14.724] [HomePage] SalesTrendChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_115610765.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:56:14.724] [HomePage] KpiInventoryTurn (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[11:56:14.725] [HomePage] KpiInventoryTurn (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_115610739.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[11:56:14.726] [HomePage] KpiAvgOrder (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[11:56:14.727] [HomePage] KpiAvgOrder (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_115610757.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:02:11.090] [TokenProvider] GetAccessTokenAsync 시작
+[12:02:11.095] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[12:02:11.109] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[12:02:11.109] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[12:02:11.122] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1904
+[12:02:11.157] [HomeViewModel] LoadPowerBiAsync 시작
+[12:02:11.161] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[12:02:11.164] [TokenProvider] GetAccessTokenAsync 시작
+[12:02:11.164] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[12:02:11.165] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[12:02:11.166] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[12:02:11.167] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1904
+[12:02:11.167] [PowerBiApiService] 토큰 획득 결과: 길이=1904
+[12:02:11.168] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[12:02:14.888] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[12:02:14.889] [PowerBiApiService] 응답 본문 길이=2212
+[12:02:14.893] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1785, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[12:02:14.894] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[12:02:14.898] [HomeViewModel] MainThread 델리게이트 실행 시작
+[12:02:14.899] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[12:02:14.900] [HomePage] ApplyPowerBiVisuals 시작 (v6 - native.LoadFileUrl 직접 호출로 WebContent 프로세스에 파일 읽기 권한 명시 부여)
+[12:02:14.901] [HomePage] KpiSales 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiSales_120214900.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_120214900.html
+[12:02:14.908] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:02:14.909] [HomePage] KpiSales 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:02:14.918] [HomePage] KpiSales native.LoadFileUrl 직접 호출 완료 (readAccessUrl=/Users/minchoi1130/Library/Caches) - WebContent 프로세스에 명시적 읽기 권한 부여
+[12:02:14.921] [HomePage] KpiSales WebView 교체 완료 (html 길이=5874), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:02:14.923] [HomePage] KpiInventoryTurn 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_120214922.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_120214922.html
+[12:02:14.928] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:02:14.928] [HomePage] KpiInventoryTurn 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:02:14.929] [HomePage] KpiInventoryTurn native.LoadFileUrl 직접 호출 완료 (readAccessUrl=/Users/minchoi1130/Library/Caches) - WebContent 프로세스에 명시적 읽기 권한 부여
+[12:02:14.931] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5874), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:02:14.931] [HomePage] KpiReturnRate 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_120214931.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_120214931.html
+[12:02:14.935] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:02:14.936] [HomePage] KpiReturnRate 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:02:14.936] [HomePage] KpiReturnRate native.LoadFileUrl 직접 호출 완료 (readAccessUrl=/Users/minchoi1130/Library/Caches) - WebContent 프로세스에 명시적 읽기 권한 부여
+[12:02:14.938] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5874), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:02:14.938] [HomePage] KpiAvgOrder 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_120214938.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_120214938.html
+[12:02:14.941] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:02:14.941] [HomePage] KpiAvgOrder 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:02:14.941] [HomePage] KpiAvgOrder native.LoadFileUrl 직접 호출 완료 (readAccessUrl=/Users/minchoi1130/Library/Caches) - WebContent 프로세스에 명시적 읽기 권한 부여
+[12:02:14.942] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5874), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:02:14.943] [HomePage] SalesTrendChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_120214943.html -> file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_120214943.html
+[12:02:14.946] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:02:14.946] [HomePage] SalesTrendChart 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:02:14.946] [HomePage] SalesTrendChart native.LoadFileUrl 직접 호출 완료 (readAccessUrl=/Users/minchoi1130/Library/Caches) - WebContent 프로세스에 명시적 읽기 권한 부여
+[12:02:14.948] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5875), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:02:14.948] [HomePage] CategoryInventoryChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_120214948.html -> file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_120214948.html
+[12:02:14.953] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:02:14.953] [HomePage] CategoryInventoryChart 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:02:14.954] [HomePage] CategoryInventoryChart native.LoadFileUrl 직접 호출 완료 (readAccessUrl=/Users/minchoi1130/Library/Caches) - WebContent 프로세스에 명시적 읽기 권한 부여
+[12:02:14.958] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5875), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:02:14.958] [HomePage] ApplyPowerBiVisuals 종료
+[12:02:14.958] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[12:02:14.958] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[12:02:14.959] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[12:02:15.759] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:02:15.765] [HomePage] KpiInventoryTurn (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_120214922.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:02:15.766] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:02:15.767] [HomePage] KpiReturnRate (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_120214931.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:02:15.768] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:02:15.769] [HomePage] KpiSales (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_120214900.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:02:15.828] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:02:15.829] [HomePage] KpiAvgOrder (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_120214938.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:02:15.829] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:02:15.830] [HomePage] CategoryInventoryChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_120214948.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:02:15.835] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:02:15.835] [HomePage] SalesTrendChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_120214943.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:02:18.782] [HomePage] KpiReturnRate (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:02:18.789] [HomePage] KpiReturnRate (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_120214931.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:02:18.790] [HomePage] KpiInventoryTurn (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:02:18.790] [HomePage] KpiInventoryTurn (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_120214922.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:02:18.791] [HomePage] KpiSales (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:02:18.791] [HomePage] KpiSales (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_120214900.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:02:18.831] [HomePage] KpiAvgOrder (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:02:18.833] [HomePage] KpiAvgOrder (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_120214938.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:02:18.834] [HomePage] CategoryInventoryChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:02:18.835] [HomePage] CategoryInventoryChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_120214948.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:02:18.837] [HomePage] SalesTrendChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:02:18.838] [HomePage] SalesTrendChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_120214943.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:03:58.570] [HomeViewModel] LoadPowerBiAsync 시작
+[12:03:58.571] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[12:03:58.572] [TokenProvider] GetAccessTokenAsync 시작
+[12:03:58.572] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[12:03:58.597] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[12:03:58.597] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[12:03:58.602] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1904
+[12:03:58.603] [PowerBiApiService] 토큰 획득 결과: 길이=1904
+[12:03:58.622] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[12:03:59.157] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[12:03:59.159] [PowerBiApiService] 응답 본문 길이=2208
+[12:03:59.172] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1781, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[12:03:59.173] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[12:03:59.179] [HomeViewModel] MainThread 델리게이트 실행 시작
+[12:03:59.191] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[12:03:59.192] [HomePage] ApplyPowerBiVisuals 시작 (v6 - native.LoadFileUrl 직접 호출로 WebContent 프로세스에 파일 읽기 권한 명시 부여)
+[12:03:59.195] [HomePage] KpiSales 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiSales_120359194.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_120359194.html
+[12:03:59.253] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:03:59.254] [HomePage] KpiSales 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:03:59.257] [HomePage] KpiSales native.LoadFileUrl 직접 호출 완료 (readAccessUrl=/Users/minchoi1130/Library/Caches) - WebContent 프로세스에 명시적 읽기 권한 부여
+[12:03:59.270] [HomePage] KpiSales WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:03:59.271] [HomePage] KpiInventoryTurn 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_120359271.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_120359271.html
+[12:03:59.277] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:03:59.277] [HomePage] KpiInventoryTurn 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:03:59.278] [HomePage] KpiInventoryTurn native.LoadFileUrl 직접 호출 완료 (readAccessUrl=/Users/minchoi1130/Library/Caches) - WebContent 프로세스에 명시적 읽기 권한 부여
+[12:03:59.282] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:03:59.284] [HomePage] KpiReturnRate 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_120359283.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_120359283.html
+[12:03:59.287] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:03:59.292] [HomePage] KpiReturnRate 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:03:59.294] [HomePage] KpiReturnRate native.LoadFileUrl 직접 호출 완료 (readAccessUrl=/Users/minchoi1130/Library/Caches) - WebContent 프로세스에 명시적 읽기 권한 부여
+[12:03:59.298] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:03:59.299] [HomePage] KpiAvgOrder 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_120359299.html -> file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_120359299.html
+[12:03:59.302] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:03:59.302] [HomePage] KpiAvgOrder 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:03:59.303] [HomePage] KpiAvgOrder native.LoadFileUrl 직접 호출 완료 (readAccessUrl=/Users/minchoi1130/Library/Caches) - WebContent 프로세스에 명시적 읽기 권한 부여
+[12:03:59.307] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:03:59.308] [HomePage] SalesTrendChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_120359308.html -> file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_120359308.html
+[12:03:59.329] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:03:59.333] [HomePage] SalesTrendChart 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:03:59.333] [HomePage] SalesTrendChart native.LoadFileUrl 직접 호출 완료 (readAccessUrl=/Users/minchoi1130/Library/Caches) - WebContent 프로세스에 명시적 읽기 권한 부여
+[12:03:59.338] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:03:59.339] [HomePage] CategoryInventoryChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_120359338.html -> file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_120359338.html
+[12:03:59.356] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:03:59.356] [HomePage] CategoryInventoryChart 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:03:59.357] [HomePage] CategoryInventoryChart native.LoadFileUrl 직접 호출 완료 (readAccessUrl=/Users/minchoi1130/Library/Caches) - WebContent 프로세스에 명시적 읽기 권한 부여
+[12:03:59.360] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:03:59.361] [HomePage] ApplyPowerBiVisuals 종료
+[12:03:59.361] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[12:03:59.361] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[12:03:59.361] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[12:04:00.073] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:04:00.075] [HomePage] KpiSales (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_120359194.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:04:00.085] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:04:00.085] [HomePage] KpiInventoryTurn (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_120359271.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:04:00.100] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:04:00.100] [HomePage] KpiReturnRate (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_120359283.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:04:00.110] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:04:00.111] [HomePage] KpiAvgOrder (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_120359299.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:04:00.140] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:04:00.141] [HomePage] SalesTrendChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_120359308.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:04:00.162] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:04:00.163] [HomePage] CategoryInventoryChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_120359338.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:04:03.162] [HomePage] KpiSales (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:04:03.165] [HomePage] KpiSales (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiSales_120359194.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:04:03.166] [HomePage] KpiInventoryTurn (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:04:03.167] [HomePage] KpiInventoryTurn (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_120359271.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:04:03.167] [HomePage] KpiReturnRate (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:04:03.167] [HomePage] KpiReturnRate (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_120359283.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:04:03.168] [HomePage] KpiAvgOrder (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:04:03.168] [HomePage] KpiAvgOrder (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_120359299.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:04:03.169] [HomePage] SalesTrendChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:04:03.170] [HomePage] SalesTrendChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_120359308.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:04:03.209] [HomePage] CategoryInventoryChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:04:03.210] [HomePage] CategoryInventoryChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=file:///Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_120359338.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:08:49.553] [TokenProvider] GetAccessTokenAsync 시작
+[12:08:49.555] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[12:08:49.562] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[12:08:49.562] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[12:08:49.570] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1899
+[12:08:49.600] [HomeViewModel] LoadPowerBiAsync 시작
+[12:08:49.601] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[12:08:49.601] [TokenProvider] GetAccessTokenAsync 시작
+[12:08:49.602] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[12:08:49.602] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[12:08:49.602] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[12:08:49.603] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1899
+[12:08:49.603] [PowerBiApiService] 토큰 획득 결과: 길이=1899
+[12:08:49.604] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[12:08:53.247] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[12:08:53.248] [PowerBiApiService] 응답 본문 길이=2208
+[12:08:53.256] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1781, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[12:08:53.257] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[12:08:53.261] [HomeViewModel] MainThread 델리게이트 실행 시작
+[12:08:53.263] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[12:08:53.264] [HomePage] ApplyPowerBiVisuals 시작 (v7 - file:// 로드를 전부 버리고 로컬 HTTP 서버(127.0.0.1)로 서빙)
+[12:08:56.404] [LocalHttpServer] 로컬 서버 시작됨: http://127.0.0.1:51823/
+[12:08:56.434] [HomePage] KpiSales 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiSales_120856428.html -> http://127.0.0.1:51823/pbi_KpiSales_120856428.html
+[12:08:56.581] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:08:56.582] [HomePage] KpiSales 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:08:56.599] [HomePage] KpiSales WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:08:56.601] [HomePage] KpiInventoryTurn 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_120856600.html -> http://127.0.0.1:51823/pbi_KpiInventoryTurn_120856600.html
+[12:08:56.605] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:08:56.606] [HomePage] KpiInventoryTurn 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:08:56.609] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:08:56.610] [HomePage] KpiReturnRate 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_120856610.html -> http://127.0.0.1:51823/pbi_KpiReturnRate_120856610.html
+[12:08:56.613] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:08:56.613] [HomePage] KpiReturnRate 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:08:56.616] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:08:56.617] [HomePage] KpiAvgOrder 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_120856617.html -> http://127.0.0.1:51823/pbi_KpiAvgOrder_120856617.html
+[12:08:56.622] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:08:56.622] [HomePage] KpiAvgOrder 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:08:56.626] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:08:56.627] [HomePage] SalesTrendChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_120856627.html -> http://127.0.0.1:51823/pbi_SalesTrendChart_120856627.html
+[12:08:56.633] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:08:56.633] [HomePage] SalesTrendChart 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:08:56.637] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:08:56.637] [HomePage] CategoryInventoryChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_120856637.html -> http://127.0.0.1:51823/pbi_CategoryInventoryChart_120856637.html
+[12:08:56.644] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:08:56.644] [HomePage] CategoryInventoryChart 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:08:56.647] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:08:56.648] [HomePage] ApplyPowerBiVisuals 종료
+[12:08:56.648] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[12:08:56.648] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[12:08:56.649] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[12:08:57.426] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:08:57.514] [HomePage] KpiSales (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiSales_120856428.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:08:57.515] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:08:57.516] [HomePage] KpiInventoryTurn (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiInventoryTurn_120856600.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:08:57.516] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:08:57.516] [HomePage] KpiReturnRate (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiReturnRate_120856610.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:08:57.517] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:08:57.517] [HomePage] KpiAvgOrder (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiAvgOrder_120856617.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:08:57.518] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:08:57.518] [HomePage] SalesTrendChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_SalesTrendChart_120856627.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:08:57.519] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:08:57.519] [HomePage] CategoryInventoryChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_CategoryInventoryChart_120856637.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:08:57.897] [LocalHttpServer] 200 OK - pbi_SalesTrendChart_120856627.html (6631 bytes)
+[12:08:57.900] [LocalHttpServer] 200 OK - pbi_KpiAvgOrder_120856617.html (6630 bytes)
+[12:08:57.902] [LocalHttpServer] 200 OK - pbi_KpiInventoryTurn_120856600.html (6630 bytes)
+[12:08:57.901] [LocalHttpServer] 200 OK - pbi_KpiReturnRate_120856610.html (6630 bytes)
+[12:08:57.902] [LocalHttpServer] 200 OK - pbi_KpiSales_120856428.html (6630 bytes)
+[12:08:57.909] [LocalHttpServer] 200 OK - pbi_CategoryInventoryChart_120856637.html (6631 bytes)
+[12:09:00.517] [HomePage] KpiSales (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:09:00.519] [HomePage] KpiSales (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_KpiSales_120856428.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:00.520] [HomePage] KpiInventoryTurn (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:09:00.521] [HomePage] KpiInventoryTurn (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_KpiInventoryTurn_120856600.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:00.521] [HomePage] KpiReturnRate (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:09:00.523] [HomePage] KpiReturnRate (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_KpiReturnRate_120856610.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:00.523] [HomePage] KpiAvgOrder (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:09:00.523] [HomePage] KpiAvgOrder (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_KpiAvgOrder_120856617.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:00.524] [HomePage] SalesTrendChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:09:00.524] [HomePage] SalesTrendChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_SalesTrendChart_120856627.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:00.524] [HomePage] CategoryInventoryChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:09:00.524] [HomePage] CategoryInventoryChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_CategoryInventoryChart_120856637.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:23.754] [HomeViewModel] LoadPowerBiAsync 시작
+[12:09:23.755] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[12:09:23.756] [TokenProvider] GetAccessTokenAsync 시작
+[12:09:23.756] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[12:09:23.762] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[12:09:23.762] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[12:09:23.767] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1899
+[12:09:23.768] [PowerBiApiService] 토큰 획득 결과: 길이=1899
+[12:09:23.780] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[12:09:24.059] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[12:09:24.060] [PowerBiApiService] 응답 본문 길이=2208
+[12:09:24.069] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1781, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[12:09:24.069] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[12:09:24.073] [HomeViewModel] MainThread 델리게이트 실행 시작
+[12:09:24.083] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[12:09:24.083] [HomePage] ApplyPowerBiVisuals 시작 (v7 - file:// 로드를 전부 버리고 로컬 HTTP 서버(127.0.0.1)로 서빙)
+[12:09:24.084] [HomePage] KpiSales 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiSales_120924083.html -> http://127.0.0.1:51823/pbi_KpiSales_120924083.html
+[12:09:24.135] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:09:24.137] [HomePage] KpiSales 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:09:24.149] [HomePage] KpiSales WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:09:24.149] [HomePage] KpiInventoryTurn 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_120924149.html -> http://127.0.0.1:51823/pbi_KpiInventoryTurn_120924149.html
+[12:09:24.153] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:09:24.153] [HomePage] KpiInventoryTurn 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:09:24.155] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:09:24.156] [HomePage] KpiReturnRate 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_120924155.html -> http://127.0.0.1:51823/pbi_KpiReturnRate_120924155.html
+[12:09:24.159] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:09:24.159] [HomePage] KpiReturnRate 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:09:24.165] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:09:24.166] [HomePage] KpiAvgOrder 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_120924166.html -> http://127.0.0.1:51823/pbi_KpiAvgOrder_120924166.html
+[12:09:24.170] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:09:24.170] [HomePage] KpiAvgOrder 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:09:24.172] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=5870), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:09:24.173] [HomePage] SalesTrendChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_120924172.html -> http://127.0.0.1:51823/pbi_SalesTrendChart_120924172.html
+[12:09:24.196] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:09:24.196] [HomePage] SalesTrendChart 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:09:24.198] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:09:24.199] [HomePage] CategoryInventoryChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_120924199.html -> http://127.0.0.1:51823/pbi_CategoryInventoryChart_120924199.html
+[12:09:24.209] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:09:24.210] [HomePage] CategoryInventoryChart 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:09:24.212] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=5871), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:09:24.212] [HomePage] ApplyPowerBiVisuals 종료
+[12:09:24.212] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[12:09:24.212] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[12:09:24.212] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[12:09:24.953] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:09:24.957] [HomePage] KpiSales (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiSales_120924083.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:24.961] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:09:24.962] [HomePage] KpiInventoryTurn (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiInventoryTurn_120924149.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:24.966] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:09:24.967] [HomePage] KpiReturnRate (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiReturnRate_120924155.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:24.974] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:09:24.975] [HomePage] KpiAvgOrder (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiAvgOrder_120924166.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:25.000] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:09:25.002] [HomePage] SalesTrendChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_SalesTrendChart_120924172.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:25.023] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:09:25.024] [HomePage] CategoryInventoryChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_CategoryInventoryChart_120924199.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:25.489] [LocalHttpServer] 200 OK - pbi_KpiInventoryTurn_120924149.html (6630 bytes)
+[12:09:25.494] [LocalHttpServer] 200 OK - pbi_KpiAvgOrder_120924166.html (6630 bytes)
+[12:09:25.503] [LocalHttpServer] 200 OK - pbi_CategoryInventoryChart_120924199.html (6631 bytes)
+[12:09:25.504] [LocalHttpServer] 200 OK - pbi_SalesTrendChart_120924172.html (6631 bytes)
+[12:09:25.504] [LocalHttpServer] 200 OK - pbi_KpiSales_120924083.html (6630 bytes)
+[12:09:25.504] [LocalHttpServer] 200 OK - pbi_KpiReturnRate_120924155.html (6630 bytes)
+[12:09:27.979] [HomePage] KpiReturnRate (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:09:27.983] [HomePage] KpiReturnRate (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_KpiReturnRate_120924155.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:27.985] [HomePage] KpiAvgOrder (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:09:27.986] [HomePage] KpiAvgOrder (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_KpiAvgOrder_120924166.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:27.987] [HomePage] KpiInventoryTurn (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:09:27.987] [HomePage] KpiInventoryTurn (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_KpiInventoryTurn_120924149.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:27.990] [HomePage] KpiSales (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:09:27.990] [HomePage] KpiSales (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_KpiSales_120924083.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:28.003] [HomePage] SalesTrendChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:09:28.003] [HomePage] SalesTrendChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_SalesTrendChart_120924172.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:09:28.025] [HomePage] CategoryInventoryChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:09:28.025] [HomePage] CategoryInventoryChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_CategoryInventoryChart_120924199.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:12:48.026] [LocalHttpServer] 200 OK - pbi_KpiSales_120924083.html (6630 bytes)
+[12:12:48.135] [LocalHttpServer] 404 - favicon.ico (fullPath=/Users/minchoi1130/Library/Caches/favicon.ico, exists=False)
+[12:12:48.173] [LocalHttpServer] 404 - apple-touch-icon-precomposed.png (fullPath=/Users/minchoi1130/Library/Caches/apple-touch-icon-precomposed.png, exists=False)
+[12:12:48.181] [LocalHttpServer] 404 - apple-touch-icon.png (fullPath=/Users/minchoi1130/Library/Caches/apple-touch-icon.png, exists=False)
+[12:12:48.182] [LocalHttpServer] 404 - favicon.ico (fullPath=/Users/minchoi1130/Library/Caches/favicon.ico, exists=False)
+[12:24:22.050] [TokenProvider] GetAccessTokenAsync 시작
+[12:24:22.053] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[12:24:22.058] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[12:24:22.058] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[12:24:22.065] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1903
+[12:24:22.080] [HomeViewModel] LoadPowerBiAsync 시작
+[12:24:22.081] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[12:24:22.081] [TokenProvider] GetAccessTokenAsync 시작
+[12:24:22.081] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[12:24:22.082] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[12:24:22.082] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[12:24:22.083] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1903
+[12:24:22.083] [PowerBiApiService] 토큰 획득 결과: 길이=1903
+[12:24:22.084] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[12:24:26.330] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[12:24:26.332] [PowerBiApiService] 응답 본문 길이=2212
+[12:24:26.341] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1785, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[12:24:26.342] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[12:24:26.351] [HomeViewModel] MainThread 델리게이트 실행 시작
+[12:24:26.352] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[12:24:26.353] [HomePage] ApplyPowerBiVisuals 시작 (v7 - file:// 로드를 전부 버리고 로컬 HTTP 서버(127.0.0.1)로 서빙)
+[12:24:26.398] [LocalHttpServer] 로컬 서버 시작됨: http://127.0.0.1:51823/
+[12:24:26.400] [HomePage] KpiSales 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiSales_122426399.html -> http://127.0.0.1:51823/pbi_KpiSales_122426399.html
+[12:24:26.489] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:24:26.490] [HomePage] KpiSales 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:24:26.494] [HomePage] KpiSales WebView 교체 완료 (html 길이=6378), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:24:26.495] [HomePage] KpiInventoryTurn 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_122426495.html -> http://127.0.0.1:51823/pbi_KpiInventoryTurn_122426495.html
+[12:24:26.500] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:24:26.500] [HomePage] KpiInventoryTurn 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:24:26.501] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=6378), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:24:26.502] [HomePage] KpiReturnRate 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_122426502.html -> http://127.0.0.1:51823/pbi_KpiReturnRate_122426502.html
+[12:24:26.505] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:24:26.505] [HomePage] KpiReturnRate 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:24:26.507] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=6378), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:24:26.507] [HomePage] KpiAvgOrder 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_122426507.html -> http://127.0.0.1:51823/pbi_KpiAvgOrder_122426507.html
+[12:24:26.512] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:24:26.513] [HomePage] KpiAvgOrder 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:24:26.515] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=6378), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:24:26.515] [HomePage] SalesTrendChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_122426515.html -> http://127.0.0.1:51823/pbi_SalesTrendChart_122426515.html
+[12:24:26.518] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:24:26.518] [HomePage] SalesTrendChart 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:24:26.519] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=6379), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:24:26.520] [HomePage] CategoryInventoryChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_122426520.html -> http://127.0.0.1:51823/pbi_CategoryInventoryChart_122426520.html
+[12:24:26.528] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:24:26.528] [HomePage] CategoryInventoryChart 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:24:26.530] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=6379), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:24:26.531] [HomePage] ApplyPowerBiVisuals 종료
+[12:24:26.531] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[12:24:26.531] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[12:24:26.532] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[12:24:27.299] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:24:27.306] [HomePage] KpiSales (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiSales_122426399.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:24:27.307] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:24:27.307] [HomePage] KpiInventoryTurn (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiInventoryTurn_122426495.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:24:27.308] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:24:27.308] [HomePage] KpiReturnRate (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiReturnRate_122426502.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:24:27.315] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:24:27.315] [HomePage] KpiAvgOrder (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiAvgOrder_122426507.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:24:27.321] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:24:27.321] [HomePage] SalesTrendChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_SalesTrendChart_122426515.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:24:27.331] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:24:27.332] [HomePage] CategoryInventoryChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_CategoryInventoryChart_122426520.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:24:27.640] [LocalHttpServer] 200 OK - pbi_KpiSales_122426399.html (7430 bytes)
+[12:24:27.641] [LocalHttpServer] 200 OK - pbi_KpiAvgOrder_122426507.html (7430 bytes)
+[12:24:27.643] [LocalHttpServer] 200 OK - pbi_KpiInventoryTurn_122426495.html (7430 bytes)
+[12:24:27.659] [LocalHttpServer] 200 OK - pbi_CategoryInventoryChart_122426520.html (7431 bytes)
+[12:24:27.660] [LocalHttpServer] 200 OK - pbi_SalesTrendChart_122426515.html (7431 bytes)
+[12:24:30.308] [HomePage] KpiSales (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:24:30.311] [HomePage] KpiSales (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_KpiSales_122426399.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:24:30.312] [HomePage] KpiReturnRate (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:24:30.313] [HomePage] KpiReturnRate (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_KpiReturnRate_122426502.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:24:30.314] [HomePage] KpiInventoryTurn (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:24:30.316] [HomePage] KpiInventoryTurn (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_KpiInventoryTurn_122426495.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:24:30.317] [HomePage] KpiAvgOrder (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:24:30.318] [HomePage] KpiAvgOrder (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_KpiAvgOrder_122426507.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:24:30.323] [HomePage] SalesTrendChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:24:30.324] [HomePage] SalesTrendChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_SalesTrendChart_122426515.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:24:30.334] [HomePage] CategoryInventoryChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:24:30.335] [HomePage] CategoryInventoryChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=False, Url=http://127.0.0.1:51823/pbi_CategoryInventoryChart_122426520.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:26:48.426] [TokenProvider] GetAccessTokenAsync 시작
+[12:26:48.429] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[12:26:48.432] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[12:26:48.433] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[12:26:48.440] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1903
+[12:26:48.456] [HomeViewModel] LoadPowerBiAsync 시작
+[12:26:48.456] [PowerBiApiService] GetHomeEmbedInfoAsync 시작
+[12:26:48.457] [TokenProvider] GetAccessTokenAsync 시작
+[12:26:48.457] [TokenProvider] MsalClientProvider.Instance 획득 완료, GetAccountsAsync 호출 전
+[12:26:48.458] [TokenProvider] GetAccountsAsync 완료, 계정 수=1
+[12:26:48.458] [TokenProvider] AcquireTokenSilent 호출 전, account=5dt041@msacademy.msai.kr
+[12:26:48.459] [TokenProvider] AcquireTokenSilent 성공, 토큰길이=1903
+[12:26:48.459] [PowerBiApiService] 토큰 획득 결과: 길이=1903
+[12:26:48.460] [PowerBiApiService] HTTP GET 호출 직전: http://localhost:5110/api/powerbi/embed-info
+[12:26:52.009] [PowerBiApiService] HTTP 응답 수신: 200 OK
+[12:26:52.012] [PowerBiApiService] 응답 본문 길이=2212
+[12:26:52.036] [PowerBiApiService] 성공 - embedUrlLen=306, tokenLen=1785, reportId=69542695-14a9-4ffa-b6a7-df5975557394
+[12:26:52.037] [HomeViewModel] GetHomeEmbedInfoAsync 성공, MainThread 진입 시도
+[12:26:52.041] [HomeViewModel] MainThread 델리게이트 실행 시작
+[12:26:52.043] [HomeViewModel] MainThread 델리게이트 - 모든 HTML 세팅 완료, PowerBiStatusVisible=false
+[12:26:52.044] [HomePage] ApplyPowerBiVisuals 시작 (v7 - file:// 로드를 전부 버리고 로컬 HTTP 서버(127.0.0.1)로 서빙)
+[12:26:52.090] [LocalHttpServer] 로컬 서버 시작됨: http://127.0.0.1:51823/
+[12:26:52.092] [HomePage] KpiSales 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiSales_122652091.html -> http://127.0.0.1:51823/pbi_KpiSales_122652091.html
+[12:26:52.124] [HomePage] KpiSales HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:26:52.125] [HomePage] KpiSales 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:26:52.128] [HomePage] KpiSales WebView 교체 완료 (html 길이=6679), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:26:52.129] [HomePage] KpiInventoryTurn 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiInventoryTurn_122652129.html -> http://127.0.0.1:51823/pbi_KpiInventoryTurn_122652129.html
+[12:26:52.133] [HomePage] KpiInventoryTurn HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:26:52.134] [HomePage] KpiInventoryTurn 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:26:52.136] [HomePage] KpiInventoryTurn WebView 교체 완료 (html 길이=6679), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:26:52.137] [HomePage] KpiReturnRate 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiReturnRate_122652136.html -> http://127.0.0.1:51823/pbi_KpiReturnRate_122652136.html
+[12:26:52.142] [HomePage] KpiReturnRate HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:26:52.142] [HomePage] KpiReturnRate 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:26:52.144] [HomePage] KpiReturnRate WebView 교체 완료 (html 길이=6679), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:26:52.145] [HomePage] KpiAvgOrder 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_KpiAvgOrder_122652144.html -> http://127.0.0.1:51823/pbi_KpiAvgOrder_122652144.html
+[12:26:52.150] [HomePage] KpiAvgOrder HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:26:52.151] [HomePage] KpiAvgOrder 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:26:52.153] [HomePage] KpiAvgOrder WebView 교체 완료 (html 길이=6679), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:26:52.155] [HomePage] SalesTrendChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_SalesTrendChart_122652154.html -> http://127.0.0.1:51823/pbi_SalesTrendChart_122652154.html
+[12:26:52.173] [HomePage] SalesTrendChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:26:52.174] [HomePage] SalesTrendChart 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:26:52.175] [HomePage] SalesTrendChart WebView 교체 완료 (html 길이=6681), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:26:52.176] [HomePage] CategoryInventoryChart 임시 HTML 파일 작성 완료: /Users/minchoi1130/Library/Caches/pbi_CategoryInventoryChart_122652176.html -> http://127.0.0.1:51823/pbi_CategoryInventoryChart_122652176.html
+[12:26:52.179] [HomePage] CategoryInventoryChart HandlerChanged 발생 - Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView
+[12:26:52.180] [HomePage] CategoryInventoryChart 네이티브 WKWebView 자체 레이어에 CornerRadius=16 적용 완료
+[12:26:52.182] [HomePage] CategoryInventoryChart WebView 교체 완료 (html 길이=6681), 세팅 직후 Handler=Microsoft.Maui.Handlers.WebViewHandler
+[12:26:52.182] [HomePage] ApplyPowerBiVisuals 종료
+[12:26:52.182] [HomeViewModel] PowerBiVisualsReady 이벤트 발행 완료
+[12:26:52.183] [HomeViewModel] MainThread.InvokeOnMainThreadAsync 반환됨 (성공 경로 끝)
+[12:26:52.183] [HomeViewModel] LoadPowerBiAsync 종료 (finally)
+[12:26:52.882] [LocalHttpServer] 200 OK - pbi_KpiSales_122652091.html (7895 bytes)
+[12:26:52.881] [LocalHttpServer] 200 OK - pbi_KpiInventoryTurn_122652129.html (7895 bytes)
+[12:26:52.882] [LocalHttpServer] 200 OK - pbi_CategoryInventoryChart_122652176.html (7897 bytes)
+[12:26:52.882] [LocalHttpServer] 200 OK - pbi_SalesTrendChart_122652154.html (7897 bytes)
+[12:26:52.883] [LocalHttpServer] 200 OK - pbi_KpiReturnRate_122652136.html (7895 bytes)
+[12:26:52.884] [LocalHttpServer] 200 OK - pbi_KpiAvgOrder_122652144.html (7895 bytes)
+[12:26:52.933] [HomePage] KpiSales (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:26:52.938] [HomePage] KpiSales (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiSales_122652091.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:26:52.946] [HomePage] KpiInventoryTurn (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:26:52.947] [HomePage] KpiInventoryTurn (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiInventoryTurn_122652129.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:26:52.947] [HomePage] KpiReturnRate (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:26:52.947] [HomePage] KpiReturnRate (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiReturnRate_122652136.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:26:52.955] [HomePage] KpiAvgOrder (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:26:52.956] [HomePage] KpiAvgOrder (800ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiAvgOrder_122652144.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:26:52.977] [HomePage] SalesTrendChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:26:52.977] [HomePage] SalesTrendChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_SalesTrendChart_122652154.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:26:52.983] [HomePage] CategoryInventoryChart (800ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:26:52.984] [HomePage] CategoryInventoryChart (800ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_CategoryInventoryChart_122652176.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:26:56.011] [HomePage] CategoryInventoryChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:26:56.019] [HomePage] CategoryInventoryChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_CategoryInventoryChart_122652176.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:26:56.021] [HomePage] KpiAvgOrder (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:26:56.023] [HomePage] KpiAvgOrder (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiAvgOrder_122652144.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:26:56.156] [HomePage] KpiReturnRate (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:26:56.157] [HomePage] KpiReturnRate (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiReturnRate_122652136.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:26:56.160] [HomePage] SalesTrendChart (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=1596, Height=340, IsVisible=True
+[12:26:56.161] [HomePage] SalesTrendChart (3000ms) 네이티브 WKWebView - Frame={{5, 5}, {1596, 340}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_SalesTrendChart_122652154.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:26:56.222] [HomePage] KpiSales (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:26:56.223] [HomePage] KpiSales (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiSales_122652091.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16
+[12:26:56.228] [HomePage] KpiInventoryTurn (3000ms 후) Handler=Microsoft.Maui.Handlers.WebViewHandler, PlatformView=Microsoft.Maui.Platform.MauiWKWebView, Width=240.20001220703125, Height=140, IsVisible=True
+[12:26:56.228] [HomePage] KpiInventoryTurn (3000ms) 네이티브 WKWebView - Frame={{21, 0}, {240.20001220703125, 140}}, IsLoading=True, Url=http://127.0.0.1:51823/pbi_KpiInventoryTurn_122652129.html, Hidden=False, Alpha=1, Superview=Microsoft.Maui.Platform.LayoutView, Layer.CornerRadius=16

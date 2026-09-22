@@ -7,6 +7,7 @@ public partial class DataLookupPage : ContentPage
     public DataLookupPage()
     {
         InitializeComponent();
+        TopNav.SetActiveRoute("datalookup");
         BindingContext = new DataLookupViewModel();
     }
 }

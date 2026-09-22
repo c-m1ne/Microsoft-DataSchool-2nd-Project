@@ -38,5 +38,16 @@
         <string>Assets.xcassets/appicon.appiconset</string>
         <key>UIUserInterfaceStyle</key>
         <string>Dark</string>
+        <!-- MSAL 로그인 콜백을 앱으로 돌려받기 위한 URL 스킴 (Solar-Client 앱 등록의
+             리디렉션 URI msauth.com.companyname.fashionaidashboard.client://auth 와 일치해야 함) -->
+        <key>CFBundleURLTypes</key>
+        <array>
+                <dict>
+                        <key>CFBundleURLSchemes</key>
+                        <array>
+                                <string>msauth.$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+                        </array>
+                </dict>
+        </array>
 </dict>
 </plist>

@@ -2,6 +2,10 @@
 
 	<PropertyGroup>
 		<TargetFrameworks>net10.0-maccatalyst</TargetFrameworks>
+		<!-- 팀원 PC는 Windows라서, Windows에서 빌드할 때만 net10.0-windows 타겟을 추가한다.
+		     내(Mac) 환경에서 아무 -f 없이 dotnet build를 돌려도 maccatalyst만 잡히도록
+		     조건부로 붙인다 (안 그러면 Mac에서 기본 빌드 시 windows 타겟까지 같이 시도돼서 실패함). -->
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
 		<OutputType>Exe</OutputType>
 		<RootNamespace>FashionAiDashboard.Client</RootNamespace>
 		<UseMaui>true</UseMaui>
@@ -17,13 +21,17 @@
 
 		<!-- net10.0-maccatalyst + Xcode 26.6 워크로드로 버전이 정확히 맞으므로
 		     기존의 SDK 버전 검증 우회 옵션들은 더 이상 필요 없어 제거함 -->
+
+		<!-- Windows 전용 설정 (Windows에서 net10.0-windows10.0.19041.0으로 빌드될 때만 적용) -->
+		<WindowsPackageType Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">None</WindowsPackageType>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<!-- App Icon -->
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
 		<!-- Splash Screen -->
-		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#1A1A1A" BaseSize="200,200" />
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
 		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="false" />
@@ -35,6 +43,8 @@
 
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="Microsoft.Identity.Client" Version="4.89.0" />
+		<PackageReference Include="Microsoft.Identity.Client.Broker" Version="4.89.0" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.101" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
 	</ItemGroup>

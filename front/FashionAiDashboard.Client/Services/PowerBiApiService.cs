@@ -1,0 +1,266 @@
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using FashionAiDashboard.Client.Models;
+
+namespace FashionAiDashboard.Client.Services;
+
+// 홈 화면 WebView가 이 서비스를 통해 백엔드(PowerBiController → PowerBiEmbedService)에서
+// 임베드 URL/토큰을 받아온다. appsettings.json의 PowerBi:WorkspaceId/ReportId가
+// 041 계정 전용 새 워크스페이스("Solar-Home-041")의 리포트를 가리키도록
+// 이미 갱신되어 있으므로, 이 서비스는 그 값만 그대로 화면에 그려주면 된다.
+public class PowerBiApiService
+{
+    // 실패 시 null을 조용히 반환하는 대신, 단계별로 구체적인 예외를 던진다 —
+    // 홈 화면 상태 메시지(PowerBiStatusText)에 그대로 표시되어 원인을 바로 알 수 있다.
+    public async Task<PowerBiEmbedInfo?> GetHomeEmbedInfoAsync()
+    {
+        string? token;
+        try
+        {
+            token = await TokenProvider.GetAccessTokenAsync();
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException($"토큰 발급 단계에서 예외: {ex.GetType().Name} - {ex.Message}", ex);
+        }
+
+        if (string.IsNullOrEmpty(token))
+            throw new InvalidOperationException("토큰이 비어있음 (TokenProvider가 null/빈 문자열 반환)");
+
+        using var http = new HttpClient { BaseAddress = new Uri(AuthConfig.ApiBaseUrl), Timeout = TimeSpan.FromSeconds(20) };
+        http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+        HttpResponseMessage response;
+        try
+        {
+            response = await http.GetAsync("/api/powerbi/embed-info");
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException($"HTTP 요청 단계에서 예외 (BaseAddress={AuthConfig.ApiBaseUrl}): {ex.GetType().Name} - {ex.Message}", ex);
+        }
+
+        if (!response.IsSuccessStatusCode)
+        {
+            var body = await response.Content.ReadAsStringAsync();
+            throw new InvalidOperationException($"서버 응답 실패: {(int)response.StatusCode} {response.ReasonPhrase} / body: {body}");
+        }
+
+        PowerBiEmbedInfo? info;
+        try
+        {
+            var rawBody = await response.Content.ReadAsStringAsync();
+            info = System.Text.Json.JsonSerializer.Deserialize<PowerBiEmbedInfo>(rawBody, new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException($"JSON 파싱 실패: {ex.GetType().Name} - {ex.Message}", ex);
+        }
+
+        if (info is null)
+            throw new InvalidOperationException("파싱 결과가 null (서버 응답 본문이 예상 형식이 아님)");
+
+        if (string.IsNullOrEmpty(info.EmbedToken) || string.IsNullOrEmpty(info.EmbedUrl) || string.IsNullOrEmpty(info.ReportId))
+            throw new InvalidOperationException($"응답 필드 누락: tokenLen={info.EmbedToken?.Length ?? 0}, embedUrlLen={info.EmbedUrl?.Length ?? 0}, reportId='{info.ReportId}'");
+
+        return info;
+    }
+
+    // powerbi-client(JS SDK, CDN)로 리포트 전체 페이지를 그리는 HTML (참고/폴백용으로 남겨둠).
+    // 실제 홈 화면은 아래 BuildVisualEmbedHtml로 KPI/차트 한 자리씩 따로 그린다.
+    public static string BuildEmbedHtml(PowerBiEmbedInfo info)
+    {
+        return $$"""
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="utf-8" />
+            <script src="https://cdn.jsdelivr.net/npm/powerbi-client@2.23.1/dist/powerbi.min.js"></script>
+            <style>
+                html, body, #reportContainer { margin:0; padding:0; width:100%; height:100%; background:transparent; }
+            </style>
+        </head>
+        <body>
+            <div id="reportContainer"></div>
+            <script>
+                var models = window['powerbi-client'].models;
+                var config = {
+                    type: 'report',
+                    tokenType: models.TokenType.Embed,
+                    accessToken: "{{info.EmbedToken}}",
+                    embedUrl: "{{info.EmbedUrl}}",
+                    id: "{{info.ReportId}}",
+                    permissions: models.Permissions.Read,
+                    settings: {
+                        panes: { filters: { visible: false }, pageNavigation: { visible: false } },
+                        background: models.BackgroundType.Transparent
+                    }
+                };
+                var container = document.getElementById('reportContainer');
+                window.powerbi.embed(container, config);
+            </script>
+        </body>
+        </html>
+        """;
+    }
+
+    // Report/definition/pages/f35865e4b008223ecce8 아래 각 visual.json의 "name" 값(v3.pbix 직접 확인, 2026-09-22 갱신).
+    // 페이지가 하나뿐이라 pageName은 전부 동일하고 visualName만 다르다.
+    // KPI 카드(SalesCard/ReturnRateCard/AvgOrderCard/InventoryTurnCard)는 추세 축·대상 필드가
+    // 추가되면서 시각적 개체 자체가 재생성돼 GUID가 이전(v2)과 전부 다르다 — 예전 GUID로
+    // 두면 embed가 "visualNotFound"로 조용히 실패하니 반드시 이 값들로 맞춰야 한다.
+    // 재구매율(RepeatPurchaseCard)은 v3 리디자인에서 제외되어 더 이상 존재하지 않는다.
+    public static class HomeReportVisuals
+    {
+        public const string PageName = "f35865e4b008223ecce8";
+        public const string SalesCard = "fec08dd098d159805c55";           // 이번 달 매출 (KPI)
+        public const string ReturnRateCard = "d7a3e26a876c364aa1ad";      // 반품율 (KPI)
+        public const string AvgOrderCard = "26bd28c5d98702097acb";        // 평균 주문금액 (KPI)
+        public const string InventoryTurnCard = "ff432ab6bc63799ad908";   // 재고 회전율 (KPI)
+        public const string SalesTrendChart = "73b167413c95481b4312";     // 최근 14일 매출 추이 (lineChart)
+        public const string CategoryInventoryChart = "872e103b6db2ecb4a9b3"; // 카테고리별 재고 현황 (columnChart)
+        public const string SalesPieChart = "dc96b6fd5c9059088ace";       // 매출액 (pieChart)
+        public const string ReturnReasonChart = "4087d16ad4d298847508";   // 반품 현황 (clusteredBarChart)
+        public const string StoreMapChart = "cc8f03efa9c007969702";       // 매장 별 매출 (map)
+    }
+
+    // KPI 카드/차트를 각자 자리에 하나씩 그리기 위한 개별 비주얼 임베드.
+    // 리포트 전체가 아니라 pageName+visualName으로 지정한 시각적 개체 하나만 렌더링한다.
+    // isCard: true면 카드(숫자 하나)라서 잘리지 않게 FitToPage로 맞추고,
+    //         false(차트)면 가로 폭에 맞추는 FitToWidth를 쓴다.
+    // filterTable/filterColumn: 캘린더로 고른 조회 기간이 걸릴 기준 테이블/컬럼
+    //         (매출·주문 계열은 orders/order_date, 반품 사유 분포는 return_request/request_date).
+    // rangeStart/rangeEnd: 로드 직후('loaded' 이벤트) 자동으로 걸어 줄 초기 날짜 범위.
+    //         이후 사용자가 캘린더에서 "적용"을 누르면 HomePage.xaml.cs가 EvaluateJavaScriptAsync로
+    //         같은 window.applyDateFilter를 다시 호출한다 (재임베드 없이 setFilters만 다시 호출).
+    public static string BuildVisualEmbedHtml(
+        PowerBiEmbedInfo info,
+        string visualName,
+        bool isCard,
+        string filterTable = "orders",
+        string filterColumn = "order_date",
+        DateTime? rangeStart = null,
+        DateTime? rangeEnd = null)
+    {
+        var displayOption = isCard ? "FitToPage" : "FitToWidth";
+        var initialStartIso = (rangeStart ?? DateTime.Today.AddDays(-13)).ToString("yyyy-MM-dd");
+        var initialEndIso = (rangeEnd ?? DateTime.Today).ToString("yyyy-MM-dd");
+
+        // 카드/차트 모두 리포트에 적용해 둔 다크 테마(ReportThemeDark)의 배경/색을 그대로 사용한다.
+        return $$"""
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="utf-8" />
+            <script src="https://cdn.jsdelivr.net/npm/powerbi-client@2.23.1/dist/powerbi.min.js"></script>
+            <style>
+                html, body { margin:0; padding:0; width:100%; height:100%; background:#1B1B20; overflow:hidden; position:relative; }
+                #vc { position:absolute; inset:0; border-radius:20px; overflow:hidden; background:#1B1B20; }
+                #err { position:absolute; top:0; left:0; right:0; z-index:10; background:rgba(27,27,32,0.92); }
+            </style>
+        </head>
+        <body>
+            <div id="vc"></div>
+            <div id="err" style="display:block; color:#9a9aa5; font:12px monospace; padding:10px; white-space:pre-wrap;">스크립트 실행됨 - 임베드 시도 중...</div>
+            <script>
+                var __settled = false;
+                function showError(msg, color) {
+                    __settled = true;
+                    var e = document.getElementById('err');
+                    e.style.display = 'block';
+                    e.style.color = color || '#ff8a8a';
+                    e.textContent = String(msg);
+                }
+                // 필터가 실제로 걸렸는지 눈으로 바로 확인할 수 있도록, 성공 시 잠깐 초록색으로
+                // 표시했다가 1.5초 뒤 사라진다 (디버깅용 — 문제 없다고 확인되면 나중에 지워도 됨).
+                function flashOk(msg) {
+                    var e = document.getElementById('err');
+                    e.style.display = 'block';
+                    e.style.color = '#7CFFB2';
+                    e.textContent = String(msg);
+                    setTimeout(function () {
+                        if (e.textContent === msg) e.style.display = 'none';
+                    }, 1500);
+                }
+                window.onerror = function (msg, src, line, col, err) {
+                    showError('JS 오류: ' + msg + ' (' + line + ':' + col + ')');
+                };
+                setTimeout(function () {
+                    if (!__settled) {
+                        showError('시간 초과: 8초 안에 로드/에러 이벤트가 없음 (네트워크 접근 문제 가능성)');
+                    }
+                }, 8000);
+                try {
+                    if (!window['powerbi-client']) {
+                        showError('powerbi-client SDK 로드 실패 (CDN 접근 불가?)');
+                    } else {
+                        var models = window['powerbi-client'].models;
+                        var config = {
+                            type: 'visual',
+                            tokenType: models.TokenType.Embed,
+                            accessToken: "{{info.EmbedToken}}",
+                            embedUrl: "{{info.EmbedUrl}}",
+                            id: "{{info.ReportId}}",
+                            pageName: "{{HomeReportVisuals.PageName}}",
+                            visualName: "{{visualName}}",
+                            permissions: models.Permissions.Read,
+                            settings: {
+                                background: models.BackgroundType.Default,
+                                layoutType: models.LayoutType.Custom,
+                                customLayout: { displayOption: models.DisplayOption["{{displayOption}}"] },
+                                visualSettings: {
+                                    visualHeaders: [
+                                        { settings: { visible: false } }
+                                    ]
+                                }
+                            }
+                        };
+                        var container = document.getElementById('vc');
+                        var embedded = window.powerbi.embed(container, config);
+
+                        // 조회 기간 캘린더 필터 브릿지 — HomePage.xaml.cs가 "적용"을 누를 때마다
+                        // WebView.EvaluateJavaScriptAsync로 이 함수를 다시 호출한다.
+                        // table/column을 생략하면 이 비주얼이 원래 쓰던 기준(filterTable/filterColumn)을 그대로 쓴다.
+                        window.applyDateFilter = function (startIso, endIso, tableName, columnName) {
+                            var filter = {
+                                $schema: "http://powerbi.com/product/schema#advanced",
+                                target: {
+                                    table: tableName || "{{filterTable}}",
+                                    column: columnName || "{{filterColumn}}"
+                                },
+                                logicalOperator: "And",
+                                conditions: [
+                                    { operator: "GreaterThanOrEqual", value: startIso },
+                                    { operator: "LessThanOrEqual", value: endIso }
+                                ]
+                            };
+                            if (!embedded || !embedded.setFilters) {
+                                showError('이 비주얼은 setFilters를 지원하지 않음 (SDK 버전/임베드 타입 확인 필요)');
+                                return;
+                            }
+                            embedded.setFilters([filter]).then(function () {
+                                flashOk('필터 적용됨: ' + startIso + ' ~ ' + endIso);
+                            }).catch(function (e) {
+                                showError('필터 적용 오류: ' + (e && e.message ? e.message : JSON.stringify(e)));
+                            });
+                        };
+
+                        embedded.on('error', function (event) {
+                            showError('임베드 오류: ' + JSON.stringify(event.detail));
+                        });
+                        embedded.on('loaded', function () {
+                            __settled = true;
+                            document.getElementById('err').style.display = 'none';
+                            // 로드 직후 현재 선택된 기간을 자동으로 걸어준다.
+                            window.applyDateFilter("{{initialStartIso}}", "{{initialEndIso}}");
+                        });
+                    }
+                } catch (ex) {
+                    showError('embed() 예외: ' + ex.message);
+                }
+            </script>
+        </body>
+        </html>
+        """;
+    }
+}

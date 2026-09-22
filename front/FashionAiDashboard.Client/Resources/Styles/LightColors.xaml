@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                     x:Class="FashionAiDashboard.Client.Resources.Styles.LightColors">
+
+    <!--
+        라이트 테마 오버라이드 (Microsoft Azure Portal 실제 색상 기준).
+        Colors.xaml(다크 기준값)이 항상 먼저 병합되어 있고, 라이트 선택 시 이 사전이
+        그 뒤에 추가로 병합되어 같은 키만 덮어씁니다. 여기 없는 키(위험도 5단계 배지,
+        로그인/랜딩 화면의 오로라 그라데이션 등)는 다크 값을 그대로 유지합니다 —
+        로그인 화면은 두 테마 공통의 고정 브랜드 연출로 남겨두었습니다.
+    -->
+
+    <!-- Accent: Azure 포털의 대표 블루 (다크 테마의 브랜드 핑크 대신) -->
+    <Color x:Key="Accent">#0078D4</Color>
+    <Color x:Key="AccentHover">#106EBE</Color>
+    <Color x:Key="AccentSoft">#DEECF9</Color>
+
+    <!-- 배경/표면 -->
+    <Color x:Key="Surface">#FFFFFF</Color>
+    <Color x:Key="Bg">#FAF9F8</Color>
+    <Color x:Key="SidebarBg">#FAF9F8</Color>
+
+    <!-- 텍스트 -->
+    <Color x:Key="TextPrimary">#201F1E</Color>
+    <Color x:Key="TextOnDark">#FFFFFF</Color>
+    <Color x:Key="TextMuted">#605E5C</Color>
+    <Color x:Key="TextDisabled">#A19F9D</Color>
+
+    <!-- 경계선 -->
+    <Color x:Key="BorderSubtle">#E1DFDD</Color>
+    <Color x:Key="BorderDefault">#C8C6C4</Color>
+    <Color x:Key="GridLine">#EDEBE9</Color>
+
+    <!-- 상태 색 (승인/반려/대기) -->
+    <Color x:Key="StatusApproved">#107C10</Color>
+    <Color x:Key="StatusRejected">#D13438</Color>
+    <Color x:Key="StatusPending">#9A6700</Color>
+
+    <!-- 카드 앰비언트 그림자: 다크의 검정 대신 은은한 회색으로 -->
+    <Color x:Key="CardShadow">#C8C6C4</Color>
+
+</ResourceDictionary>

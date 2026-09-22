@@ -7,6 +7,7 @@ public partial class CollabHubPage : ContentPage
     public CollabHubPage()
     {
         InitializeComponent();
+        TopNav.SetActiveRoute("collabhub");
         BindingContext = new CollabHubViewModel();
     }
 }

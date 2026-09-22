@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using FashionAiDashboard.Client.Services;
 using FashionAiDashboard.Client.Views;
 
 namespace FashionAiDashboard.Client;
@@ -26,6 +27,7 @@ public partial class App : Application
         };
 
         InitializeComponent();
+        ThemeService.Initialize();
     }
 
     protected override Window CreateWindow(IActivationState? activationState)

@@ -9,6 +9,7 @@ public enum RecommendationStatus
 
 public class ReorderRecommendation
 {
+    public int Id { get; set; }
     public string SkuCode { get; set; } = "";
     public string StyleName { get; set; } = "";
     public string CategoryCode { get; set; } = "";

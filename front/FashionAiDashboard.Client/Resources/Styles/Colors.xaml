@@ -4,6 +4,8 @@
 
     <!-- ===== Brand Accent (Poppy Pink 계열, 다크/라이트 공통 유지) ===== -->
     <Color x:Key="Accent">#F33283</Color>
+    <!-- 카드 앰비언트 그림자 색 (라이트 테마에서는 LightColors.xaml이 이 키를 부드러운 회색으로 덮어씀) -->
+    <Color x:Key="CardShadow">#000000</Color>
     <Color x:Key="AccentHover">#FF80B4</Color>
     <Color x:Key="AccentSoft">#FFADD7</Color>
 

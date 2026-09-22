@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FashionAiDashboard.Client.Views.SettingsPage"
+             Title="설정"
+             BackgroundColor="{DynamicResource Bg}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="28" Spacing="18" MaximumWidthRequest="560" HorizontalOptions="Center">
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Grid.Column="0" Text="설정" FontSize="24" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                <Button Grid.Column="1" Text="✕" Clicked="OnCloseClicked" BackgroundColor="Transparent"
+                        TextColor="{DynamicResource TextMuted}" FontSize="18" Padding="4" />
+            </Grid>
+
+            <Label Text="테마" FontSize="16" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" Margin="0,10,0,0" />
+            <Label Text="대시보드 전체 색상을 선택하세요. 라이트 테마는 Microsoft Azure 포털 색상을 기준으로 합니다."
+                   FontSize="13" TextColor="{DynamicResource TextMuted}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+
+                <Border x:Name="DarkOption" Grid.Column="0" StrokeThickness="1.5"
+                        StrokeShape="RoundRectangle 14" BackgroundColor="{DynamicResource Surface}" Padding="16">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnDarkTapped" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10">
+                        <Border HeightRequest="56" StrokeThickness="0" StrokeShape="RoundRectangle 8" BackgroundColor="#101014" />
+                        <Label Text="다크" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                        <Label x:Name="DarkCheckLabel" Text="✓ 선택됨" FontSize="12" TextColor="{DynamicResource Accent}" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border x:Name="LightOption" Grid.Column="1" StrokeThickness="1.5"
+                        StrokeShape="RoundRectangle 14" BackgroundColor="{DynamicResource Surface}" Padding="16">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnLightTapped" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="10">
+                        <Border HeightRequest="56" StrokeThickness="0" StrokeShape="RoundRectangle 8" BackgroundColor="#0078D4" />
+                        <Label Text="라이트 (Azure)" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                        <Label x:Name="LightCheckLabel" Text="✓ 선택됨" FontSize="12" TextColor="{DynamicResource Accent}" IsVisible="False" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <Label FontSize="12" TextColor="{DynamicResource TextMuted}" Margin="0,10,0,0"
+                   Text="변경 사항은 대부분 화면에 즉시 반영됩니다. 승인이력 화면의 상태·위험도 배지 색상은 해당 화면을 다시 열어야 완전히 반영됩니다." />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -2,40 +2,28 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FashionAiDashboard.Client.Views.AuthFlowPage"
-             BackgroundColor="Black">
+             BackgroundColor="#1A1A1A">
 
-    <Grid x:Name="RootGrid">
-        <Grid.GestureRecognizers>
-            <PointerGestureRecognizer PointerMoved="OnAuroraPointerMoved" />
-        </Grid.GestureRecognizers>
-        <Grid.Background>
-            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                <GradientStop Color="#08050D" Offset="0.0" />
-                <GradientStop Color="#1C1030" Offset="0.55" />
-                <GradientStop Color="#2A1642" Offset="1.0" />
-            </LinearGradientBrush>
-        </Grid.Background>
+    <!-- 스플래시/로그인 화면 전체를 은은한 검정(#1A1A1A)으로 통일. -->
+    <Grid x:Name="RootGrid" BackgroundColor="#1A1A1A">
 
-        <!-- 오로라 배경: 스플래시/로그인 화면 공통으로 계속 움직임 -->
-        <GraphicsView x:Name="AuroraView" />
+        <!-- 1단계: 로고 + 로딩바 (검정 배경) -->
+        <Grid x:Name="LogoSplashLayer" BackgroundColor="#1A1A1A">
+            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="28">
+                <Image Source="brand_logo.png" WidthRequest="120" HeightRequest="120" HorizontalOptions="Center" />
+                <ProgressBar x:Name="SplashProgressBar" WidthRequest="220" HeightRequest="4"
+                             ProgressColor="#E73378" Progress="0" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Grid>
 
-        <!-- 랜딩 스플래시 레이어 -->
-        <Grid x:Name="SplashLayer">
-            <Grid RowDefinitions="*,Auto,*" HorizontalOptions="Center" VerticalOptions="Center">
-
-                <Label Grid.Row="1" x:Name="SplashLabel" FontSize="76" FontAttributes="Bold" TextColor="White"
-                       HorizontalOptions="Center" VerticalOptions="Center">
-                    <Label.Shadow>
-                        <Shadow Brush="{StaticResource Accent}" Opacity="0.55" Radius="18" Offset="0,6" />
-                    </Label.Shadow>
-                </Label>
-
-                <Button Grid.Row="2" x:Name="GoToLoginButton" Text="로그인 하러가기"
-                        Style="{StaticResource PrimaryButtonStyle}"
-                        HorizontalOptions="Center" VerticalOptions="Start" Margin="0,48,0,0"
-                        Opacity="0" IsVisible="False" />
-
-            </Grid>
+        <!-- 2단계: "Solar for Microsoft" 한 글자씩 타이핑 (검정 배경, 핑크 텍스트) -->
+        <Grid x:Name="TypingLayer" BackgroundColor="#1A1A1A" Opacity="0" IsVisible="False">
+            <Label x:Name="SplashLabel" FontSize="72" FontAttributes="Bold" TextColor="#E73378"
+                   HorizontalOptions="Center" VerticalOptions="Center">
+                <Label.Shadow>
+                    <Shadow Brush="#E73378" Opacity="0.45" Radius="18" Offset="0,6" />
+                </Label.Shadow>
+            </Label>
         </Grid>
 
         <!-- 로그인 레이어 (처음엔 투명 + 숨김, 크로스페이드로 나타남) -->
@@ -48,30 +36,21 @@
                 </Border.Shadow>
 
                 <VerticalStackLayout Spacing="24">
+                    <!-- 애플 로그인 화면 느낌: 카드 상단 중앙에 브랜드 로고 -->
+                    <Image Source="brand_logo.png" WidthRequest="56" HeightRequest="56" HorizontalOptions="Center" />
+
                     <Label Text="Login" FontSize="32" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
 
-                    <VerticalStackLayout Spacing="8">
-                        <Label Text="아이디" FontSize="13" TextColor="#B3FFFFFF" />
-                        <Entry Placeholder="team51 ~ team55" PlaceholderColor="#80FFFFFF" TextColor="White"
-                               FontSize="17" HeightRequest="48" Text="{Binding Username}" />
-                        <BoxView HeightRequest="1" Color="#33FFFFFF" />
-                    </VerticalStackLayout>
+                    <Label Text="회사 Microsoft 계정으로 로그인해주세요." FontSize="14" TextColor="#B3FFFFFF"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center" />
 
-                    <VerticalStackLayout Spacing="8">
-                        <Label Text="비밀번호" FontSize="13" TextColor="#B3FFFFFF" />
-                        <Entry Placeholder="비밀번호" PlaceholderColor="#80FFFFFF" TextColor="White"
-                               FontSize="17" HeightRequest="48" IsPassword="True" Text="{Binding Password}" />
-                        <BoxView HeightRequest="1" Color="#33FFFFFF" />
-                    </VerticalStackLayout>
+                    <Label Text="{Binding ErrorText}" TextColor="{StaticResource StatusRejected}" FontSize="13"
+                           HorizontalOptions="Center" HorizontalTextAlignment="Center" />
 
-                    <Label Text="{Binding ErrorText}" TextColor="{StaticResource StatusRejected}" FontSize="13" HorizontalOptions="Center" />
-
-                    <Button Text="로그인" Command="{Binding LoginCommand}" Style="{StaticResource PrimaryButtonStyle}"
+                    <Button Text="Microsoft 계정으로 로그인" Command="{Binding LoginCommand}" Style="{StaticResource PrimaryButtonStyle}"
                             FontSize="18" HeightRequest="54" HorizontalOptions="Fill" />
 
                     <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="White" HeightRequest="22" />
-
-                    <Label Text="데모 계정: team51~55 / 비밀번호 1234" FontSize="12.5" TextColor="#80FFFFFF" HorizontalOptions="Center" />
                 </VerticalStackLayout>
             </Border>
         </Grid>

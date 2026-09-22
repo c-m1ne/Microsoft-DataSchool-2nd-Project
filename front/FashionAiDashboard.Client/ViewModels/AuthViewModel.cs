@@ -9,14 +9,12 @@ public partial class AuthViewModel : ObservableObject
 {
     private readonly IAuthService _authService;
 
-    [ObservableProperty] private string username = "";
-    [ObservableProperty] private string password = "";
     [ObservableProperty] private string errorText = "";
     [ObservableProperty] private bool isBusy;
 
     public event Action<UserAccount>? LoginSucceeded;
 
-    public AuthViewModel() : this(new MockAuthService()) { }
+    public AuthViewModel() : this(new EntraAuthService()) { }
 
     public AuthViewModel(IAuthService authService)
     {
@@ -28,15 +26,10 @@ public partial class AuthViewModel : ObservableObject
     {
         if (IsBusy) return;
         ErrorText = "";
-
-        if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(Password))
-        {
-            ErrorText = "아이디와 비밀번호를 입력해주세요.";
-            return;
-        }
-
         IsBusy = true;
-        var result = await _authService.LoginAsync(Username, Password);
+
+        var result = await _authService.LoginAsync();
+
         IsBusy = false;
 
         if (result.Success && result.User is not null)

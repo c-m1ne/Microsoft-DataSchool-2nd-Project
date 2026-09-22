@@ -1,0 +1,35 @@
+{
+    "name": "Solar Dark",
+    "dataColors": ["#F33283", "#FF80B4", "#FFADD7", "#B8215E", "#845EC2", "#22C55E", "#F59E0B", "#EF4444"],
+    "background": "#101014",
+    "foreground": "#FFFFFF",
+    "tableAccent": "#F33283",
+    "good": "#22C55E",
+    "neutral": "#F59E0B",
+    "bad": "#EF4444",
+    "maximum": "#F33283",
+    "center": "#FF80B4",
+    "minimum": "#1B1B20",
+    "null": "#66FFFFFF",
+    "textClasses": {
+        "callout": { "color": "#FFFFFF" },
+        "title": { "color": "#FFFFFF" },
+        "label": { "color": "#CCFFFFFF" },
+        "header": { "color": "#FFFFFF" }
+    },
+    "visualStyles": {
+        "*": {
+            "*": {
+                "background": [{ "show": true, "color": { "solid": { "color": "#1B1B20" } }, "transparency": 0 }],
+                "border": [{ "show": false }],
+                "outspacePane": [{ "backgroundColor": { "solid": { "color": "#101014" } } }]
+            }
+        },
+        "card": {
+            "*": {
+                "labels": [{ "color": { "solid": { "color": "#FFFFFF" } } }],
+                "categoryLabels": [{ "color": { "solid": { "color": "#99FFFFFF" } } }]
+            }
+        }
+    }
+}

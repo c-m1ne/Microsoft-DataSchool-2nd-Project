@@ -1,19 +1,43 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:conv="clr-namespace:FashionAiDashboard.Client.Converters"
+             xmlns:controls="clr-namespace:FashionAiDashboard.Client.Controls"
              x:Class="FashionAiDashboard.Client.Views.CollabHubPage"
              Title="협업 허브"
-             BackgroundColor="{StaticResource Bg}">
+             BackgroundColor="{DynamicResource Bg}">
 
-    <Grid ColumnDefinitions="260,*,240" ColumnSpacing="0">
+    <ContentPage.Resources>
+        <conv:HexToColorConverter x:Key="HexToColor" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+        <controls:TopNavBar Grid.Row="0" x:Name="TopNav" />
+
+        <Grid Grid.Row="1" ColumnSpacing="0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="{Binding LeftColumnWidth}" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="{Binding RightColumnWidth}" />
+        </Grid.ColumnDefinitions>
 
         <!-- ===== 좌측: 인원 목록 ===== -->
-        <Border Grid.Column="0" BackgroundColor="{StaticResource Surface}" StrokeThickness="0">
-            <Grid RowDefinitions="Auto,*" Padding="0">
-                <Label Grid.Row="0" Text="채팅" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}"
+        <Border Grid.Column="0" BackgroundColor="{DynamicResource Surface}" StrokeThickness="0"
+                IsVisible="{Binding IsLeftPanelOpen}">
+            <Grid RowDefinitions="Auto,Auto,*" Padding="0">
+                <Label Grid.Row="0" Text="채팅" FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}"
                        Padding="18,18,18,10" />
 
-                <CollectionView Grid.Row="1" ItemsSource="{Binding StaffList}">
+                <Border Grid.Row="1" BackgroundColor="{DynamicResource Bg}" Stroke="{DynamicResource BorderSubtle}"
+                        StrokeThickness="1" StrokeShape="RoundRectangle 10" Margin="14,0,14,12" Padding="10,0">
+                    <Entry Placeholder="구성원 검색" Text="{Binding StaffSearchText}" FontSize="13" HeightRequest="36" />
+                </Border>
+
+                <CollectionView Grid.Row="2" ItemsSource="{Binding FilteredStaffList}">
+                    <CollectionView.EmptyView>
+                        <Label Text="{Binding EmptyStaffListMessage}" FontSize="13" TextColor="{DynamicResource TextMuted}"
+                               Padding="18,10" />
+                    </CollectionView.EmptyView>
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
                             <Grid ColumnDefinitions="42,*" Padding="14,9" ColumnSpacing="10">
@@ -27,14 +51,21 @@
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectStaffCommand}"
                                         CommandParameter="{Binding .}" />
                                 </Grid.GestureRecognizers>
-                                <Border Grid.Column="0" WidthRequest="42" HeightRequest="42" StrokeThickness="0"
-                                        StrokeShape="Ellipse" BackgroundColor="{StaticResource Accent}">
-                                    <Label Text="{Binding Initial}" TextColor="White" FontAttributes="Bold"
-                                           HorizontalOptions="Center" VerticalOptions="Center" FontSize="15" />
-                                </Border>
+
+                                <Grid Grid.Column="0" WidthRequest="42" HeightRequest="42">
+                                    <Border WidthRequest="42" HeightRequest="42" StrokeThickness="0"
+                                            StrokeShape="Ellipse" BackgroundColor="{Binding AvatarColorHex, Converter={StaticResource HexToColor}}">
+                                        <Label Text="{Binding Initial}" TextColor="White" FontAttributes="Bold"
+                                               HorizontalOptions="Center" VerticalOptions="Center" FontSize="15" />
+                                    </Border>
+                                    <Border WidthRequest="12" HeightRequest="12" StrokeThickness="2" Stroke="{DynamicResource Surface}"
+                                            StrokeShape="Ellipse" HorizontalOptions="End" VerticalOptions="End"
+                                            BackgroundColor="{DynamicResource StatusApproved}" IsVisible="{Binding IsOnline}" />
+                                </Grid>
+
                                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
-                                    <Label Text="{Binding Name}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
-                                    <Label Text="{Binding Title}" FontSize="11.5" TextColor="{StaticResource TextMuted}" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Name}" FontSize="14" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                                    <Label Text="{Binding Title}" FontSize="11.5" TextColor="{DynamicResource TextMuted}" LineBreakMode="TailTruncation" />
                                 </VerticalStackLayout>
                             </Grid>
                         </DataTemplate>
@@ -44,129 +75,315 @@
         </Border>
 
         <!-- ===== 가운데: 게시판 또는 채팅 ===== -->
-        <Grid Grid.Column="1" BackgroundColor="{StaticResource Bg}">
+        <Grid Grid.Column="1" BackgroundColor="{DynamicResource Bg}" RowDefinitions="Auto,*">
 
-            <!-- 게시판 -->
-            <Grid IsVisible="{Binding IsBoardView}" RowDefinitions="Auto,*" Padding="24">
-                <Label Grid.Row="0" Text="게시판" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" Margin="0,0,0,16" />
-
-                <ScrollView Grid.Row="1">
-                    <VerticalStackLayout Spacing="14">
-                        <CollectionView ItemsSource="{Binding BoardPosts}">
-                            <CollectionView.ItemTemplate>
-                                <DataTemplate>
-                                    <Border Style="{StaticResource CardStyle}" Margin="0,0,0,4">
-                                        <VerticalStackLayout Spacing="8">
-                                            <Grid ColumnDefinitions="36,*,Auto" ColumnSpacing="10">
-                                                <Border Grid.Column="0" WidthRequest="36" HeightRequest="36" StrokeThickness="0"
-                                                        StrokeShape="Ellipse" BackgroundColor="{StaticResource Accent}">
-                                                    <Label Text="{Binding Author.Initial}" TextColor="White" FontAttributes="Bold"
-                                                           FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" />
-                                                </Border>
-                                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
-                                                    <Label Text="{Binding Author.Name}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
-                                                    <Label Text="{Binding Author.Title}" FontSize="11" TextColor="{StaticResource TextMuted}" />
-                                                </VerticalStackLayout>
-                                                <Label Grid.Column="2" Text="{Binding TimeText}" FontSize="11" TextColor="{StaticResource TextMuted}" VerticalOptions="Start" />
-                                            </Grid>
-                                            <Label Text="{Binding Content}" FontSize="14" TextColor="{StaticResource TextPrimary}" />
-                                        </VerticalStackLayout>
-                                    </Border>
-                                </DataTemplate>
-                            </CollectionView.ItemTemplate>
-                        </CollectionView>
-                    </VerticalStackLayout>
-                </ScrollView>
+            <!-- 좌/우 패널 열고 닫기 -->
+            <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Padding="10,8" BackgroundColor="{DynamicResource Surface}">
+                <Button Grid.Column="0" Text="&#9776;" Command="{Binding ToggleLeftPanelCommand}"
+                        Style="{StaticResource SecondaryButtonStyle}" WidthRequest="38" Padding="0" FontSize="15" />
+                <Button Grid.Column="2" Text="&#9776;" Command="{Binding ToggleRightPanelCommand}"
+                        Style="{StaticResource SecondaryButtonStyle}" WidthRequest="38" Padding="0" FontSize="15" />
             </Grid>
 
-            <!-- 채팅 -->
-            <Grid IsVisible="{Binding IsChatView}" RowDefinitions="Auto,*,Auto">
+            <Grid Grid.Row="1">
 
-                <!-- 채팅 헤더 -->
-                <Grid Grid.Row="0" ColumnDefinitions="Auto,36,*" Padding="16,14" ColumnSpacing="10"
-                      BackgroundColor="{StaticResource Surface}">
-                    <Button Grid.Column="0" Text="←" Command="{Binding BackToBoardCommand}"
-                            Style="{StaticResource SecondaryButtonStyle}" WidthRequest="42" Padding="0" FontSize="16" />
-                    <Border Grid.Column="1" WidthRequest="36" HeightRequest="36" StrokeThickness="0"
-                            StrokeShape="Ellipse" BackgroundColor="{StaticResource Accent}">
-                        <Label Text="{Binding SelectedStaff.Initial}" TextColor="White" FontAttributes="Bold"
-                               FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" />
-                    </Border>
-                    <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Spacing="0">
-                        <Label Text="{Binding SelectedStaff.Name}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
-                        <Label Text="{Binding SelectedStaff.Title}" FontSize="11.5" TextColor="{StaticResource TextMuted}" />
-                    </VerticalStackLayout>
+                <!-- 게시판 -->
+                <Grid IsVisible="{Binding IsBoardView}" RowDefinitions="Auto,Auto,*">
+
+                    <!-- 탭 (Teams 채널 스타일, '게시물'만 활성) + 새 게시물 버튼 -->
+                    <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,Auto,*,Auto" Padding="24,18,24,10" ColumnSpacing="28">
+                        <VerticalStackLayout Grid.Column="0" Spacing="8">
+                            <Label Text="게시물" FontSize="15" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                            <BoxView HeightRequest="2.5" BackgroundColor="{DynamicResource Accent}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="공지사항" FontSize="15" TextColor="{DynamicResource TextMuted}" VerticalOptions="Start" Margin="0,0,0,8" />
+                        <Label Grid.Column="2" Text="파일" FontSize="15" TextColor="{DynamicResource TextMuted}" VerticalOptions="Start" Margin="0,0,0,8" />
+                        <Button Grid.Column="4" Text="+ 새 게시물 작성" Command="{Binding OpenComposerCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}" FontSize="13" Padding="16,9" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView Grid.Row="1" HeightRequest="1" BackgroundColor="{DynamicResource BorderSubtle}" Margin="24,0,24,0" />
+
+                    <ScrollView Grid.Row="2" Padding="24,16">
+                        <VerticalStackLayout Spacing="14">
+                            <CollectionView ItemsSource="{Binding BoardPosts}">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,4">
+                                            <VerticalStackLayout Spacing="8">
+                                                <Grid ColumnDefinitions="36,*,Auto,Auto" ColumnSpacing="10">
+                                                    <Border Grid.Column="0" WidthRequest="36" HeightRequest="36" StrokeThickness="0"
+                                                            StrokeShape="Ellipse" BackgroundColor="{Binding Author.AvatarColorHex, Converter={StaticResource HexToColor}}">
+                                                        <Label Text="{Binding Author.Initial}" TextColor="White" FontAttributes="Bold"
+                                                               FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" />
+                                                    </Border>
+                                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                                                        <Label Text="{Binding Author.Name}" FontSize="14" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                                                        <Label Text="{Binding Author.Title}" FontSize="11" TextColor="{DynamicResource TextMuted}" />
+                                                    </VerticalStackLayout>
+                                                    <Label Grid.Column="2" Text="{Binding TimeText}" FontSize="11" TextColor="{DynamicResource TextMuted}" VerticalOptions="Start" />
+                                                    <Button Grid.Column="3" Text="삭제" FontSize="11" Padding="8,4" BackgroundColor="Transparent"
+                                                            TextColor="{DynamicResource StatusRejected}" VerticalOptions="Start"
+                                                            IsVisible="{Binding CanDelete}"
+                                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeletePostCommand}"
+                                                            CommandParameter="{Binding .}" />
+                                                </Grid>
+                                                <Label Text="{Binding Title}" FontSize="15" FontAttributes="Bold"
+                                                       TextColor="{DynamicResource TextPrimary}" IsVisible="{Binding HasTitle}" />
+                                                <Label Text="{Binding Content}" FontSize="14" TextColor="{DynamicResource TextPrimary}"
+                                                       FontAttributes="{Binding FontAttributes}" TextDecorations="{Binding TextDecorations}" />
+                                            </VerticalStackLayout>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </VerticalStackLayout>
+                    </ScrollView>
+
                 </Grid>
 
-                <!-- 메시지 목록 -->
-                <ScrollView Grid.Row="1" Padding="20">
-                    <CollectionView ItemsSource="{Binding ChatMessages}">
-                        <CollectionView.ItemTemplate>
-                            <DataTemplate>
-                                <Grid Padding="0,5">
-                                    <Border MaximumWidthRequest="440" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="14,10">
-                                        <Border.Triggers>
-                                            <DataTrigger TargetType="Border" Binding="{Binding IsFromMe}" Value="True">
-                                                <Setter Property="HorizontalOptions" Value="End" />
-                                                <Setter Property="BackgroundColor" Value="{StaticResource Accent}" />
-                                            </DataTrigger>
-                                            <DataTrigger TargetType="Border" Binding="{Binding IsFromMe}" Value="False">
-                                                <Setter Property="HorizontalOptions" Value="Start" />
-                                                <Setter Property="BackgroundColor" Value="{StaticResource Surface}" />
-                                            </DataTrigger>
-                                        </Border.Triggers>
-                                        <VerticalStackLayout Spacing="4">
-                                            <Label Text="{Binding Text}" FontSize="14">
+                <!-- 채팅 -->
+                <Grid IsVisible="{Binding IsChatView}" RowDefinitions="Auto,*,Auto,Auto">
+
+                    <!-- 채팅 헤더 -->
+                    <Grid Grid.Row="0" ColumnDefinitions="Auto,42,*" Padding="16,14" ColumnSpacing="10"
+                          BackgroundColor="{DynamicResource Surface}">
+                        <Button Grid.Column="0" Text="←" Command="{Binding BackToBoardCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}" WidthRequest="42" Padding="0" FontSize="16" />
+
+                        <Grid Grid.Column="1" WidthRequest="42" HeightRequest="42">
+                            <Border WidthRequest="42" HeightRequest="42" StrokeThickness="0"
+                                    StrokeShape="Ellipse" BackgroundColor="{Binding SelectedStaff.AvatarColorHex, Converter={StaticResource HexToColor}}">
+                                <Label Text="{Binding SelectedStaff.Initial}" TextColor="White" FontAttributes="Bold"
+                                       FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <Border WidthRequest="12" HeightRequest="12" StrokeThickness="2" Stroke="{DynamicResource Surface}"
+                                    StrokeShape="Ellipse" HorizontalOptions="End" VerticalOptions="End"
+                                    BackgroundColor="{DynamicResource StatusApproved}" IsVisible="{Binding SelectedStaff.IsOnline}" />
+                        </Grid>
+
+                        <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Spacing="0">
+                            <Label Text="{Binding SelectedStaff.Name}" FontSize="15" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                            <Label Text="{Binding SelectedStaff.Title}" FontSize="11.5" TextColor="{DynamicResource TextMuted}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- 메시지 목록 -->
+                    <ScrollView Grid.Row="1" Padding="20">
+                        <CollectionView ItemsSource="{Binding ChatMessages}" ItemsUpdatingScrollMode="KeepLastItemInView">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="0,6">
+                                        <VerticalStackLayout Spacing="3">
+                                            <VerticalStackLayout.Triggers>
+                                                <DataTrigger TargetType="VerticalStackLayout" Binding="{Binding IsFromMe}" Value="True">
+                                                    <Setter Property="HorizontalOptions" Value="End" />
+                                                </DataTrigger>
+                                                <DataTrigger TargetType="VerticalStackLayout" Binding="{Binding IsFromMe}" Value="False">
+                                                    <Setter Property="HorizontalOptions" Value="Start" />
+                                                </DataTrigger>
+                                            </VerticalStackLayout.Triggers>
+
+                                            <!-- 말풍선 안에는 메시지 텍스트만 — 시간은 아래 바깥으로 뺐다.
+                                                 (시간까지 같은 색 풍선 안에 같이 쌓이면 풍선이 불필요하게
+                                                 길쭉해져서 비율이 이상해 보였음) -->
+                                            <Border MaximumWidthRequest="680" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="16,11" HorizontalOptions="Fill">
+                                                <Border.Triggers>
+                                                    <DataTrigger TargetType="Border" Binding="{Binding IsFromMe}" Value="True">
+                                                        <Setter Property="BackgroundColor" Value="{DynamicResource Accent}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger TargetType="Border" Binding="{Binding IsFromMe}" Value="False">
+                                                        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+                                                    </DataTrigger>
+                                                </Border.Triggers>
+                                                <Label Text="{Binding Text}" FontSize="14.5" LineBreakMode="WordWrap">
+                                                    <Label.Triggers>
+                                                        <DataTrigger TargetType="Label" Binding="{Binding IsFromMe}" Value="True">
+                                                            <Setter Property="TextColor" Value="White" />
+                                                        </DataTrigger>
+                                                        <DataTrigger TargetType="Label" Binding="{Binding IsFromMe}" Value="False">
+                                                            <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+                                                        </DataTrigger>
+                                                    </Label.Triggers>
+                                                </Label>
+                                            </Border>
+
+                                            <Label Text="{Binding TimeText}" FontSize="10.5" TextColor="{DynamicResource TextMuted}" Margin="4,0">
                                                 <Label.Triggers>
                                                     <DataTrigger TargetType="Label" Binding="{Binding IsFromMe}" Value="True">
-                                                        <Setter Property="TextColor" Value="White" />
+                                                        <Setter Property="HorizontalOptions" Value="End" />
                                                     </DataTrigger>
                                                     <DataTrigger TargetType="Label" Binding="{Binding IsFromMe}" Value="False">
-                                                        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+                                                        <Setter Property="HorizontalOptions" Value="Start" />
                                                     </DataTrigger>
                                                 </Label.Triggers>
                                             </Label>
-                                            <Label Text="{Binding TimeText}" FontSize="10" TextColor="#B3FFFFFF" />
                                         </VerticalStackLayout>
-                                    </Border>
-                                </Grid>
-                            </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </ScrollView>
+
+                    <!-- 전송/조회 실패 시 원인 표시 (백엔드 꺼짐, 로그인 만료, 마이그레이션 미적용 등) -->
+                    <Label Grid.Row="2" Text="{Binding ChatErrorText}" IsVisible="{Binding HasChatError}"
+                           TextColor="#F04438" FontSize="12.5" Margin="20,0,20,6" />
+
+                    <!-- 메시지 입력창 -->
+                    <Border Grid.Row="3" BackgroundColor="{DynamicResource Surface}" Stroke="{DynamicResource BorderSubtle}"
+                            StrokeShape="RoundRectangle 24" Padding="20,10" Margin="20,0,20,20">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <Entry Grid.Column="0" Placeholder="메시지를 입력하세요" Text="{Binding NewMessageText}"
+                                   ReturnCommand="{Binding SendMessageCommand}" FontSize="15" />
+                            <Button Grid.Column="1" Text="전송" Command="{Binding SendMessageCommand}"
+                                    Style="{StaticResource PrimaryButtonStyle}" FontSize="14" Padding="18,10" />
+                        </Grid>
+                    </Border>
+
+                </Grid>
+
+            </Grid>
+
+            <!-- ===== 게시물 작성 모달 ===== -->
+            <Grid Grid.RowSpan="2" IsVisible="{Binding IsComposerOpen}">
+                <BoxView Color="Black" Opacity="0.6">
+                    <BoxView.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding CloseComposerCommand}" />
+                    </BoxView.GestureRecognizers>
+                </BoxView>
+
+                <ScrollView HorizontalOptions="Center" VerticalOptions="Center" MaximumHeightRequest="760">
+                    <Border Style="{StaticResource CardStyle}" WidthRequest="680">
+                        <VerticalStackLayout Spacing="14">
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" Text="새 게시물 작성" FontSize="21" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                                <Button Grid.Column="1" Text="✕" Command="{Binding CloseComposerCommand}"
+                                        BackgroundColor="Transparent" TextColor="{DynamicResource TextMuted}" FontSize="18" Padding="4" />
+                            </Grid>
+
+                            <Entry Placeholder="제목 추가" Text="{Binding NewPostTitle}" FontSize="17" FontAttributes="Bold" />
+                            <BoxView HeightRequest="1" BackgroundColor="{DynamicResource BorderSubtle}" />
+
+                            <HorizontalStackLayout Spacing="4">
+                                <Border WidthRequest="32" HeightRequest="28" StrokeThickness="0" StrokeShape="RoundRectangle 6" BackgroundColor="Transparent">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding TogglePostBoldCommand}" />
+                                    </Border.GestureRecognizers>
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding IsPostBold}" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{DynamicResource AccentSoft}" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Label Text="B" FontAttributes="Bold" FontSize="14" TextColor="{DynamicResource TextPrimary}"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Border WidthRequest="32" HeightRequest="28" StrokeThickness="0" StrokeShape="RoundRectangle 6" BackgroundColor="Transparent">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding TogglePostItalicCommand}" />
+                                    </Border.GestureRecognizers>
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding IsPostItalic}" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{DynamicResource AccentSoft}" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Label Text="I" FontAttributes="Italic" FontSize="14" TextColor="{DynamicResource TextPrimary}"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Border WidthRequest="32" HeightRequest="28" StrokeThickness="0" StrokeShape="RoundRectangle 6" BackgroundColor="Transparent">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding TogglePostUnderlineCommand}" />
+                                    </Border.GestureRecognizers>
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding IsPostUnderline}" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{DynamicResource AccentSoft}" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Label Text="U" TextDecorations="Underline" FontSize="14" TextColor="{DynamicResource TextPrimary}"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+                                <Border WidthRequest="32" HeightRequest="28" StrokeThickness="0" StrokeShape="RoundRectangle 6" BackgroundColor="Transparent">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding TogglePostStrikeCommand}" />
+                                    </Border.GestureRecognizers>
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding IsPostStrike}" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{DynamicResource AccentSoft}" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Label Text="S" TextDecorations="Strikethrough" FontSize="14" TextColor="{DynamicResource TextPrimary}"
+                                           HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Border>
+
+                                <BoxView WidthRequest="1" HeightRequest="18" BackgroundColor="{DynamicResource BorderSubtle}" Margin="4,0" VerticalOptions="Center" />
+
+                                <Label Text="≡" FontSize="16" TextColor="{DynamicResource TextMuted}" WidthRequest="32" HeightRequest="28"
+                                       HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                <Label Text="1." FontSize="13" TextColor="{DynamicResource TextMuted}" WidthRequest="32" HeightRequest="28"
+                                       HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                <Label Text="&#8220;" FontSize="16" TextColor="{DynamicResource TextMuted}" WidthRequest="32" HeightRequest="28"
+                                       HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                <Label Text="&lt;/&gt;" FontSize="11" TextColor="{DynamicResource TextMuted}" WidthRequest="32" HeightRequest="28"
+                                       HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </HorizontalStackLayout>
+
+                            <Editor Placeholder="메시지를 입력하세요." Text="{Binding NewPostContent}" AutoSize="TextChanges"
+                                    MinimumHeightRequest="220" MaximumHeightRequest="420"
+                                    FontAttributes="{Binding ComposerFontAttributes}" />
+
+                            <HorizontalStackLayout HorizontalOptions="End" Spacing="10">
+                                <Button Text="취소" Command="{Binding CloseComposerCommand}"
+                                        BackgroundColor="Transparent" TextColor="{DynamicResource TextMuted}" FontSize="14" Padding="14,10" />
+                                <Button Text="게시" Command="{Binding SubmitPostCommand}" Style="{StaticResource PrimaryButtonStyle}" FontSize="14" Padding="24,10" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
                 </ScrollView>
-
-                <!-- 메시지 입력창 (확대) -->
-                <Border Grid.Row="2" BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource BorderSubtle}"
-                        StrokeShape="RoundRectangle 24" Padding="20,16" Margin="20,0,20,20">
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                        <Entry Grid.Column="0" Placeholder="메시지 전송은 추후 지원됩니다 (연동 예정)" IsEnabled="False" FontSize="15" />
-                        <Button Grid.Column="1" Text="전송" Style="{StaticResource PrimaryButtonStyle}" IsEnabled="False" FontSize="14" Padding="18,10" />
-                    </Grid>
-                </Border>
-
             </Grid>
 
         </Grid>
 
         <!-- ===== 우측: 내 계정 ===== -->
-        <Border Grid.Column="2" BackgroundColor="{StaticResource Surface}" StrokeThickness="0">
-            <VerticalStackLayout Padding="20" Spacing="10" HorizontalOptions="Center" VerticalOptions="Start"
-                                 BindingContext="{Binding CurrentUser}">
-                <Label Text="내 계정" FontSize="12" TextColor="{StaticResource TextMuted}" HorizontalOptions="Center" Margin="0,0,0,8" />
-                <Border WidthRequest="96" HeightRequest="96" StrokeThickness="0" StrokeShape="Ellipse"
-                        BackgroundColor="{StaticResource Accent}"
-                        HorizontalOptions="Center">
-                    <Label Text="{Binding Initial}" TextColor="White" FontSize="32" FontAttributes="Bold"
-                           HorizontalOptions="Center" VerticalOptions="Center" />
+        <Border Grid.Column="2" BackgroundColor="{DynamicResource Surface}" StrokeThickness="0"
+                IsVisible="{Binding IsRightPanelOpen}">
+            <VerticalStackLayout Padding="20" Spacing="18">
+
+                <VerticalStackLayout Spacing="10" HorizontalOptions="Center" VerticalOptions="Start"
+                                     BindingContext="{Binding CurrentUser}">
+                    <Label Text="내 계정" FontSize="12" TextColor="{DynamicResource TextMuted}" HorizontalOptions="Center" Margin="0,0,0,8" />
+                    <Border WidthRequest="96" HeightRequest="96" StrokeThickness="0" StrokeShape="Ellipse"
+                            BackgroundColor="{Binding AvatarColorHex, Converter={StaticResource HexToColor}}"
+                            HorizontalOptions="Center">
+                        <Label Text="{Binding Initial}" TextColor="White" FontSize="32" FontAttributes="Bold"
+                               HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Border>
+                    <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{DynamicResource TextPrimary}" />
+                    <Label Text="{Binding Title}" FontSize="13" HorizontalOptions="Center" TextColor="{DynamicResource TextMuted}" />
+                    <Border BackgroundColor="{DynamicResource AccentSoft}" StrokeThickness="0" StrokeShape="RoundRectangle 10"
+                            Padding="10,4" HorizontalOptions="Center">
+                        <Label Text="{Binding Department}" FontSize="12" TextColor="{DynamicResource Accent}" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <BoxView HeightRequest="1" BackgroundColor="{DynamicResource BorderSubtle}" />
+
+                <!-- ===== Teams 승인 대기 카드 ===== -->
+                <Border Style="{StaticResource ChartCardStyle}" Padding="16">
+                    <VerticalStackLayout Spacing="10">
+                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                            <Image Source="nav_approval.png" WidthRequest="16" HeightRequest="16" Aspect="AspectFit" />
+                            <Label Text="Teams" FontSize="13" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                        </HorizontalStackLayout>
+                        <Label Text="{Binding PendingApprovalCount, StringFormat='승인 대기중 {0}건'}"
+                               FontSize="15" FontAttributes="Bold" TextColor="{DynamicResource Accent}" />
+                        <Label Text="재발주 승인/반려는 Teams 카드에서 처리됩니다." FontSize="11.5" TextColor="{DynamicResource TextMuted}" />
+                        <Button Text="Teams로 이동" Command="{Binding OpenTeamsCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}" FontSize="12.5" Padding="12,7" HorizontalOptions="Fill" />
+                    </VerticalStackLayout>
                 </Border>
-                <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{StaticResource TextPrimary}" />
-                <Label Text="{Binding Title}" FontSize="13" HorizontalOptions="Center" TextColor="{StaticResource TextMuted}" />
-                <Border BackgroundColor="{StaticResource AccentSoft}" StrokeThickness="0" StrokeShape="RoundRectangle 10"
-                        Padding="10,4" HorizontalOptions="Center">
-                    <Label Text="{Binding Department}" FontSize="12" TextColor="{StaticResource Accent}" />
-                </Border>
+
             </VerticalStackLayout>
         </Border>
 
+        </Grid>
     </Grid>
 </ContentPage>

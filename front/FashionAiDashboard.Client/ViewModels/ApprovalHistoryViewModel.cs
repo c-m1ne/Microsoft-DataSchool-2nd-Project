@@ -6,11 +6,20 @@ using FashionAiDashboard.Client.Services;
 
 namespace FashionAiDashboard.Client.ViewModels;
 
+// 2026-09-18: 데이터 소스를 Azure SQL(/api/reorder) -> Dataverse(/api/dataverse/reorder-recommendations)로 교체.
+//
+// 승인/반려는 Teams 카드 + Power Automate(나경님 자동화)가 Dataverse ReorderRecommendation
+// 레코드를 직접 업데이트하는 구조로 확정됐다. 즉 의사결정 자체는 이미 Teams에서 끝나 있고,
+// 우리 앱은 그 결과를 조회만 하면 된다 — 그래서 이 화면엔 승인/반려 버튼이 없다.
+// (실제로 우리 쪽 Dataverse 서비스 주체는 읽기 전용 권한만 있어서, 버튼을 만들어도 동작 못 함.)
+//
+// 스타일명/카테고리/색상/사이즈/인기도 같은 필드는 Dataverse 스키마엔 없는 SQL 전용 필드라
+// 관련 필터(카테고리/인기도)도 함께 제거했다.
 public partial class ApprovalHistoryViewModel : ObservableObject
 {
     private const int PageSize = 20;
-    private readonly IReorderDataService _dataService;
-    private List<ReorderRecommendation> _all = new();
+    private readonly IDataverseReorderService _dataService;
+    private List<DataverseReorderRecommendation> _all = new();
 
     // ===== 요약카드 4개 =====
     [ObservableProperty] private int pendingCount;
@@ -20,31 +29,26 @@ public partial class ApprovalHistoryViewModel : ObservableObject
 
     // ===== 필터 옵션 =====
     public List<string> StatusOptions { get; } = new() { "전체", "대기", "승인", "반려" };
-    public List<string> CategoryOptions { get; } = new() { "전체", "TOP", "PNT", "OUT", "DRS", "CLR", "ACC" };
-    public List<string> TierOptions { get; } = new() { "전체", "HERO", "STEADY", "NICHE" };
     public List<string> SortOptions { get; } = new() { "위험도 높은순", "최신순", "추천수량 많은순" };
 
     [ObservableProperty] private string selectedStatus = "전체";
-    [ObservableProperty] private string selectedCategory = "전체";
-    [ObservableProperty] private string selectedTier = "전체";
     [ObservableProperty] private string selectedSort = "위험도 높은순";
     [ObservableProperty] private string searchText = "";
     [ObservableProperty] private int currentPage = 1;
     [ObservableProperty] private int totalPages = 1;
     [ObservableProperty] private bool isEmpty;
-    [ObservableProperty] private ObservableCollection<ReorderRecommendation> pagedItems = new();
+    [ObservableProperty] private bool isLoading;
+    [ObservableProperty] private ObservableCollection<DataverseReorderRecommendation> pagedItems = new();
 
-    // ===== 상세 드로어 =====
+    // ===== 상세 드로어 (조회 전용) =====
     [ObservableProperty] private bool isDrawerOpen;
-    [ObservableProperty] private ReorderRecommendation? selectedItem;
-    [ObservableProperty] private string rejectionReason = "";
-    [ObservableProperty] private string drawerErrorText = "";
+    [ObservableProperty] private DataverseReorderRecommendation? selectedItem;
 
     public string PageIndicatorText => $"{CurrentPage} / {TotalPages} 페이지";
 
-    public ApprovalHistoryViewModel() : this(new MockReorderDataService()) { }
+    public ApprovalHistoryViewModel() : this(new DataverseReorderApiService()) { }
 
-    public ApprovalHistoryViewModel(IReorderDataService dataService)
+    public ApprovalHistoryViewModel(IDataverseReorderService dataService)
     {
         _dataService = dataService;
         _ = LoadDataAsync();
@@ -52,10 +56,18 @@ public partial class ApprovalHistoryViewModel : ObservableObject
 
     private async Task LoadDataAsync()
     {
+        IsLoading = true;
         _all = await _dataService.GetReorderRecommendationsAsync();
         RecalcSummaryCards();
         ApplyFilters();
+        IsLoading = false;
     }
+
+    // 화면을 열 때마다 자동으로도 최신 상태를 받아오지만(생성자), Teams에서 방금 처리한 결과를
+    // 바로 보고 싶을 때를 위해 수동 새로고침도 제공한다 — Dataverse는 우리가 조회할 때만
+    // 최신 상태를 알려주는 pull 구조라 push 알림은 없다.
+    [RelayCommand]
+    private async Task Refresh() => await LoadDataAsync();
 
     private void RecalcSummaryCards()
     {
@@ -63,21 +75,19 @@ public partial class ApprovalHistoryViewModel : ObservableObject
 
         TodayApprovedCount = _all.Count(r =>
             r.Status == RecommendationStatus.Approved &&
-            r.DecidedAt?.Date == DateTime.Today);
+            r.ResolvedAt?.Date == DateTime.Today);
 
         var approved = _all.Count(r => r.Status == RecommendationStatus.Approved);
         var rejected = _all.Count(r => r.Status == RecommendationStatus.Rejected);
         var rejectionRate = (approved + rejected) == 0 ? 0 : (double)rejected / (approved + rejected) * 100;
         RejectionRateText = $"{rejectionRate:F1}%";
 
-        var decided = _all.Where(r => r.DecidedAt.HasValue).ToList();
-        var avgHours = decided.Count == 0 ? 0 : decided.Average(r => (r.DecidedAt!.Value - r.CreatedAt).TotalHours);
+        var decided = _all.Where(r => r.ResolvedAt.HasValue && r.CreatedAt.HasValue).ToList();
+        var avgHours = decided.Count == 0 ? 0 : decided.Average(r => (r.ResolvedAt!.Value - r.CreatedAt!.Value).TotalHours);
         AvgProcessingTimeText = $"{avgHours:F1}시간";
     }
 
     partial void OnSelectedStatusChanged(string value) => ResetPageAndApply();
-    partial void OnSelectedCategoryChanged(string value) => ResetPageAndApply();
-    partial void OnSelectedTierChanged(string value) => ResetPageAndApply();
     partial void OnSelectedSortChanged(string value) => ResetPageAndApply();
     partial void OnSearchTextChanged(string value) => ResetPageAndApply();
 
@@ -89,7 +99,7 @@ public partial class ApprovalHistoryViewModel : ObservableObject
 
     private void ApplyFilters()
     {
-        IEnumerable<ReorderRecommendation> query = _all;
+        IEnumerable<DataverseReorderRecommendation> query = _all;
 
         if (SelectedStatus != "전체")
         {
@@ -102,20 +112,14 @@ public partial class ApprovalHistoryViewModel : ObservableObject
             query = query.Where(r => r.Status == statusMap[SelectedStatus]);
         }
 
-        if (SelectedCategory != "전체")
-            query = query.Where(r => r.CategoryCode == SelectedCategory);
-
-        if (SelectedTier != "전체")
-            query = query.Where(r => r.PopularityTier == SelectedTier);
-
         if (!string.IsNullOrWhiteSpace(SearchText))
             query = query.Where(r => r.SkuCode.Contains(SearchText, StringComparison.OrdinalIgnoreCase));
 
         query = SelectedSort switch
         {
             "최신순" => query.OrderByDescending(r => r.CreatedAt),
-            "추천수량 많은순" => query.OrderByDescending(r => r.RecommendedQty),
-            _ => query.OrderByDescending(r => r.RiskScore)
+            "추천수량 많은순" => query.OrderByDescending(r => r.RecommendedQty ?? 0),
+            _ => query.OrderByDescending(r => r.RiskScore ?? 0)
         };
 
         var filtered = query.ToList();
@@ -125,7 +129,7 @@ public partial class ApprovalHistoryViewModel : ObservableObject
 
         var pageSlice = filtered.Skip((CurrentPage - 1) * PageSize).Take(PageSize).ToList();
 
-        PagedItems = new ObservableCollection<ReorderRecommendation>(pageSlice);
+        PagedItems = new ObservableCollection<DataverseReorderRecommendation>(pageSlice);
         IsEmpty = filtered.Count == 0;
         OnPropertyChanged(nameof(PageIndicatorText));
     }
@@ -142,14 +146,12 @@ public partial class ApprovalHistoryViewModel : ObservableObject
         if (CurrentPage < TotalPages) { CurrentPage++; ApplyFilters(); }
     }
 
-    // ===== 상세 드로어 =====
+    // ===== 상세 드로어 (조회 전용 — 승인/반려는 Teams 카드에서 이미 처리됨) =====
 
     [RelayCommand]
-    private void OpenDrawer(ReorderRecommendation item)
+    private void OpenDrawer(DataverseReorderRecommendation item)
     {
         SelectedItem = item;
-        RejectionReason = "";
-        DrawerErrorText = "";
         IsDrawerOpen = true;
     }
 
@@ -158,33 +160,5 @@ public partial class ApprovalHistoryViewModel : ObservableObject
     {
         IsDrawerOpen = false;
         SelectedItem = null;
-    }
-
-    [RelayCommand]
-    private void Approve()
-    {
-        if (SelectedItem is null) return;
-        SelectedItem.Status = RecommendationStatus.Approved;
-        SelectedItem.DecidedAt = DateTime.Now;
-        RecalcSummaryCards();
-        ApplyFilters();
-        CloseDrawer();
-    }
-
-    [RelayCommand]
-    private void Reject()
-    {
-        if (SelectedItem is null) return;
-        if (string.IsNullOrWhiteSpace(RejectionReason))
-        {
-            DrawerErrorText = "반려 사유를 입력해주세요.";
-            return;
-        }
-        SelectedItem.Status = RecommendationStatus.Rejected;
-        SelectedItem.DecidedAt = DateTime.Now;
-        SelectedItem.RejectionReason = RejectionReason;
-        RecalcSummaryCards();
-        ApplyFilters();
-        CloseDrawer();
     }
 }

@@ -2,106 +2,94 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:conv="clr-namespace:FashionAiDashboard.Client.Converters"
+             xmlns:controls="clr-namespace:FashionAiDashboard.Client.Controls"
              x:Class="FashionAiDashboard.Client.Views.ApprovalHistoryPage"
              Title="승인이력"
-             BackgroundColor="{StaticResource Bg}">
+             BackgroundColor="{DynamicResource Bg}">
 
     <ContentPage.Resources>
         <conv:StatusToColorConverter x:Key="StatusToColor" />
         <conv:StatusToTextConverter x:Key="StatusToText" />
-        <conv:RiskScoreToColorConverter x:Key="RiskToColor" />
         <conv:RelativeTimeConverter x:Key="RelativeTime" />
+        <conv:InvertedBoolConverter x:Key="InvertedBoolConverter" />
+        <conv:StringNotEmptyConverter x:Key="StringNotEmptyConverter" />
     </ContentPage.Resources>
 
-    <Grid>
+    <Grid RowDefinitions="Auto,*">
+        <controls:TopNavBar Grid.Row="0" x:Name="TopNav" />
 
-        <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="24" RowSpacing="16">
+        <Grid Grid.Row="1" RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="24" RowSpacing="16">
 
-            <Label Grid.Row="0" Text="승인이력" Style="{StaticResource PageTitleStyle}" />
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                <Label Grid.Column="0" Text="승인이력 (Dataverse)" Style="{StaticResource PageTitleStyle}" />
+                <Button Grid.Column="1" Text="새로고침" Command="{Binding RefreshCommand}"
+                        Style="{StaticResource SecondaryButtonStyle}" IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}" />
+            </Grid>
 
             <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
                 <Border Grid.Column="0" Style="{StaticResource ChartCardStyle}">
                     <VerticalStackLayout Spacing="4">
                         <Label Text="대기중 발주추천" Style="{StaticResource CaptionStyle}" />
-                        <Label Text="{Binding PendingCount}" Style="{StaticResource StatValueStyle}" TextColor="{StaticResource StatusPending}" />
+                        <Label Text="{Binding PendingCount}" Style="{StaticResource StatValueStyle}" TextColor="{DynamicResource StatusPending}" />
                     </VerticalStackLayout>
                 </Border>
                 <Border Grid.Column="1" Style="{StaticResource ChartCardStyle}">
                     <VerticalStackLayout Spacing="4">
                         <Label Text="오늘 승인 건수" Style="{StaticResource CaptionStyle}" />
-                        <Label Text="{Binding TodayApprovedCount}" Style="{StaticResource StatValueStyle}" TextColor="{StaticResource StatusApproved}" />
+                        <Label Text="{Binding TodayApprovedCount}" Style="{StaticResource StatValueStyle}" TextColor="{DynamicResource StatusApproved}" />
                     </VerticalStackLayout>
                 </Border>
                 <Border Grid.Column="2" Style="{StaticResource ChartCardStyle}">
                     <VerticalStackLayout Spacing="4">
                         <Label Text="반려율" Style="{StaticResource CaptionStyle}" />
-                        <Label Text="{Binding RejectionRateText}" Style="{StaticResource StatValueStyle}" TextColor="{StaticResource StatusRejected}" />
+                        <Label Text="{Binding RejectionRateText}" Style="{StaticResource StatValueStyle}" TextColor="{DynamicResource StatusRejected}" />
                     </VerticalStackLayout>
                 </Border>
                 <Border Grid.Column="3" Style="{StaticResource ChartCardStyle}">
                     <VerticalStackLayout Spacing="4">
                         <Label Text="평균 처리시간" Style="{StaticResource CaptionStyle}" />
-                        <Label Text="{Binding AvgProcessingTimeText}" Style="{StaticResource StatValueStyle}" TextColor="{StaticResource Accent}" />
+                        <Label Text="{Binding AvgProcessingTimeText}" Style="{StaticResource StatValueStyle}" TextColor="{DynamicResource Accent}" />
                     </VerticalStackLayout>
                 </Border>
             </Grid>
 
-            <VerticalStackLayout Grid.Row="2" Spacing="10">
-                <Picker Title="상태" ItemsSource="{Binding StatusOptions}" SelectedItem="{Binding SelectedStatus}" WidthRequest="160" HorizontalOptions="Start" />
-                <Grid ColumnDefinitions="*,*,1.4*,*" ColumnSpacing="10">
-                    <Picker Grid.Column="0" Title="카테고리" ItemsSource="{Binding CategoryOptions}" SelectedItem="{Binding SelectedCategory}" HorizontalOptions="Fill" />
-                    <Picker Grid.Column="1" Title="인기도" ItemsSource="{Binding TierOptions}" SelectedItem="{Binding SelectedTier}" HorizontalOptions="Fill" />
-                    <Entry Grid.Column="2" Placeholder="SKU 코드 검색" Text="{Binding SearchText}" HorizontalOptions="Fill" />
-                    <Picker Grid.Column="3" Title="정렬" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}" HorizontalOptions="Fill" />
-                </Grid>
-            </VerticalStackLayout>
+            <Grid Grid.Row="2" ColumnDefinitions="*,1.4*,*" ColumnSpacing="10">
+                <Picker Grid.Column="0" Title="상태" ItemsSource="{Binding StatusOptions}" SelectedItem="{Binding SelectedStatus}" HorizontalOptions="Fill" />
+                <Entry Grid.Column="1" Placeholder="SKU 코드 검색" Text="{Binding SearchText}" HorizontalOptions="Fill" />
+                <Picker Grid.Column="2" Title="정렬" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}" HorizontalOptions="Fill" />
+            </Grid>
 
             <Grid Grid.Row="3" RowDefinitions="Auto,*">
-                <Grid Grid.Row="0" ColumnDefinitions="0.9*,1.3*,1.5*,0.8*,1.1*,0.8*,0.8*,0.7*,0.9*" BackgroundColor="{StaticResource Surface}" Padding="12,8">
-                    <Label Grid.Column="0" Text="SKU" FontAttributes="Bold" FontSize="12" TextColor="{StaticResource TextPrimary}" />
-                    <Label Grid.Column="1" Text="스타일명" FontAttributes="Bold" FontSize="12" TextColor="{StaticResource TextPrimary}" />
-                    <Label Grid.Column="2" Text="카테고리/컬러/사이즈" FontAttributes="Bold" FontSize="12" TextColor="{StaticResource TextPrimary}" />
-                    <Label Grid.Column="3" Text="인기도" FontAttributes="Bold" FontSize="12" TextColor="{StaticResource TextPrimary}" />
-                    <Label Grid.Column="4" Text="risk_score" FontAttributes="Bold" FontSize="12" TextColor="{StaticResource TextPrimary}" />
-                    <Label Grid.Column="5" Text="예측수요" FontAttributes="Bold" FontSize="12" TextColor="{StaticResource TextPrimary}" />
-                    <Label Grid.Column="6" Text="추천수량" FontAttributes="Bold" FontSize="12" TextColor="{StaticResource TextPrimary}" />
-                    <Label Grid.Column="7" Text="상태" FontAttributes="Bold" FontSize="12" TextColor="{StaticResource TextPrimary}" />
-                    <Label Grid.Column="8" Text="생성일시" FontAttributes="Bold" FontSize="12" TextColor="{StaticResource TextPrimary}" />
+                <Grid Grid.Row="0" ColumnDefinitions="1.1*,0.8*,0.9*,0.9*,0.8*,0.9*,1.2*" BackgroundColor="{DynamicResource Surface}" Padding="12,8">
+                    <Label Grid.Column="0" Text="SKU" FontAttributes="Bold" FontSize="12" TextColor="{DynamicResource TextPrimary}" />
+                    <Label Grid.Column="1" Text="risk_score" FontAttributes="Bold" FontSize="12" TextColor="{DynamicResource TextPrimary}" />
+                    <Label Grid.Column="2" Text="예측수요" FontAttributes="Bold" FontSize="12" TextColor="{DynamicResource TextPrimary}" />
+                    <Label Grid.Column="3" Text="추천수량" FontAttributes="Bold" FontSize="12" TextColor="{DynamicResource TextPrimary}" />
+                    <Label Grid.Column="4" Text="상태" FontAttributes="Bold" FontSize="12" TextColor="{DynamicResource TextPrimary}" />
+                    <Label Grid.Column="5" Text="승인자" FontAttributes="Bold" FontSize="12" TextColor="{DynamicResource TextPrimary}" />
+                    <Label Grid.Column="6" Text="생성일시" FontAttributes="Bold" FontSize="12" TextColor="{DynamicResource TextPrimary}" />
                 </Grid>
 
                 <Label Grid.Row="1" Text="대기중인 발주추천이 없습니다" IsVisible="{Binding IsEmpty}"
-                       TextColor="{StaticResource TextMuted}" HorizontalOptions="Center" Margin="0,40,0,0" />
+                       TextColor="{DynamicResource TextMuted}" HorizontalOptions="Center" Margin="0,40,0,0" />
 
                 <CollectionView Grid.Row="1" ItemsSource="{Binding PagedItems}" SelectionMode="Single">
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
-                            <Grid ColumnDefinitions="0.9*,1.3*,1.5*,0.8*,1.1*,0.8*,0.8*,0.7*,0.9*" Padding="12,10">
+                            <Grid ColumnDefinitions="1.1*,0.8*,0.9*,0.9*,0.8*,0.9*,1.2*" Padding="12,10">
                                 <Grid.GestureRecognizers>
                                     <TapGestureRecognizer
                                         Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenDrawerCommand}"
                                         CommandParameter="{Binding .}" />
                                 </Grid.GestureRecognizers>
-                                <Label Grid.Column="0" Text="{Binding SkuCode}" FontFamily="Courier" FontSize="12" TextColor="{StaticResource TextPrimary}" />
-                                <Label Grid.Column="1" Text="{Binding StyleName}" FontSize="12" LineBreakMode="TailTruncation" TextColor="{StaticResource TextPrimary}" />
-                                <Label Grid.Column="2" FontSize="11" TextColor="{StaticResource TextMuted}">
-                                    <Label.FormattedText>
-                                        <FormattedString>
-                                            <Span Text="{Binding CategoryCode}" />
-                                            <Span Text=" / " />
-                                            <Span Text="{Binding ColorCode}" />
-                                            <Span Text=" / " />
-                                            <Span Text="{Binding Size}" />
-                                        </FormattedString>
-                                    </Label.FormattedText>
-                                </Label>
-                                <Label Grid.Column="3" Text="{Binding PopularityTier}" FontSize="11" TextColor="{StaticResource TextPrimary}" />
-                                <Label Grid.Column="4" Text="{Binding RiskScore, StringFormat='{0:F2}'}" FontSize="12"
-                                       TextColor="{Binding RiskScore, Converter={StaticResource RiskToColor}}" />
-                                <Label Grid.Column="5" Text="{Binding PredictedDemand}" FontSize="12" TextColor="{StaticResource TextPrimary}" />
-                                <Label Grid.Column="6" Text="{Binding RecommendedQty}" FontSize="12" TextColor="{StaticResource TextPrimary}" />
-                                <Label Grid.Column="7" Text="{Binding Status, Converter={StaticResource StatusToText}}" FontSize="12"
+                                <Label Grid.Column="0" Text="{Binding SkuCode}" FontFamily="Courier" FontSize="12" TextColor="{DynamicResource TextPrimary}" />
+                                <Label Grid.Column="1" Text="{Binding RiskScore}" FontSize="12" TextColor="{DynamicResource TextPrimary}" />
+                                <Label Grid.Column="2" Text="{Binding PredictedDemand}" FontSize="12" TextColor="{DynamicResource TextPrimary}" />
+                                <Label Grid.Column="3" Text="{Binding RecommendedQty}" FontSize="12" TextColor="{DynamicResource TextPrimary}" />
+                                <Label Grid.Column="4" Text="{Binding Status, Converter={StaticResource StatusToText}}" FontSize="12"
                                        TextColor="{Binding Status, Converter={StaticResource StatusToColor}}" />
-                                <Label Grid.Column="8" Text="{Binding CreatedAt, Converter={StaticResource RelativeTime}}" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                                <Label Grid.Column="5" Text="{Binding ApprovedBy}" FontSize="11" TextColor="{DynamicResource TextMuted}" />
+                                <Label Grid.Column="6" Text="{Binding CreatedAt, Converter={StaticResource RelativeTime}}" FontSize="11" TextColor="{DynamicResource TextMuted}" />
                             </Grid>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
@@ -110,7 +98,7 @@
 
             <HorizontalStackLayout Grid.Row="4" Spacing="12" HorizontalOptions="Center">
                 <Button Text="이전" Command="{Binding PrevPageCommand}" Style="{StaticResource SecondaryButtonStyle}" />
-                <Label Text="{Binding PageIndicatorText}" VerticalOptions="Center" TextColor="{StaticResource TextMuted}" />
+                <Label Text="{Binding PageIndicatorText}" VerticalOptions="Center" TextColor="{DynamicResource TextMuted}" />
                 <Button Text="다음" Command="{Binding NextPageCommand}" Style="{StaticResource SecondaryButtonStyle}" />
             </HorizontalStackLayout>
 
@@ -123,64 +111,56 @@
         </BoxView>
 
         <Border IsVisible="{Binding IsDrawerOpen}"
-                BackgroundColor="{StaticResource Surface}"
+                BackgroundColor="{DynamicResource Surface}"
                 HorizontalOptions="End"
                 WidthRequest="380"
                 StrokeThickness="0">
             <ScrollView>
                 <VerticalStackLayout Padding="20" Spacing="16" BindingContext="{Binding SelectedItem}">
 
-                    <HorizontalStackLayout Spacing="8">
-                        <Label Text="{Binding SkuCode}" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
-                        <Label Text="{Binding StyleName}" FontSize="14" TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
-                    </HorizontalStackLayout>
+                    <Label Text="{Binding SkuCode}" FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
 
-                    <BoxView HeightRequest="1" Color="{StaticResource BorderSubtle}" />
+                    <BoxView HeightRequest="1" Color="{DynamicResource BorderSubtle}" />
 
-                    <Label Text="risk_score 산출 근거" FontAttributes="Bold" FontSize="14" TextColor="{StaticResource TextPrimary}" />
-                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
-                        <Label Grid.Row="0" Grid.Column="0" Text="재고소진임박도" FontSize="13" TextColor="{StaticResource TextMuted}" />
-                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding StockUrgency, StringFormat='{0:F2}'}" FontSize="13" TextColor="{StaticResource TextPrimary}" />
-                        <Label Grid.Row="1" Grid.Column="0" Text="인기도가중치" FontSize="13" TextColor="{StaticResource TextMuted}" />
-                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding PopularityWeight, StringFormat='{0:F2}'}" FontSize="13" TextColor="{StaticResource TextPrimary}" />
-                    </Grid>
-                    <Label Text="{Binding RiskScore, StringFormat='최종 risk_score: {0:F2}'}" FontAttributes="Bold" TextColor="{StaticResource Accent}" />
+                    <Label Text="상태" FontAttributes="Bold" FontSize="14" TextColor="{DynamicResource TextPrimary}" />
+                    <Label Text="{Binding Status, Converter={StaticResource StatusToText}}" FontSize="14"
+                           TextColor="{Binding Status, Converter={StaticResource StatusToColor}}" />
 
-                    <BoxView HeightRequest="1" Color="{StaticResource BorderSubtle}" />
+                    <BoxView HeightRequest="1" Color="{DynamicResource BorderSubtle}" />
 
-                    <Label Text="재고 현황" FontAttributes="Bold" FontSize="14" TextColor="{StaticResource TextPrimary}" />
-                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="4">
-                        <Label Grid.Row="0" Grid.Column="0" Text="가용재고" FontSize="12" TextColor="{StaticResource TextMuted}" />
-                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding AvailableQty}" FontSize="12" HorizontalOptions="End" TextColor="{StaticResource TextPrimary}" />
-                        <Label Grid.Row="1" Grid.Column="0" Text="예약재고" FontSize="12" TextColor="{StaticResource TextMuted}" />
-                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding ReservedQty}" FontSize="12" HorizontalOptions="End" TextColor="{StaticResource TextPrimary}" />
-                        <Label Grid.Row="2" Grid.Column="0" Text="안전재고" FontSize="12" TextColor="{StaticResource TextMuted}" />
-                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding SafetyStock}" FontSize="12" HorizontalOptions="End" TextColor="{StaticResource TextPrimary}" />
-                        <Label Grid.Row="3" Grid.Column="0" Text="재주문점" FontSize="12" TextColor="{StaticResource TextMuted}" />
-                        <Label Grid.Row="3" Grid.Column="1" Text="{Binding ReorderPoint}" FontSize="12" HorizontalOptions="End" TextColor="{StaticResource TextPrimary}" />
+                    <Label Text="발주 근거" FontAttributes="Bold" FontSize="14" TextColor="{DynamicResource TextPrimary}" />
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="4">
+                        <Label Grid.Row="0" Grid.Column="0" Text="risk_score" FontSize="13" TextColor="{DynamicResource TextMuted}" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding RiskScore}" FontSize="13" TextColor="{DynamicResource TextPrimary}" />
+                        <Label Grid.Row="1" Grid.Column="0" Text="예측수요" FontSize="13" TextColor="{DynamicResource TextMuted}" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding PredictedDemand}" FontSize="13" TextColor="{DynamicResource TextPrimary}" />
+                        <Label Grid.Row="2" Grid.Column="0" Text="추천발주량" FontSize="13" TextColor="{DynamicResource TextMuted}" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding RecommendedQty}" FontSize="13" TextColor="{DynamicResource TextPrimary}" />
                     </Grid>
 
-                    <BoxView HeightRequest="1" Color="{StaticResource BorderSubtle}" />
+                    <BoxView HeightRequest="1" Color="{DynamicResource BorderSubtle}" />
 
-                    <Label Text="반려 사유 (반려 시 필수)" FontAttributes="Bold" FontSize="14" TextColor="{StaticResource TextPrimary}" />
-                    <Editor Placeholder="반려 사유를 입력하세요"
-                            Text="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RejectionReason}"
-                            HeightRequest="80" AutoSize="TextChanges" />
-                    <Label Text="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DrawerErrorText}"
-                           TextColor="{StaticResource StatusRejected}" FontSize="12" />
+                    <Label Text="처리 정보" FontAttributes="Bold" FontSize="14" TextColor="{DynamicResource TextPrimary}" />
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="4">
+                        <Label Grid.Row="0" Grid.Column="0" Text="승인자" FontSize="13" TextColor="{DynamicResource TextMuted}" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding ApprovedBy}" FontSize="13" HorizontalOptions="End" TextColor="{DynamicResource TextPrimary}" />
+                        <Label Grid.Row="1" Grid.Column="0" Text="생성일시" FontSize="13" TextColor="{DynamicResource TextMuted}" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding CreatedAt}" FontSize="13" HorizontalOptions="End" TextColor="{DynamicResource TextPrimary}" />
+                        <Label Grid.Row="2" Grid.Column="0" Text="처리일시" FontSize="13" TextColor="{DynamicResource TextMuted}" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding ResolvedAt}" FontSize="13" HorizontalOptions="End" TextColor="{DynamicResource TextPrimary}" />
+                    </Grid>
 
-                    <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
-                        <Button Text="승인"
-                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ApproveCommand}"
-                                BackgroundColor="{StaticResource StatusApproved}" TextColor="White" WidthRequest="120" />
-                        <Button Text="반려"
-                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.RejectCommand}"
-                                BackgroundColor="{StaticResource StatusRejected}" TextColor="White" WidthRequest="120" />
-                    </HorizontalStackLayout>
+                    <Label Text="반려 사유" FontAttributes="Bold" FontSize="14" TextColor="{DynamicResource TextPrimary}"
+                           IsVisible="{Binding RejectionReason, Converter={StaticResource StringNotEmptyConverter}}" />
+                    <Label Text="{Binding RejectionReason}" FontSize="13" TextColor="{DynamicResource TextPrimary}"
+                           IsVisible="{Binding RejectionReason, Converter={StaticResource StringNotEmptyConverter}}" />
+
+                    <Label Text="승인/반려는 Teams 카드에서 처리됩니다. 이 화면은 결과 조회 전용입니다."
+                           FontSize="11" TextColor="{DynamicResource TextMuted}" Margin="0,8,0,0" />
 
                     <Button Text="닫기"
                             Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.CloseDrawerCommand}"
-                            BackgroundColor="Transparent" TextColor="{StaticResource TextMuted}" />
+                            BackgroundColor="Transparent" TextColor="{DynamicResource TextMuted}" />
 
                 </VerticalStackLayout>
             </ScrollView>

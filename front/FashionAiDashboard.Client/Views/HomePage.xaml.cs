@@ -9,17 +9,59 @@ public partial class HomePage : ContentPage
     public HomePage()
     {
         InitializeComponent();
+        TopNav.SetActiveRoute("home");
 
         var vm = new HomeViewModel();
         BindingContext = vm;
 
-        SalesTrendView.Drawable = new SimpleLineChartDrawable { Values = vm.SalesTrendValues };
-        CategoryInventoryView.Drawable = new SimpleBarChartDrawable { Bars = vm.CategoryInventoryBars };
-
+        HoverEffect.Attach(KpiReturnRateCard);
+        HoverEffect.Attach(KpiInventoryTurnCard);
+        HoverEffect.Attach(KpiAvgOrderCard);
+        HoverEffect.Attach(KpiSalesCard);
         HoverEffect.Attach(SalesTrendCard);
         HoverEffect.Attach(CategoryInventoryCard);
+        HoverEffect.Attach(ReturnReasonCard);
+        HoverEffect.Attach(SalesPieCard);
+        HoverEffect.Attach(StoreMapCard);
 
-        BuildKpiCards(vm);
+        // HTML이 준비되면 vm이 이 이벤트를 발행 — 그때 각 카드의 WebView를 새로 만들어 교체한다.
+        vm.PowerBiVisualsReady += () => ApplyPowerBiVisuals(vm);
+
+        // 캘린더에서 "적용"을 누르면 기간이 바뀐다 — 이미 로드된 WebView들에 재임베드 없이
+        // applyDateFilter만 다시 호출한다 (최초 로드분은 BuildVisualEmbedHtml이 'loaded' 시점에 자동 적용).
+        vm.DateRangeChanged += ApplyDateRangeToVisuals;
+
+        // 구독을 먼저 끝낸 뒤에 로딩을 시작해야 완료 이벤트를 놓치지 않는다.
+        _ = vm.LoadPowerBiCommand.ExecuteAsync(null);
+    }
+
+    // table/column을 생략하면 각 비주얼이 임베드될 때 정해둔 기본 기준(orders/order_date, 반품
+    // 현황만 return_request/request_date)을 그대로 쓴다.
+    private static void PushDateFilter(Grid? container, DateTime start, DateTime end, string? table = null, string? column = null)
+    {
+        if (container is null || container.Children.Count < 2) return;
+        if (container.Children[^1] is not WebView webView) return;
+
+        var startIso = start.ToString("yyyy-MM-dd");
+        var endIso = end.ToString("yyyy-MM-dd");
+        var tableArg = table is null ? "undefined" : $"'{table}'";
+        var columnArg = column is null ? "undefined" : $"'{column}'";
+
+        _ = webView.EvaluateJavaScriptAsync(
+            $"window.applyDateFilter && window.applyDateFilter('{startIso}','{endIso}',{tableArg},{columnArg})");
+    }
+
+    private void ApplyDateRangeToVisuals(DateTime start, DateTime end)
+    {
+        PushDateFilter(KpiReturnRateContainer, start, end);
+        PushDateFilter(KpiInventoryTurnContainer, start, end);
+        PushDateFilter(KpiAvgOrderContainer, start, end);
+        PushDateFilter(KpiSalesContainer, start, end);
+        PushDateFilter(SalesTrendContainer, start, end);
+        PushDateFilter(CategoryInventoryContainer, start, end);
+        PushDateFilter(SalesPieContainer, start, end);
+        PushDateFilter(ReturnReasonContainer, start, end, "return_request", "request_date");
+        PushDateFilter(StoreMapContainer, start, end);
     }
 
     private static T GetResource<T>(string key, T fallback)
@@ -29,48 +71,72 @@ public partial class HomePage : ContentPage
         return fallback;
     }
 
-    private void BuildKpiCards(HomeViewModel vm)
+    private void ApplyPowerBiVisuals(HomeViewModel vm)
     {
-        var cardStyle = GetResource<Style?>("ChartCardStyle", null);
-        var accentColor = GetResource("Accent", Colors.HotPink);
-        var mutedColor = GetResource("TextMuted", Colors.Gray);
-        var primaryColor = GetResource("TextPrimary", Colors.Black);
+        // 로컬 HTML을 file://로 직접 로드하지 않고, 앱 안에 띄운 작은 로컬 HTTP 서버
+        // (127.0.0.1)로 서빙한다 — WKWebView 입장에서는 평범한 http:// 페이지를 여는 것과
+        // 동일해지므로 로컬 파일 로드 특유의 샌드박스/권한 문제를 피할 수 있고, 루프백 접속은
+        // App Transport Security 예외 대상이라 별도 설정 없이 항상 허용된다.
+        LocalHttpServer.EnsureStarted();
 
-        for (int i = 0; i < vm.KpiCards.Count; i++)
+        void Replace(Grid? container, string? html, string label, double heightRequest, double margin)
         {
-            var card = vm.KpiCards[i];
+            if (container is null || string.IsNullOrEmpty(html))
+                return;
 
-            var border = new Border { HeightRequest = 140 };
-            if (cardStyle is not null) border.Style = cardStyle;
-
-            var grid = new Grid
+            string localUrl;
+            try
             {
-                ColumnDefinitions = new ColumnDefinitionCollection { new(3), new(GridLength.Star) },
-                ColumnSpacing = 12
+                var fileName = $"pbi_{label}_{DateTime.Now:HHmmssfff}.html";
+                var tempPath = Path.Combine(FileSystem.CacheDirectory, fileName);
+                File.WriteAllText(tempPath, html);
+                localUrl = $"http://127.0.0.1:{LocalHttpServer.Port}/{fileName}";
+            }
+            catch (Exception)
+            {
+                return;
+            }
+
+            var fresh = new WebView
+            {
+                Source = new UrlWebViewSource { Url = localUrl },
+                BackgroundColor = GetResource("Surface", Colors.Black),
+                HeightRequest = heightRequest,
+                Margin = new Thickness(margin)
             };
 
-            var bar = new Border
+            fresh.HandlerChanged += (_, _) =>
             {
-                BackgroundColor = accentColor,
-                StrokeThickness = 0,
-                StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 2 }
+#if MACCATALYST || IOS
+                // WKWebView 자체 모서리를 둥글리는 건 Apple 플랫폼 전용 API라 여기서만 적용한다.
+                // Windows(WebView2)는 자체 모서리 API가 없어 생략 — 필요하면 카드 Border 쪽
+                // 클리핑으로 대체 가능하지만 시각적 차이는 미미하다.
+                if (fresh.Handler?.PlatformView is WebKit.WKWebView native)
+                {
+                    native.Layer.CornerRadius = 16f;
+                    native.Layer.MasksToBounds = true;
+                }
+#endif
             };
-            Grid.SetColumn(bar, 0);
 
-            var stack = new VerticalStackLayout { Spacing = 6, VerticalOptions = LayoutOptions.Center };
-            stack.Add(new Label { Text = card.Title, FontSize = 11.5, TextColor = mutedColor });
-            stack.Add(new Label { Text = card.ValueText, FontSize = 21, FontAttributes = FontAttributes.Bold, TextColor = primaryColor });
-            stack.Add(new Label { Text = card.SubText, FontSize = 11, FontAttributes = FontAttributes.Bold, TextColor = accentColor });
-            Grid.SetColumn(stack, 1);
-
-            grid.Add(bar);
-            grid.Add(stack);
-            border.Content = grid;
-
-            HoverEffect.Attach(border);
-
-            Grid.SetColumn(border, i);
-            KpiCardsGrid.Add(border);
+            // 기존에 들어있던 WebView(들)를 제거하고 새 WebView를 같은 Grid 셀에 얹는다.
+            for (int i = container.Children.Count - 1; i >= 1; i--)
+            {
+                container.Children.RemoveAt(i);
+            }
+            container.Children.Add(fresh);
         }
+
+        Replace(KpiReturnRateContainer, vm.KpiReturnRateHtml, "KpiReturnRate", 160, 21);
+        Replace(KpiInventoryTurnContainer, vm.KpiInventoryTurnHtml, "KpiInventoryTurn", 160, 21);
+        Replace(KpiAvgOrderContainer, vm.KpiAvgOrderHtml, "KpiAvgOrder", 160, 21);
+        Replace(KpiSalesContainer, vm.KpiSalesHtml, "KpiSales", 160, 21);
+
+        Replace(SalesTrendContainer, vm.SalesTrendHtml, "SalesTrendChart", 280, 5);
+        Replace(CategoryInventoryContainer, vm.CategoryInventoryHtml, "CategoryInventoryChart", 300, 5);
+
+        Replace(ReturnReasonContainer, vm.ReturnReasonHtml, "ReturnReasonChart", 340, 5);
+        Replace(SalesPieContainer, vm.SalesPieHtml, "SalesPieChart", 340, 5);
+        Replace(StoreMapContainer, vm.StoreMapHtml, "StoreMapChart", 380, 5);
     }
 }

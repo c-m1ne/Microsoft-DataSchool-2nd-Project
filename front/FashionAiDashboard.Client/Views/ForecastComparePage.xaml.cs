@@ -12,6 +12,7 @@ public partial class ForecastComparePage : ContentPage
     public ForecastComparePage()
     {
         InitializeComponent();
+        TopNav.SetActiveRoute("forecastcompare");
 
         _vm = new ForecastCompareViewModel();
         BindingContext = _vm;

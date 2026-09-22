@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:shapes="clr-namespace:Microsoft.Maui.Controls.Shapes;assembly=Microsoft.Maui.Controls"
+             x:Class="FashionAiDashboard.Client.Controls.TopNavBar">
+
+    <!-- 좌측 사이드바를 대체하는 상단 내비게이션 바. Shell.TitleView는 MacCatalyst에서
+         네이티브 내비게이션 바 높이에 눌려 원하는 높이를 못 낸다는 게 실제 빌드로 확인돼서,
+         각 페이지 콘텐츠 맨 위에 이 ContentView를 직접 얹는 방식으로 바꿨다 (완전한 높이 제어).
+         탭 모양은 위쪽이 오른쪽으로 살짝 기운 평행사변형(Polygon)이라 폴더 탭처럼 보인다. -->
+    <Grid BackgroundColor="{DynamicResource SidebarBg}"
+          ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="24"
+          Padding="28,0" HeightRequest="96">
+
+        <!-- 로고 + 타이틀 -->
+        <HorizontalStackLayout Grid.Column="0" Spacing="10" VerticalOptions="Center">
+            <Image Source="brand_logo.png" WidthRequest="32" HeightRequest="32" Aspect="AspectFit" />
+            <Label Text="Solar Team" TextColor="{DynamicResource TextPrimary}" FontAttributes="Bold" FontSize="17" VerticalOptions="Center" />
+        </HorizontalStackLayout>
+
+        <!-- 폴더 탭 5개. 탭 너비를 고정해서(150) 평행사변형 Polygon 좌표가 항상 실제
+             렌더 크기와 맞아떨어지게 한다 — Polygon은 Border 크기에 맞춰 자동으로
+             늘어나지 않기 때문에, 라벨 길이에 따라 자동으로 폭이 변하는 대신
+             다섯 탭 모두 같은 폭으로 통일했다. -->
+        <HorizontalStackLayout Grid.Column="1" x:Name="NavTabsStack" Spacing="4" VerticalOptions="End" HeightRequest="68">
+
+            <Border x:Name="NavHome" WidthRequest="150" HeightRequest="68" Padding="34,0,20,0" VerticalOptions="End" StrokeThickness="0">
+                <Border.StrokeShape>
+                    <shapes:Polygon Points="26,0 150,0 124,68 0,68" />
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="18,*" ColumnSpacing="9" VerticalOptions="Center">
+                    <Image Grid.Column="0" x:Name="NavHomeIcon" Source="nav_home.png" WidthRequest="17" HeightRequest="17"
+                           Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Label Grid.Column="1" x:Name="NavHomeLabel" Text="홈" TextColor="{DynamicResource Accent}" FontSize="14" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Border x:Name="NavCollab" WidthRequest="150" HeightRequest="68" Padding="34,0,20,0" VerticalOptions="End" StrokeThickness="0">
+                <Border.StrokeShape>
+                    <shapes:Polygon Points="26,0 150,0 124,68 0,68" />
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="18,*" ColumnSpacing="9" VerticalOptions="Center">
+                    <Image Grid.Column="0" x:Name="NavCollabIcon" Source="nav_collab.png" WidthRequest="17" HeightRequest="17"
+                           Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Label Grid.Column="1" x:Name="NavCollabLabel" Text="협업 허브" TextColor="{DynamicResource Accent}" FontSize="14" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Border x:Name="NavApproval" WidthRequest="150" HeightRequest="68" Padding="34,0,20,0" VerticalOptions="End" StrokeThickness="0">
+                <Border.StrokeShape>
+                    <shapes:Polygon Points="26,0 150,0 124,68 0,68" />
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="18,*" ColumnSpacing="9" VerticalOptions="Center">
+                    <Image Grid.Column="0" x:Name="NavApprovalIcon" Source="nav_approval.png" WidthRequest="17" HeightRequest="17"
+                           Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Label Grid.Column="1" x:Name="NavApprovalLabel" Text="승인이력" TextColor="{DynamicResource Accent}" FontSize="14" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Border x:Name="NavForecast" WidthRequest="150" HeightRequest="68" Padding="34,0,20,0" VerticalOptions="End" StrokeThickness="0">
+                <Border.StrokeShape>
+                    <shapes:Polygon Points="26,0 150,0 124,68 0,68" />
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="18,*" ColumnSpacing="9" VerticalOptions="Center">
+                    <Image Grid.Column="0" x:Name="NavForecastIcon" Source="nav_forecast.png" WidthRequest="17" HeightRequest="17"
+                           Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Label Grid.Column="1" x:Name="NavForecastLabel" Text="예측대조" TextColor="{DynamicResource Accent}" FontSize="14" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Border x:Name="NavLookup" WidthRequest="150" HeightRequest="68" Padding="34,0,20,0" VerticalOptions="End" StrokeThickness="0">
+                <Border.StrokeShape>
+                    <shapes:Polygon Points="26,0 150,0 124,68 0,68" />
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="18,*" ColumnSpacing="9" VerticalOptions="Center">
+                    <Image Grid.Column="0" x:Name="NavLookupIcon" Source="nav_lookup.png" WidthRequest="17" HeightRequest="17"
+                           Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Label Grid.Column="1" x:Name="NavLookupLabel" Text="데이터 조회" TextColor="{DynamicResource Accent}" FontSize="14" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+        </HorizontalStackLayout>
+
+        <!-- 가운데 여백 -->
+        <BoxView Grid.Column="2" Color="Transparent" InputTransparent="True" />
+
+        <!-- 우측: 설정 + 로그인 정보(로그아웃) -->
+        <HorizontalStackLayout Grid.Column="3" Spacing="16" VerticalOptions="Center">
+            <Border x:Name="SettingsButton" WidthRequest="40" HeightRequest="40" Padding="0"
+                    StrokeThickness="0" StrokeShape="RoundRectangle 10"
+                    HorizontalOptions="Center" VerticalOptions="Center">
+                <Image Source="nav_settings.png" WidthRequest="18" HeightRequest="18" Aspect="AspectFit"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+
+            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                <Image Source="brand_logo.png" WidthRequest="26" HeightRequest="26" Aspect="AspectFit" VerticalOptions="Center" />
+                <Label x:Name="ProfileIdLabel" Text="5dt041" TextColor="{DynamicResource TextPrimary}" FontSize="13.5" FontAttributes="Bold" VerticalOptions="Center" />
+                <BoxView WidthRequest="1" HeightRequest="14" Color="{DynamicResource BorderSubtle}" VerticalOptions="Center" />
+                <Label x:Name="ProfileTitleLabel" Text="MD" TextColor="{DynamicResource TextMuted}" FontSize="12.5" VerticalOptions="Center" />
+                <Border x:Name="LogoutButton" Padding="12,6" StrokeThickness="1" Stroke="{DynamicResource BorderSubtle}"
+                        StrokeShape="RoundRectangle 8" BackgroundColor="Transparent" VerticalOptions="Center">
+                    <Label Text="로그아웃" FontSize="12" TextColor="{DynamicResource TextMuted}" />
+                </Border>
+            </HorizontalStackLayout>
+        </HorizontalStackLayout>
+
+    </Grid>
+</ContentView>
