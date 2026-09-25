@@ -1,0 +1,146 @@
+using FashionAiDashboard.Api.Data;
+using FashionAiDashboard.Api.Models.Forecast;
+using Microsoft.EntityFrameworkCore;
+
+namespace FashionAiDashboard.Api.Services;
+
+// 예측대조 탭 설계서(나경, 2026-09-25) 6~7절 그대로 구현.
+// - 6절 규칙: 날짜 D의 예측 = cutoff < D인 실행 중 가장 최근 것의 forecast_date=D 값.
+//   OUTER APPLY SQL 대신, 데이터량이 작아서(최대 몇 달치) 후보를 메모리로 가져와 C#에서 고른다.
+// - 7절 API 응답 형태 그대로.
+public class ForecastService : IForecastService
+{
+    // 설계서 3절/각주 2 — 검증(8/21~9/20) / 운영(9/21~) 경계선. 발표 시나리오 고정값.
+    private static readonly DateTime ValidationCutoffDate = new(2026, 9, 20);
+
+    // 설계서 각주 2 — 고정 공식(M0) 합계는 하루 약 4,924개로 일정해서 저장하지 않고 상수로 계산.
+    private const int FixedFormulaDailyTotal = 4924;
+
+    private const string Model = "M2+";
+
+    private readonly FashionAiDbContext _db;
+
+    public ForecastService(FashionAiDbContext db)
+    {
+        _db = db;
+    }
+
+    private record RawPoint(DateTime Date, int Actual, int? Predicted, DateTime? Cutoff);
+
+    // 참고: from/to를 로컬 변수명으로 쓰면 LINQ 쿼리 문법(from...in...)과 겹쳐서
+    // 컴파일 에러(CS1525)가 나서 fromDate/toDate로 바꿨다.
+    private async Task<List<RawPoint>> BuildPointsAsync(DateTime fromDate, DateTime toDate)
+    {
+        var actualsByDate = await _db.ActualDailyView
+            .Where(r => r.SalesDate >= fromDate && r.SalesDate <= toDate)
+            .GroupBy(r => r.SalesDate)
+            .Select(g => new { Date = g.Key, Qty = g.Sum(x => x.Qty) })
+            .ToDictionaryAsync(x => x.Date, x => x.Qty);
+
+        var candidates = await (
+            from d in _db.ForecastDaily
+            join r in _db.ForecastRuns on d.RunId equals r.RunId
+            where r.Model == Model && d.ForecastDate >= fromDate && d.ForecastDate <= toDate
+            select new { d.ForecastDate, d.Yhat, r.Cutoff }
+        ).ToListAsync();
+
+        var bestByDate = candidates
+            .GroupBy(x => x.ForecastDate)
+            .ToDictionary(
+                g => g.Key,
+                g => g.Where(x => x.Cutoff < g.Key)
+                      .OrderByDescending(x => x.Cutoff)
+                      .Select(x => new { x.Yhat, x.Cutoff })
+                      .FirstOrDefault());
+
+        var points = new List<RawPoint>();
+        for (var date = fromDate.Date; date <= toDate.Date; date = date.AddDays(1))
+        {
+            actualsByDate.TryGetValue(date, out var actual);
+            bestByDate.TryGetValue(date, out var best);
+            points.Add(new RawPoint(date, actual, best?.Yhat, best?.Cutoff));
+        }
+        return points;
+    }
+
+    public async Task<ForecastCompareResponseDto> GetCompareAsync(DateTime from, DateTime to)
+    {
+        var points = await BuildPointsAsync(from, to);
+
+        return new ForecastCompareResponseDto
+        {
+            From = from.ToString("yyyy-MM-dd"),
+            To = to.ToString("yyyy-MM-dd"),
+            Points = points.Select(p => new ForecastComparePointDto
+            {
+                Date = p.Date.ToString("yyyy-MM-dd"),
+                Actual = p.Actual,
+                Predicted = p.Predicted,
+                PredictedConst = FixedFormulaDailyTotal,
+                Cutoff = p.Cutoff?.ToString("yyyy-MM-dd"),
+                Period = p.Date <= ValidationCutoffDate ? "검증" : "운영"
+            }).ToList()
+        };
+    }
+
+    public async Task<ForecastSummaryDto> GetSummaryAsync(DateTime from, DateTime to)
+    {
+        var points = await BuildPointsAsync(from, to);
+
+        // 주(월~일) 단위로 묶어서 주 × 전체 MAPE를 구하고, 주간 값을 평균한다.
+        DateTime WeekStart(DateTime d) => d.AddDays(-(int)(d.DayOfWeek == DayOfWeek.Sunday ? 6 : (int)d.DayOfWeek - 1));
+
+        var weeklyMapesM2Plus = new List<double>();
+        var weeklyMapesConst = new List<double>();
+
+        foreach (var week in points.GroupBy(p => WeekStart(p.Date)))
+        {
+            // 예측이 없는 날은 그 주 계산에서 뺀다(설계서 7.2절).
+            var withForecast = week.Where(p => p.Predicted.HasValue).ToList();
+            if (withForecast.Count > 0)
+            {
+                var sumActual = withForecast.Sum(p => p.Actual);
+                var sumPredicted = withForecast.Sum(p => p.Predicted!.Value);
+                if (sumActual > 0)
+                    weeklyMapesM2Plus.Add(Math.Abs(sumActual - sumPredicted) / (double)sumActual * 100);
+            }
+
+            // 고정 공식은 매일 값이 있으므로 전체 날짜로 계산.
+            var sumActualAll = week.Sum(p => p.Actual);
+            var sumConst = week.Sum(_ => FixedFormulaDailyTotal);
+            if (sumActualAll > 0)
+                weeklyMapesConst.Add(Math.Abs(sumActualAll - sumConst) / (double)sumActualAll * 100);
+        }
+
+        var weeklyMapeM2Plus = weeklyMapesM2Plus.Count > 0 ? Math.Round(weeklyMapesM2Plus.Average(), 1) : 0;
+        var weeklyMapeConst = weeklyMapesConst.Count > 0 ? Math.Round(weeklyMapesConst.Average(), 1) : 0;
+        var achievementRate = (int)Math.Round((100 - weeklyMapeM2Plus) / 85 * 100);
+
+        var lastCutoff = await _db.ForecastRuns.OrderByDescending(r => r.Cutoff).Select(r => (DateTime?)r.Cutoff).FirstOrDefaultAsync();
+        var actualUntil = await _db.ActualDailyView.OrderByDescending(r => r.SalesDate).Select(r => (DateTime?)r.SalesDate).FirstOrDefaultAsync();
+
+        return new ForecastSummaryDto
+        {
+            From = from.ToString("yyyy-MM-dd"),
+            To = to.ToString("yyyy-MM-dd"),
+            Period = to.Date <= ValidationCutoffDate ? "검증" : "운영",
+            WeeklyMapeM2Plus = weeklyMapeM2Plus,
+            WeeklyMapeConst = weeklyMapeConst,
+            AchievementRatePercent = achievementRate,
+            LastCutoff = lastCutoff?.ToString("yyyy-MM-dd"),
+            ActualUntil = actualUntil?.ToString("yyyy-MM-dd")
+        };
+    }
+
+    public async Task<List<ForecastRunDto>> GetRunsAsync()
+    {
+        var runs = await _db.ForecastRuns.OrderByDescending(r => r.Cutoff).ToListAsync();
+        return runs.Select(r => new ForecastRunDto
+        {
+            RunId = r.RunId,
+            Cutoff = r.Cutoff.ToString("yyyy-MM-dd"),
+            Source = r.Source,
+            BacktestWeekMape = r.BacktestWeekMape
+        }).ToList();
+    }
+}

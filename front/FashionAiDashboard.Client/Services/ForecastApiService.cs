@@ -1,0 +1,142 @@
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using System.Text.Json.Serialization;
+using FashionAiDashboard.Client.Models;
+
+namespace FashionAiDashboard.Client.Services;
+
+// 백엔드 ForecastController(예측대조 탭 설계서 7절)와 필드명을 맞춘 응답 모델.
+internal class ForecastComparePointApiDto
+{
+    [JsonPropertyName("date")] public string Date { get; set; } = "";
+    [JsonPropertyName("actual")] public int Actual { get; set; }
+    [JsonPropertyName("predicted")] public int? Predicted { get; set; }
+    [JsonPropertyName("predictedConst")] public int PredictedConst { get; set; }
+    [JsonPropertyName("cutoff")] public string? Cutoff { get; set; }
+    [JsonPropertyName("period")] public string Period { get; set; } = "";
+}
+
+internal class ForecastCompareApiResponse
+{
+    [JsonPropertyName("from")] public string From { get; set; } = "";
+    [JsonPropertyName("to")] public string To { get; set; } = "";
+    [JsonPropertyName("points")] public List<ForecastComparePointApiDto> Points { get; set; } = new();
+}
+
+internal class ForecastSummaryApiDto
+{
+    [JsonPropertyName("from")] public string From { get; set; } = "";
+    [JsonPropertyName("to")] public string To { get; set; } = "";
+    [JsonPropertyName("period")] public string Period { get; set; } = "";
+    [JsonPropertyName("weeklyMapeM2Plus")] public double WeeklyMapeM2Plus { get; set; }
+    [JsonPropertyName("weeklyMapeConst")] public double WeeklyMapeConst { get; set; }
+    [JsonPropertyName("achievementRatePercent")] public int AchievementRatePercent { get; set; }
+    [JsonPropertyName("lastCutoff")] public string? LastCutoff { get; set; }
+    [JsonPropertyName("actualUntil")] public string? ActualUntil { get; set; }
+}
+
+internal class ForecastRunApiDto
+{
+    [JsonPropertyName("runId")] public string RunId { get; set; } = "";
+    [JsonPropertyName("cutoff")] public string Cutoff { get; set; } = "";
+    [JsonPropertyName("source")] public string Source { get; set; } = "";
+    [JsonPropertyName("backtestWeekMape")] public double? BacktestWeekMape { get; set; }
+}
+
+public class ForecastApiService : IForecastDataService
+{
+    public async Task<List<ForecastComparePoint>> GetCompareAsync(DateTime from, DateTime to)
+    {
+        try
+        {
+            using var http = await CreateAuthorizedHttpClientAsync();
+            if (http is null) return new List<ForecastComparePoint>();
+
+            var url = $"/api/forecast/compare?from={from:yyyy-MM-dd}&to={to:yyyy-MM-dd}";
+            var dto = await http.GetFromJsonAsync<ForecastCompareApiResponse>(url);
+            return dto?.Points.Select(ToModel).ToList() ?? new List<ForecastComparePoint>();
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+        {
+            System.Diagnostics.Debug.WriteLine($"[ForecastApiService] compare 조회 실패: {ex.Message}");
+            return new List<ForecastComparePoint>();
+        }
+    }
+
+    public async Task<ForecastSummary?> GetSummaryAsync(DateTime from, DateTime to)
+    {
+        try
+        {
+            using var http = await CreateAuthorizedHttpClientAsync();
+            if (http is null) return null;
+
+            var url = $"/api/forecast/summary?from={from:yyyy-MM-dd}&to={to:yyyy-MM-dd}";
+            var dto = await http.GetFromJsonAsync<ForecastSummaryApiDto>(url);
+            if (dto is null) return null;
+
+            return new ForecastSummary
+            {
+                From = DateTime.Parse(dto.From),
+                To = DateTime.Parse(dto.To),
+                Period = dto.Period,
+                WeeklyMapeM2Plus = dto.WeeklyMapeM2Plus,
+                WeeklyMapeConst = dto.WeeklyMapeConst,
+                AchievementRatePercent = dto.AchievementRatePercent,
+                LastCutoff = string.IsNullOrEmpty(dto.LastCutoff) ? null : DateTime.Parse(dto.LastCutoff),
+                ActualUntil = string.IsNullOrEmpty(dto.ActualUntil) ? null : DateTime.Parse(dto.ActualUntil)
+            };
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+        {
+            System.Diagnostics.Debug.WriteLine($"[ForecastApiService] summary 조회 실패: {ex.Message}");
+            return null;
+        }
+    }
+
+    public async Task<List<ForecastRunInfo>> GetRunsAsync()
+    {
+        try
+        {
+            using var http = await CreateAuthorizedHttpClientAsync();
+            if (http is null) return new List<ForecastRunInfo>();
+
+            var dtos = await http.GetFromJsonAsync<List<ForecastRunApiDto>>("/api/forecast/runs");
+            return dtos?.Select(d => new ForecastRunInfo
+            {
+                RunId = d.RunId,
+                Cutoff = DateTime.Parse(d.Cutoff),
+                Source = d.Source,
+                BacktestWeekMape = d.BacktestWeekMape
+            }).ToList() ?? new List<ForecastRunInfo>();
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+        {
+            System.Diagnostics.Debug.WriteLine($"[ForecastApiService] runs 조회 실패: {ex.Message}");
+            return new List<ForecastRunInfo>();
+        }
+    }
+
+    private static ForecastComparePoint ToModel(ForecastComparePointApiDto dto) => new()
+    {
+        Date = DateTime.Parse(dto.Date),
+        Actual = dto.Actual,
+        Predicted = dto.Predicted,
+        PredictedConst = dto.PredictedConst,
+        Cutoff = string.IsNullOrEmpty(dto.Cutoff) ? null : DateTime.Parse(dto.Cutoff),
+        Period = dto.Period
+    };
+
+    private async Task<HttpClient?> CreateAuthorizedHttpClientAsync()
+    {
+        var token = await TokenProvider.GetAccessTokenAsync();
+        if (string.IsNullOrEmpty(token))
+        {
+            System.Diagnostics.Debug.WriteLine("[ForecastApiService] 액세스 토큰이 없어 호출을 건너뜀 (로그인 세션 만료?)");
+            return null;
+        }
+
+        var http = new HttpClient { BaseAddress = new Uri(AuthConfig.ApiBaseUrl), Timeout = TimeSpan.FromSeconds(15) };
+        http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        return http;
+    }
+}

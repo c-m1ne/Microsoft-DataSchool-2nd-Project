@@ -110,6 +110,145 @@ namespace FashionAiDashboard.Api.Migrations
                     b.ToTable("chat_message", "app");
                 });
 
+            modelBuilder.Entity("FashionAiDashboard.Api.Models.Forecast.ForecastDailyRecord", b =>
+                {
+                    b.Property<string>("RunId")
+                        .HasColumnType("nvarchar(450)")
+                        .HasColumnName("run_id");
+
+                    b.Property<DateTime>("ForecastDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("forecast_date");
+
+                    b.Property<int>("Yhat")
+                        .HasColumnType("int")
+                        .HasColumnName("yhat");
+
+                    b.Property<int?>("YhatHi")
+                        .HasColumnType("int")
+                        .HasColumnName("yhat_hi");
+
+                    b.Property<int?>("YhatLo")
+                        .HasColumnType("int")
+                        .HasColumnName("yhat_lo");
+
+                    b.HasKey("RunId", "ForecastDate");
+
+                    b.ToTable("forecast_daily", null, t =>
+                        {
+                            t.ExcludeFromMigrations();
+                        });
+                });
+
+            modelBuilder.Entity("FashionAiDashboard.Api.Models.Forecast.ForecastRunRecord", b =>
+                {
+                    b.Property<string>("RunId")
+                        .HasColumnType("nvarchar(450)")
+                        .HasColumnName("run_id");
+
+                    b.Property<double?>("BacktestWeekMape")
+                        .HasColumnType("float")
+                        .HasColumnName("backtest_week_mape");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTime>("Cutoff")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("cutoff");
+
+                    b.Property<string>("MlflowRunId")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("mlflow_run_id");
+
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("model");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("source");
+
+                    b.HasKey("RunId");
+
+                    b.ToTable("forecast_run", null, t =>
+                        {
+                            t.ExcludeFromMigrations();
+                        });
+                });
+
+            modelBuilder.Entity("FashionAiDashboard.Api.Models.Forecast.VActualDailyRow", b =>
+                {
+                    b.Property<int>("Qty")
+                        .HasColumnType("int")
+                        .HasColumnName("qty");
+
+                    b.Property<DateTime>("SalesDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("sales_date");
+
+                    b.Property<string>("SkuCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("sku_code");
+
+                    b.Property<string>("Source")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("source");
+
+                    b.ToTable((string)null);
+
+                    b.ToView("v_actual_daily", (string)null);
+                });
+
+            modelBuilder.Entity("FashionAiDashboard.Api.Models.Lookup.ChannelRecord", b =>
+                {
+                    b.Property<int>("ChannelId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("channel_id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ChannelId"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("name");
+
+                    b.HasKey("ChannelId");
+
+                    b.ToTable("channel", null, t =>
+                        {
+                            t.ExcludeFromMigrations();
+                        });
+                });
+
+            modelBuilder.Entity("FashionAiDashboard.Api.Models.Lookup.ReturnRequestRow", b =>
+                {
+                    b.Property<string>("ReasonCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("reason_code");
+
+                    b.Property<DateTime>("RequestDate")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("request_date");
+
+                    b.Property<string>("SkuCode")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("sku_code");
+
+                    b.ToTable("return_request", null, t =>
+                        {
+                            t.ExcludeFromMigrations();
+                        });
+                });
+
             modelBuilder.Entity("FashionAiDashboard.Api.Models.Reorder.ApprovalDecisionRecord", b =>
                 {
                     b.Property<int>("Id")
@@ -217,9 +356,17 @@ namespace FashionAiDashboard.Api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrderId"));
 
+                    b.Property<int?>("ChannelId")
+                        .HasColumnType("int")
+                        .HasColumnName("channel_id");
+
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("datetime2")
                         .HasColumnName("order_date");
+
+                    b.Property<decimal?>("TotalAmount")
+                        .HasColumnType("decimal(18,2)")
+                        .HasColumnName("total_amount");
 
                     b.HasKey("OrderId");
 
@@ -239,6 +386,18 @@ namespace FashionAiDashboard.Api.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("category_code");
+
+                    b.Property<string>("LineType")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("line_type");
+
+                    b.Property<string>("PopularityTier")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("popularity_tier");
+
+                    b.Property<string>("StyleName")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("style_name");
 
                     b.HasKey("ProductId");
 

@@ -1,10 +1,20 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:conv="clr-namespace:FashionAiDashboard.Client.Converters"
              xmlns:controls="clr-namespace:FashionAiDashboard.Client.Controls"
              x:Class="FashionAiDashboard.Client.Views.DataLookupPage"
              Title="데이터 조회"
              BackgroundColor="{DynamicResource Bg}">
+
+    <ContentPage.Resources>
+        <conv:BoolToChatAlignmentConverter x:Key="BoolToChatAlignment" />
+        <conv:BoolToChatBubbleColorConverter x:Key="BoolToChatBubbleColor" />
+        <conv:BoolToChatTextColorConverter x:Key="BoolToChatTextColor" />
+        <conv:InvertedBoolConverter x:Key="InvertedBool" />
+        <conv:MarkupToFormattedStringConverter x:Key="MarkupToFormatted" />
+        <conv:StringNotEmptyConverter x:Key="StringNotEmpty" />
+    </ContentPage.Resources>
 
     <Grid RowDefinitions="Auto,*">
         <controls:TopNavBar Grid.Row="0" x:Name="TopNav" />
@@ -12,48 +22,114 @@
     <ScrollView Grid.Row="1">
         <VerticalStackLayout Padding="24" Spacing="20">
 
-            <Label Text="데이터 조회" Style="{StaticResource PageTitleStyle}" />
-            <Label Text="궁금한 질문을 눌러보세요" Style="{StaticResource CaptionStyle}" />
+            <VerticalStackLayout Spacing="2">
+                <Label Text="데이터 조회" Style="{StaticResource PageTitleStyle}" />
+                <Label Text="질문 칩으로 숫자를 조회하고, 정책 질문은 채팅으로 물어봅니다" Style="{StaticResource CaptionStyle}" />
+            </VerticalStackLayout>
 
-            <FlexLayout BindableLayout.ItemsSource="{Binding Questions}" Wrap="Wrap" JustifyContent="Start">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate>
-                        <Border BackgroundColor="{DynamicResource Surface}" Stroke="{DynamicResource Accent}" StrokeThickness="1.5"
-                                StrokeShape="RoundRectangle 20" Padding="16,10" Margin="0,0,10,10">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.AskQuestionCommand}"
-                                    CommandParameter="{Binding .}" />
-                            </Border.GestureRecognizers>
-                            <Label Text="{Binding Title}" FontSize="14" TextColor="{DynamicResource Accent}" />
-                        </Border>
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
-            </FlexLayout>
+            <!-- 좌: 숫자 질문 · 질문 칩 / 우: 정책 질문 · 채팅 -->
+            <Grid ColumnDefinitions="1.1*,0.9*" ColumnSpacing="20" RowDefinitions="Auto">
 
-            <BoxView HeightRequest="1" Color="{DynamicResource BorderSubtle}" Margin="0,8" />
+                <!-- ===== 좌측: 숫자 질문 · 질문 칩 패널 ===== -->
+                <Border Grid.Column="0" Style="{StaticResource ChartCardStyle}">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="숫자 질문 · 질문 칩" Style="{StaticResource SectionTitleStyle}" />
 
-            <Label Text="{Binding SelectedQuestionTitle}" Style="{StaticResource SectionTitleStyle}" IsVisible="{Binding HasResults}" />
+                        <FlexLayout BindableLayout.ItemsSource="{Binding Questions}" Wrap="Wrap" JustifyContent="Start">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BackgroundColor="{DynamicResource Surface}" Stroke="{DynamicResource Accent}" StrokeThickness="1.5"
+                                            StrokeShape="RoundRectangle 20" Padding="16,10" Margin="0,0,10,10">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.AskQuestionCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{Binding Title}" FontSize="14" TextColor="{DynamicResource Accent}" />
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
 
-            <Border Style="{StaticResource ChartCardStyle}" IsVisible="{Binding HasResults}">
-                <CollectionView ItemsSource="{Binding Results}">
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate>
-                            <Grid ColumnDefinitions="*,Auto" Padding="0,8">
-                                <Label Grid.Column="0" Text="{Binding Label}" FontSize="14" TextColor="{DynamicResource TextPrimary}" />
-                                <Label Grid.Column="1" Text="{Binding Value}" FontSize="14" FontAttributes="Bold" TextColor="{DynamicResource Accent}" />
-                            </Grid>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
-            </Border>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Border Grid.Column="0" BackgroundColor="{DynamicResource Bg}" Stroke="{DynamicResource BorderDefault}"
+                                    StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12,4">
+                                <Entry Placeholder="숫자로 답할 수 있는 질문을 입력하세요 (예: 지난달 대비 매출 증감은?)"
+                                       Text="{Binding FreeTextQuestion}"
+                                       TextColor="{DynamicResource TextPrimary}" PlaceholderColor="{DynamicResource TextMuted}"
+                                       ReturnCommand="{Binding AskFreeTextQuestionCommand}" />
+                            </Border>
+                            <Button Grid.Column="1" Text="전송" Command="{Binding AskFreeTextQuestionCommand}"
+                                    Style="{StaticResource PrimaryButtonStyle}" Padding="16,10" />
+                        </Grid>
 
-            <Button Text="결과 다운로드 (CSV)" Command="{Binding ExportCsvCommand}" IsVisible="{Binding HasResults}"
-                    Style="{StaticResource PrimaryButtonStyle}" HorizontalOptions="Start" />
+                        <BoxView HeightRequest="1" Color="{DynamicResource BorderSubtle}" Margin="0,2" />
 
-            <Label Text="{Binding ExportStatusText}" FontSize="12" TextColor="{DynamicResource TextMuted}" />
+                        <Label FormattedText="{Binding SummaryMarkup, Converter={StaticResource MarkupToFormatted}}"
+                               FontSize="14.5" LineBreakMode="WordWrap" IsVisible="{Binding HasResults}" />
 
-            <Label Text="위 질문 칩 중 하나를 눌러보세요." Style="{StaticResource CaptionStyle}" />
+                        <GraphicsView x:Name="ResultBarChartView" HeightRequest="150" IsVisible="{Binding HasResults}" />
+
+                        <Label Text="{Binding WarningText}" FontSize="11.5" TextColor="{DynamicResource TextMuted}"
+                               IsVisible="{Binding WarningText, Converter={StaticResource StringNotEmpty}}" />
+
+                        <Label Text="위 질문 칩 중 하나를 눌러보거나, 자연어로 질문을 입력해 보세요." Style="{StaticResource CaptionStyle}"
+                               IsVisible="{Binding HasResults, Converter={StaticResource InvertedBool}}" />
+
+                        <Label Text="{Binding ExportStatusText}" FontSize="12" TextColor="{DynamicResource TextMuted}" />
+
+                        <Button Text="⬇ CSV 다운로드" Command="{Binding ExportCsvCommand}" IsVisible="{Binding HasResults}"
+                                Style="{StaticResource SecondaryButtonStyle}" HorizontalOptions="End" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ===== 우측: 정책 질문 · 채팅 패널 ===== -->
+                <Border Grid.Column="1" Style="{StaticResource ChartCardStyle}" Padding="0" HeightRequest="480">
+                    <Grid RowDefinitions="Auto,*,Auto" Padding="20" RowSpacing="12">
+
+                        <Label Grid.Row="0" Text="정책 질문 · 채팅" Style="{StaticResource SectionTitleStyle}" />
+
+                        <ScrollView Grid.Row="1" x:Name="ChatScroll">
+                            <CollectionView ItemsSource="{Binding ChatMessages}" x:Name="ChatList">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Padding="0,4">
+                                            <Border BackgroundColor="{Binding IsUser, Converter={StaticResource BoolToChatBubbleColor}}"
+                                                    StrokeShape="RoundRectangle 14"
+                                                    StrokeThickness="0"
+                                                    Padding="12,8"
+                                                    MaximumWidthRequest="260"
+                                                    HorizontalOptions="{Binding IsUser, Converter={StaticResource BoolToChatAlignment}}">
+                                                <VerticalStackLayout Spacing="0">
+                                                    <Label Text="{Binding Text}" FontSize="13.5" LineBreakMode="WordWrap"
+                                                           TextColor="{Binding IsUser, Converter={StaticResource BoolToChatTextColor}}"
+                                                           IsVisible="{Binding IsUser}" />
+                                                    <Label FormattedText="{Binding Text, Converter={StaticResource MarkupToFormatted}}"
+                                                           FontSize="13.5" LineBreakMode="WordWrap"
+                                                           IsVisible="{Binding IsUser, Converter={StaticResource InvertedBool}}" />
+                                                </VerticalStackLayout>
+                                            </Border>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </ScrollView>
+
+                        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Border Grid.Column="0" BackgroundColor="{DynamicResource Bg}" Stroke="{DynamicResource BorderDefault}"
+                                    StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12,4">
+                                <Entry Placeholder="정책 문서에 대해 질문하세요..." Text="{Binding ChatInputText}"
+                                       TextColor="{DynamicResource TextPrimary}" PlaceholderColor="{DynamicResource TextMuted}"
+                                       ReturnCommand="{Binding SendChatMessageCommand}" />
+                            </Border>
+                            <Button Grid.Column="1" Text="전송" Command="{Binding SendChatMessageCommand}"
+                                    Style="{StaticResource PrimaryButtonStyle}" Padding="16,10" />
+                        </Grid>
+
+                    </Grid>
+                </Border>
+
+            </Grid>
 
         </VerticalStackLayout>
     </ScrollView>

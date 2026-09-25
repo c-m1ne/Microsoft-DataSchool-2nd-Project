@@ -148,7 +148,9 @@ public static class MockDataService
                 .Select(r => new LookupResultRow { Label = r.SkuCode, Value = $"risk {r.RiskScore:F2}" })
                 .ToList(),
 
-            "revenue_by_channel" => new[] { "자사몰", "무신사", "지그재그", "카카오톡스토어", "홀세일" }
+            // 2026-09-25: 데이터조회 탭 설계서(나경) 지적사항 반영 — 실제 channel 컬럼 값(ZIGZAG/OFFLINE/WHOLESALE)으로 교체.
+            // (기존에는 자사몰/무신사/카카오톡스토어 등 실제로 존재하지 않는 채널명이 들어가 있었음)
+            "revenue_by_channel" => new[] { "ZIGZAG", "OFFLINE", "WHOLESALE" }
                 .Select(ch => new LookupResultRow { Label = ch, Value = $"₩{rnd4.Next(5_000_000, 80_000_000):N0}" })
                 .ToList(),
 
@@ -158,6 +160,29 @@ public static class MockDataService
 
             _ => new List<LookupResultRow>()
         };
+    }
+
+    // 2026-09-25: 데이터조회 탭 설계서(나경) "정책 질문·채팅" 패널용 임시 응답.
+    // 설계서 원칙("숫자는 쿼리가, 문장은 LLM이") 그대로, 실제 연동 전까지는 키워드 매칭으로 흉내만 낸다.
+    // 추후 LookupController(/api/lookup/ask)가 완성되면 이 메서드 대신 실제 Foundry LLM 호출로 교체하면 된다.
+    // 마크업 규칙: **강조**, §§링크 스타일§§ (실제 렌더링은 FormattedTextHelper가 담당)
+    public static string GetPolicyAnswer(string question)
+    {
+        var q = question.Replace(" ", "");
+
+        if (q.Contains("체형") || q.Contains("스펙") || (q.Contains("반려") && q.Contains("기준")))
+            return "사이즈·패턴이 체형 데이터와 맞지 않을 때 사용하는 반려 사유입니다. 반려 시 담당자는 **박지민(Technical Designer)**으로 자동 라우팅되고, 협업 허브에 \"패턴 재검토 요청\" 알림 카드가 생성됩니다.\n\n§§원문 보기 — 28-collab-hub-spec §2-5§§";
+
+        if (q.Contains("반품"))
+            return "반품 정책: 상품 수령 후 7일 이내 신청 시 무료 반품이 가능합니다. **단순 변심은 왕복 배송비가 차감**됩니다. (임시 답변 — 실제 정책 문서 연동 예정)";
+
+        if (q.Contains("발주") || q.Contains("재발주"))
+            return "발주 승인 기준: **risk_score가 임계치를 초과한 SKU**는 팀장 승인 후 자동으로 Teams 카드가 발송되고, 승인/반려 결과가 Dataverse에 기록됩니다. (임시 답변 — 실제 정책 문서 연동 예정)";
+
+        if (q.Contains("재고") || q.Contains("임계"))
+            return "재고 임계치: 안전재고(safety_stock)는 **재발주점의 약 60% 수준**으로 설정되어 있으며, 카테고리별로 상이합니다. (임시 답변 — 실제 정책 문서 연동 예정)";
+
+        return $"'{question}'에 대한 정책 문서를 아직 찾지 못했습니다. 실제 연동 후에는 사내 정책 문서 요약을 바탕으로 답변합니다. (임시 답변)";
     }
 
     public static List<KpiCardItem> GetKpiCards()

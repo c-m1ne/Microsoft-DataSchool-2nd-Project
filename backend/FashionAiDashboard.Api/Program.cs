@@ -44,6 +44,12 @@ builder.Services.AddDbContext<FashionAiDbContext>(options =>
         sql => sql.EnableRetryOnFailure(maxRetryCount: 5, maxRetryDelay: TimeSpan.FromSeconds(10), errorNumbersToAdd: null)));
 builder.Services.AddScoped<IReorderService, ReorderService>();
 
+// 예측대조 — 예측대조 탭 설계서(나경, 2026-09-25) 7절, 최민 담당 작업 4/5번.
+builder.Services.AddScoped<IForecastService, ForecastService>();
+
+// 데이터조회 — 데이터조회 탭 설계서(나경, 2026-09-25) 7절, 최민 담당 작업 2/3번.
+builder.Services.AddScoped<ILookupService, LookupService>();
+
 // 협업허브 채팅 — 실제 메시지 저장(백엔드 우선 구축).
 builder.Services.AddScoped<IChatService, ChatService>();
 

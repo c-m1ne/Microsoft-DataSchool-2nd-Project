@@ -2,7 +2,9 @@ namespace FashionAiDashboard.Client.Graphics;
 
 public class ForecastLineChartDrawable : IDrawable
 {
-    public List<(DateTime Date, double Actual, double Predicted)> Points { get; set; } = new();
+    // Predicted가 null이면 그 날짜는 아직 예측이 없다는 뜻 — 예측대조 탭 설계서 7.1절:
+    // "예측이 없는 날은 predicted: null — 차트에서 선을 끊는다."
+    public List<(DateTime Date, double Actual, double? Predicted)> Points { get; set; } = new();
 
     public void Draw(ICanvas canvas, RectF dirtyRect)
     {
@@ -18,8 +20,9 @@ public class ForecastLineChartDrawable : IDrawable
         float chartWidth = dirtyRect.Width - padding * 2;
         float chartHeight = dirtyRect.Height - padding * 2;
 
-        double maxVal = Points.Max(p => Math.Max(p.Actual, p.Predicted));
-        double minVal = Points.Min(p => Math.Min(p.Actual, p.Predicted));
+        var predictedValues = Points.Where(p => p.Predicted.HasValue).Select(p => p.Predicted!.Value).ToList();
+        double maxVal = Math.Max(Points.Max(p => p.Actual), predictedValues.Count > 0 ? predictedValues.Max() : 0);
+        double minVal = Math.Min(Points.Min(p => p.Actual), predictedValues.Count > 0 ? predictedValues.Min() : double.MaxValue);
         if (Math.Abs(maxVal - minVal) < 0.001) maxVal += 1;
 
         float XPos(int i) => padding + (float)i / (Points.Count - 1) * chartWidth;
@@ -34,7 +37,7 @@ public class ForecastLineChartDrawable : IDrawable
             canvas.DrawLine(padding, y, padding + chartWidth, y);
         }
 
-        // 실측 (실선, Poppy Pink)
+        // 실측 (실선, Poppy Pink) — 항상 이어져 있음
         canvas.StrokeColor = Color.FromArgb("#F33283");
         canvas.StrokeSize = 3;
         var actualPath = new PathF();
@@ -46,18 +49,30 @@ public class ForecastLineChartDrawable : IDrawable
         }
         canvas.DrawPath(actualPath);
 
-        // 예측 (점선, 회색)
+        // 예측 (점선, 회색) — predicted가 null인 구간은 선을 끊는다
         canvas.StrokeColor = Color.FromArgb("#66FFFFFF");
         canvas.StrokeSize = 2;
         canvas.StrokeDashPattern = new float[] { 6, 4 };
         var predictedPath = new PathF();
+        bool pathOpen = false;
         for (int i = 0; i < Points.Count; i++)
         {
+            if (!Points[i].Predicted.HasValue) { pathOpen = false; continue; }
             var x = XPos(i);
-            var y = YPos(Points[i].Predicted);
-            if (i == 0) predictedPath.MoveTo(x, y); else predictedPath.LineTo(x, y);
+            var y = YPos(Points[i].Predicted!.Value);
+            if (!pathOpen) { predictedPath.MoveTo(x, y); pathOpen = true; }
+            else predictedPath.LineTo(x, y);
         }
         canvas.DrawPath(predictedPath);
+
+        // 실측 라인의 마지막 지점에 흰 점 마커 표시 (목업 디자인 반영)
+        if (Points.Count > 0)
+        {
+            var lastX = XPos(Points.Count - 1);
+            var lastY = YPos(Points[^1].Actual);
+            canvas.FillColor = Colors.White;
+            canvas.FillEllipse(lastX - 4, lastY - 4, 8, 8);
+        }
 
         canvas.RestoreState();
     }

@@ -18,6 +18,17 @@ public class ProductRecord
 
     [Column("category_code")]
     public string CategoryCode { get; set; } = "";
+
+    // 데이터조회 탭 설계서(나경) 4.2절 칩 쿼리에서 필요 — 실제 컬럼명이 다르면
+    // (예: style_name이 sku 테이블에 있다든지) 확인 후 맞춰야 한다.
+    [Column("popularity_tier")]
+    public string? PopularityTier { get; set; }
+
+    [Column("line_type")]
+    public string? LineType { get; set; }
+
+    [Column("style_name")]
+    public string? StyleName { get; set; }
 }
 
 [Table("sku")]
@@ -67,6 +78,13 @@ public class OrderRecord
 
     [Column("order_date")]
     public DateTime OrderDate { get; set; }
+
+    // 데이터조회 탭 설계서(나경) 4.2절 revenue_by_channel 칩 쿼리에서 필요.
+    [Column("channel_id")]
+    public int? ChannelId { get; set; }
+
+    [Column("total_amount")]
+    public decimal? TotalAmount { get; set; }
 }
 
 [Table("order_item")]

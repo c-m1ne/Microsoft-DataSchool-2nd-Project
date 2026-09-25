@@ -1,5 +1,7 @@
 using FashionAiDashboard.Api.Models.Auth;
 using FashionAiDashboard.Api.Models.Chat;
+using FashionAiDashboard.Api.Models.Forecast;
+using FashionAiDashboard.Api.Models.Lookup;
 using FashionAiDashboard.Api.Models.Reorder;
 using Microsoft.EntityFrameworkCore;
 
@@ -26,6 +28,15 @@ public class FashionAiDbContext : DbContext
     public DbSet<ChatMessageRecord> ChatMessages => Set<ChatMessageRecord>();
     public DbSet<RegisteredUserRecord> RegisteredUsers => Set<RegisteredUserRecord>();
 
+    // 예측대조 탭 설계서(나경) 5절 — 나경님 스크립트가 이미 만들어 놓은 테이블/뷰(읽기 전용).
+    public DbSet<ForecastRunRecord> ForecastRuns => Set<ForecastRunRecord>();
+    public DbSet<ForecastDailyRecord> ForecastDaily => Set<ForecastDailyRecord>();
+    public DbSet<VActualDailyRow> ActualDailyView => Set<VActualDailyRow>();
+
+    // 데이터조회 탭 설계서(나경) 4.2절 — 기존 운영 데이터(dbo), 읽기 전용.
+    public DbSet<ReturnRequestRow> ReturnRequests => Set<ReturnRequestRow>();
+    public DbSet<ChannelRecord> Channels => Set<ChannelRecord>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -48,5 +59,14 @@ public class FashionAiDbContext : DbContext
         modelBuilder.Entity<InventoryRecord>().ToTable("inventory", t => t.ExcludeFromMigrations());
         modelBuilder.Entity<OrderRecord>().ToTable("orders", t => t.ExcludeFromMigrations());
         modelBuilder.Entity<OrderItemRecord>().ToTable("order_item", t => t.ExcludeFromMigrations());
+
+        // 예측 테이블/뷰도 나경님 스크립트가 이미 만든 것이므로 마이그레이션 대상에서 제외.
+        modelBuilder.Entity<ForecastRunRecord>().ToTable("forecast_run", t => t.ExcludeFromMigrations());
+        modelBuilder.Entity<ForecastDailyRecord>().HasKey(x => new { x.RunId, x.ForecastDate });
+        modelBuilder.Entity<ForecastDailyRecord>().ToTable("forecast_daily", t => t.ExcludeFromMigrations());
+        modelBuilder.Entity<VActualDailyRow>().HasNoKey().ToView("v_actual_daily");
+
+        modelBuilder.Entity<ReturnRequestRow>().ToTable("return_request", t => t.ExcludeFromMigrations());
+        modelBuilder.Entity<ChannelRecord>().ToTable("channel", t => t.ExcludeFromMigrations());
     }
 }
