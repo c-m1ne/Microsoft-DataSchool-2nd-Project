@@ -5,6 +5,11 @@ public class LabeledBarChartDrawable : IDrawable
     public List<(string Label, double Value, string ValueText)> Bars { get; set; } = new();
     public Color BarColor { get; set; } = Color.FromArgb("#F33283");
 
+    // 2026-09-26: 예측대조 탭 카테고리 필터(HighlightLabel)에 실제 시각 반응을 주기 위해 추가.
+    // null이면 기존과 동일하게 전부 BarColor로 그린다 — DataLookup 쪽 재사용에는 영향 없음.
+    public string? HighlightLabel { get; set; }
+    public Color DimColor { get; set; } = Color.FromArgb("#402A2E38");
+
     public void Draw(ICanvas canvas, RectF dirtyRect)
     {
         canvas.SaveState();
@@ -29,15 +34,17 @@ public class LabeledBarChartDrawable : IDrawable
             var x = padding + slot * i + (slot - barWidth) / 2;
             var y = padding + topLabelHeight + h - barHeight;
 
+            var isDimmed = HighlightLabel is not null && Bars[i].Label != HighlightLabel;
+
             canvas.FontSize = 11;
-            canvas.FontColor = Color.FromArgb("#99FFFFFF");
+            canvas.FontColor = isDimmed ? Color.FromArgb("#66FFFFFF") : Color.FromArgb("#99FFFFFF");
             canvas.DrawString(Bars[i].ValueText, x - 10, padding, barWidth + 20, topLabelHeight,
                 HorizontalAlignment.Center, VerticalAlignment.Center);
 
-            canvas.FillColor = BarColor;
+            canvas.FillColor = isDimmed ? DimColor : BarColor;
             canvas.FillRoundedRectangle(x, y, barWidth, barHeight, cornerRadius);
 
-            canvas.FontColor = Colors.White;
+            canvas.FontColor = isDimmed ? Color.FromArgb("#99FFFFFF") : Colors.White;
             canvas.DrawString(Bars[i].Label, x - 10, padding + topLabelHeight + h + 4, barWidth + 20, bottomLabelHeight,
                 HorizontalAlignment.Center, VerticalAlignment.Top);
         }

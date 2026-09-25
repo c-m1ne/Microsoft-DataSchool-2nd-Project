@@ -27,6 +27,18 @@ public partial class DataLookupPage : ContentPage
     {
         _barDrawable.Bars = _vm.ResultBars;
         ResultBarChartView.Invalidate();
+
+        // "그래프 안보이는 현상" 수정: ResultBarChartView는 IsVisible="{Binding HasResults}"라
+        // 숨김→표시로 바뀌는 시점과 겹치면, 레이아웃이 새 크기로 자리잡기 전에 그려져서
+        // 빈 화면으로 남는 경우가 있었다. 레이아웃 패스가 끝난 뒤 한 번 더 무효화해 보정한다.
+        if (_vm.HasResults)
+        {
+            Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(80), () =>
+            {
+                if (ResultBarChartView.IsVisible)
+                    ResultBarChartView.Invalidate();
+            });
+        }
     }
 
     private async void OnChatMessageAdded()
@@ -36,4 +48,12 @@ public partial class DataLookupPage : ContentPage
         if (ChatList.Height > 0)
             await ChatScroll.ScrollToAsync(ChatList, ScrollToPosition.End, true);
     }
+
+    // ===== 이용 가이드 팝업 (화면을 꽉 채우지 않고 카드만 중앙에 노출) =====
+    private void OnGuideOpenClicked(object? sender, EventArgs e) => GuideOverlay.IsVisible = true;
+    private void OnGuideCloseClicked(object? sender, EventArgs e) => GuideOverlay.IsVisible = false;
+    private void OnGuideOverlayBackgroundTapped(object? sender, TappedEventArgs e) => GuideOverlay.IsVisible = false;
+
+    // 카드 내부를 눌렀을 때는 배경 탭 핸들러로 이벤트가 전달되지 않도록 여기서 소비만 한다.
+    private void OnGuideCardTapped(object? sender, TappedEventArgs e) { }
 }

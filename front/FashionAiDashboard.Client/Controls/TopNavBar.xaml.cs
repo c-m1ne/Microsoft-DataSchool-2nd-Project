@@ -11,6 +11,19 @@ public partial class TopNavBar : ContentView
 {
     private Border? _selectedBorder;
     private Dictionary<Border, string> _routes = new();
+    private string _activeRoute = "home";
+    private bool _isNavigating;
+
+    // "로그조회" 팝업이 화면별로 걸러 보여줄 때 쓰는 라우트→화면 이름 매핑.
+    // 아직 API 로그를 남기지 않는 화면(홈/협업 허브/승인이력)은 null로 두면 팝업이 전체를 보여준다.
+    private static readonly Dictionary<string, string?> RouteScreenLabels = new()
+    {
+        ["home"] = null,
+        ["collabhub"] = null,
+        ["approvalhistory"] = null,
+        ["forecastcompare"] = "예측대조",
+        ["datalookup"] = "데이터 조회"
+    };
 
     public TopNavBar()
     {
@@ -46,6 +59,15 @@ public partial class TopNavBar : ContentView
         SettingsButton.GestureRecognizers.Add(settingsTap);
         ToolTipProperties.SetText(SettingsButton, "설정");
 
+        var logTap = new TapGestureRecognizer();
+        logTap.Tapped += async (s, e) =>
+        {
+            var label = RouteScreenLabels.TryGetValue(_activeRoute, out var l) ? l : null;
+            await Shell.Current!.Navigation.PushModalAsync(new ApiLogPopupPage(label));
+        };
+        LogButton.GestureRecognizers.Add(logTap);
+        ToolTipProperties.SetText(LogButton, "이 화면이 호출한 API 로그 보기");
+
         // 설정 팝업에서 테마를 바꾸면 리소스 사전은 즉시 갱신되지만,
         // 선택된 탭의 강조색은 코드비하인드에서 계산해 둔 값이라 직접 다시 계산해 줘야 함
         ThemeService.ThemeChanged += OnThemeChanged;
@@ -55,6 +77,7 @@ public partial class TopNavBar : ContentView
     // 예: HomePage 생성자에서 TopNav.SetActiveRoute("home");
     public void SetActiveRoute(string route)
     {
+        _activeRoute = route;
         var match = _routes.FirstOrDefault(p => p.Value == route);
         if (match.Key is not null)
             SetSelected(match.Key);
@@ -95,22 +118,32 @@ public partial class TopNavBar : ContentView
 
     private async Task NavigateTo(Border border, string route)
     {
-        SetSelected(border);
+        // 탭을 연달아 빠르게 누르면 이전 NavigateTo가 아직 fade/네비게이션 중일 때 새
+        // 호출이 겹쳐 들어와서, 실제로는 A 화면인데 상단 탭은 B가 눌린 것처럼 보이는
+        // 불일치가 간헐적으로 발생했다 — 진행 중인 전환은 무시하고 새 탭만 반영한다.
+        if (_isNavigating) return;
+        _isNavigating = true;
 
-        // Shell 기본 전환 애니메이션 대신 가벼운 페이드로 직접 제어한다.
-        // 목적지 페이지는 Shell이 처음 방문 이후로 캐시해서 재사용하므로(재생성 아님),
-        // 체감 속도의 대부분은 이 전환 애니메이션 자체의 길이가 좌우한다.
-        var currentPage = Shell.Current?.CurrentPage;
-        if (currentPage is not null)
-            await currentPage.FadeTo(0, 45, Easing.CubicIn);
-
-        await Shell.Current!.GoToAsync($"//{route}", animate: false);
-
-        var newPage = Shell.Current?.CurrentPage;
-        if (newPage is not null)
+        try
         {
-            newPage.Opacity = 0;
-            await newPage.FadeTo(1, 110, Easing.CubicOut);
+            SetSelected(border);
+            _activeRoute = route;
+
+            // 예전엔 페이드아웃 45ms를 기다린 다음 네비게이션을 시작해서, 탭 전환마다
+            // 최소 150ms 이상의 고정 지연이 매번 붙었다. 지금은 네비게이션을 바로 시작하고
+            // 새 페이지가 뜬 뒤에만 짧게 페이드인해서 체감 지연을 없앤다.
+            await Shell.Current!.GoToAsync($"//{route}", animate: false);
+
+            var newPage = Shell.Current?.CurrentPage;
+            if (newPage is not null)
+            {
+                newPage.Opacity = 0;
+                await newPage.FadeTo(1, 80, Easing.CubicOut);
+            }
+        }
+        finally
+        {
+            _isNavigating = false;
         }
     }
 

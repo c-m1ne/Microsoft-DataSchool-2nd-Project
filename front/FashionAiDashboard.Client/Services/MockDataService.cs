@@ -109,6 +109,8 @@ public static class MockDataService
 
         var rnd3 = new Random(11);
         var list = new List<SkuErrorItem>();
+        // 카테고리 필터(예측대조 탭) 클릭 시 SKU 표가 실제로 반응하도록 카테고리를 순환 배정.
+        var skuCategories = new[] { "TOP", "PNT", "OUT", "DRS", "CLR", "ACC" };
 
         for (int i = 1; i <= 15; i++)
         {
@@ -121,6 +123,7 @@ public static class MockDataService
             {
                 SkuCode = $"SKU-{2000 + i}",
                 StyleName = $"예측샘플 {i}",
+                CategoryCode = skuCategories[(i - 1) % skuCategories.Length],
                 Actual = actual,
                 Predicted = predicted,
                 ErrorRatePercent = errorRate
@@ -171,7 +174,7 @@ public static class MockDataService
         var q = question.Replace(" ", "");
 
         if (q.Contains("체형") || q.Contains("스펙") || (q.Contains("반려") && q.Contains("기준")))
-            return "사이즈·패턴이 체형 데이터와 맞지 않을 때 사용하는 반려 사유입니다. 반려 시 담당자는 **박지민(Technical Designer)**으로 자동 라우팅되고, 협업 허브에 \"패턴 재검토 요청\" 알림 카드가 생성됩니다.\n\n§§원문 보기 — 28-collab-hub-spec §2-5§§";
+            return "사이즈·패턴이 체형 데이터와 맞지 않을 때 사용하는 반려 사유입니다. 반려 시 담당자는 **Technical Designer**로 자동 라우팅되고, 협업 허브에 \"패턴 재검토 요청\" 알림 카드가 생성됩니다.\n\n§§원문 보기 — 28-collab-hub-spec §2-5§§";
 
         if (q.Contains("반품"))
             return "반품 정책: 상품 수령 후 7일 이내 신청 시 무료 반품이 가능합니다. **단순 변심은 왕복 배송비가 차감**됩니다. (임시 답변 — 실제 정책 문서 연동 예정)";
@@ -181,6 +184,18 @@ public static class MockDataService
 
         if (q.Contains("재고") || q.Contains("임계"))
             return "재고 임계치: 안전재고(safety_stock)는 **재발주점의 약 60% 수준**으로 설정되어 있으며, 카테고리별로 상이합니다. (임시 답변 — 실제 정책 문서 연동 예정)";
+
+        if (q.Contains("승인") && (q.Contains("어디") || q.Contains("처리") || q.Contains("누가")))
+            return "발주 추천의 승인/반려 자체는 **Teams 카드 + Power Automate**에서 처리되고, 그 결과가 Dataverse에 바로 반영됩니다. 이 앱(승인이력 탭)은 그 결과를 **조회만** 하는 화면이라 승인/반려 버튼이 없습니다. (임시 답변 — 실제 정책 문서 연동 예정)";
+
+        if (q.Contains("위험도") || q.Contains("riskscore") || q.Contains("risk_score"))
+            return "위험도(risk_score)는 발주 추천 우선순위를 매기는 지표로, 값이 임계치를 넘으면 팀장 승인이 필요한 건으로 분류됩니다. 승인이력 탭에서 위험도 높은순 정렬로 확인할 수 있습니다. (임시 답변 — 실제 정책 문서 연동 예정)";
+
+        if (q.Contains("R05") || (q.Contains("쇼룸") && q.Contains("반품")))
+            return "반품 사유 코드 **R05는 쇼룸 체험(매장 체험 후 반품)** 을 뜻합니다. 정상 판매 후 발생한 반품과 성격이 달라서, 반품 통계(데이터 조회 탭 '반품 많은 카테고리는?')에서 **별도로 집계**하고 본 통계에서는 제외합니다. (임시 답변 — 실제 정책 문서 연동 예정)";
+
+        if (q.Contains("협업허브") || (q.Contains("발주") && q.Contains("반려") && (q.Contains("알림") || q.Contains("게시"))))
+            return "발주가 반려되면 **협업 허브에 알림 카드가 자동으로 게시**되어 담당자가 바로 확인할 수 있습니다. (임시 답변 — 실제 정책 문서 연동 예정)";
 
         return $"'{question}'에 대한 정책 문서를 아직 찾지 못했습니다. 실제 연동 후에는 사내 정책 문서 요약을 바탕으로 답변합니다. (임시 답변)";
     }
@@ -231,44 +246,49 @@ public static class MockDataService
         return _cachedCategoryInventory;
     }
 
-    // ===== 협업 허브: 실제 팀 명단 (NQNQ Brand Cell + 데이터·AI팀 + Y2/Y3 + 유관부서 + 외부파트너) =====
+    // ===== 협업 허브: 팀 명단 (NQNQ Brand Cell + 데이터·AI팀 + Y2/Y3 + 유관부서 + 외부파트너) =====
+    // 2026-09-26: 사용자 지시 — 실명은 전부 빼고 직급/역할명만 쓴다(향후 로그인 아이디 추가 대비).
+    // Key는 코드 내부 조회용 식별자일 뿐 화면에는 절대 노출되지 않는다 — 화면에는 Title(직급)과
+    // Dept(부서/소속)만 보인다.
     public static List<StaffMember> GetStaffMembers()
     {
         if (_cachedStaffMembers is not null) return _cachedStaffMembers;
 
         var colors = new[] { "#111827", "#F33283", "#4B5563", "#FF80B4", "#1F2937", "#9CA3AF" };
 
-        var raw = new (string Name, string Title, string Dept, string Email)[]
+        var raw = new (string Key, string Title, string Dept, string Email)[]
         {
-            ("김남준", "NQNQ Brand Lead", "경영진", "namjoon.k@kakaostyle.com"),
-            ("이나경", "NQNQ 메인 MD", "MD", "nk.l@kakaostyle.com"),
-            ("박지민", "Technical Designer", "디자이너", "jimin.p@kakaostyle.com"),
-            ("김민지", "Content Marketer", "마케터", "minji.k@kakaostyle.com"),
-            ("김태형", "Visual Designer", "디자이너", "taehyung.k@kakaostyle.com"),
-            ("최민", "Data & Infra Lead", "데이터·AI", "min.c@kakaostyle.com"),
-            ("임현제", "AI Forecast Lead", "데이터·AI", "hyunje.im@kakaostyle.com"),
-            ("강해린", "MD 2 (OUTER)", "MD", "haerin.k@kakaostyle.com"),
-            ("박수영", "쇼룸 매니저 (홍대 1호점)", "매장", "suyoung.p@kakaostyle.com"),
-            ("김혜인", "CS 전담 연동 담당", "CS", "hyein.k@kakaostyle.com"),
-            ("전정국", "MD 3 (ACC·DRS)", "MD", "jungkook.j@kakaostyle.com"),
-            ("김지수", "MD 4 (홀세일 연계)", "MD", "jisoo.k@kakaostyle.com"),
-            ("정호석", "쇼룸 매니저 (강남 2호점)", "매장", "hoseok.j@kakaostyle.com"),
-            ("민윤기", "홀세일 영업 담당", "영업", "yoongi.m@kakaostyle.com"),
-            ("김석진", "데이터/AI 운영 담당", "데이터·AI", "seokjin.k@kakaostyle.com"),
-            ("강슬기", "경영기획팀장", "유관부서(재무)", "seulgi.k@kakaostyle.com"),
-            ("박채영", "회계팀 파트장", "유관부서(재무)", "chaeyoung.p@kakaostyle.com"),
-            ("손승완", "광고커머스개발팀 수석", "유관부서(개발)", "seungwan.s@kakaostyle.com"),
-            ("배주현", "직진배송 풀필먼트팀장", "유관부서(SCM)", "juhyun.b@kakaostyle.com"),
-            ("장성호", "성진어패럴 사장", "외부파트너", "sh.jang@sungjin-apparel.co.kr"),
+            ("brand-lead", "NQNQ Brand Lead", "경영진", ""),
+            ("md-main", "NQNQ 메인 MD", "MD", ""),
+            ("tech-designer", "Technical Designer", "디자이너", ""),
+            ("content-marketer", "Content Marketer", "마케터", ""),
+            ("visual-designer", "Visual Designer", "디자이너", ""),
+            ("data-infra-lead", "Data & Infra Lead", "데이터·AI", ""),
+            ("ai-forecast-lead", "AI Forecast Lead", "데이터·AI", ""),
+            ("md-outer", "MD 2 (OUTER)", "MD", ""),
+            ("showroom-hongdae", "쇼룸 매니저 (홍대 1호점)", "매장", ""),
+            ("cs-lead", "CS 전담 연동 담당", "CS", ""),
+            ("md-acc-drs", "MD 3 (ACC·DRS)", "MD", ""),
+            ("md-wholesale", "MD 4 (홀세일 연계)", "MD", ""),
+            ("showroom-gangnam", "쇼룸 매니저 (강남 2호점)", "매장", ""),
+            ("wholesale-sales", "홀세일 영업 담당", "영업", ""),
+            ("data-ai-ops", "데이터/AI 운영 담당", "데이터·AI", ""),
+            ("mgmt-planning", "경영기획팀장", "유관부서(재무)", ""),
+            ("accounting", "회계팀 파트장", "유관부서(재무)", ""),
+            ("dev-lead", "광고커머스개발팀 수석", "유관부서(개발)", ""),
+            ("scm-lead", "직진배송 풀필먼트팀장", "유관부서(SCM)", ""),
+            ("partner-ceo", "성진어패럴 사장", "외부파트너", ""),
         };
 
+        // 화면에 보이는 이름 자리(StaffMember.Name)에는 실명 대신 직급을 그대로 쓰고,
+        // Title에는 부서/소속을 넣어 두 번째 줄에 보이게 한다(기존 레이아웃 그대로 재사용).
         _cachedStaffMembers = raw.Select((p, i) => new StaffMember
         {
-            Id = $"staff{i + 1}",
-            Name = p.Name,
-            Title = p.Title,
+            Id = p.Key,
+            Name = p.Title,
+            Title = p.Dept,
             Department = p.Dept,
-            Initial = p.Name.Substring(0, 1),
+            Initial = p.Title.Substring(0, 1),
             AvatarColorHex = colors[i % colors.Length],
             EmailPlaceholder = p.Email,
             // 실제 프레즌스 연동 전까지는 고정 패턴으로 온라인/자리비움 표시
@@ -283,15 +303,15 @@ public static class MockDataService
         if (_cachedBoardPosts is not null) return _cachedBoardPosts;
 
         var staff = GetStaffMembers();
-        StaffMember Find(string name) => staff.FirstOrDefault(s => s.Name == name) ?? staff[0];
+        StaffMember Find(string key) => staff.FirstOrDefault(s => s.Id == key) ?? staff[0];
 
         _cachedBoardPosts = new List<BoardPost>
         {
-            new() { Id = "seed1", Author = Find("김남준"), TimeText = "오늘 오전 9:10", Title = "", Content = "이번 주 금요일까지 프로모션 기획안 리뷰 부탁드립니다. 예산 승인 건도 같이 확인할게요." },
-            new() { Id = "seed2", Author = Find("최민"), TimeText = "어제 오후 6:45", Title = "", Content = "Dataverse 파이프라인 야간 배치 정상 완료했습니다. 오늘 아침 재고 스냅샷 반영됐어요." },
-            new() { Id = "seed3", Author = Find("임현제"), TimeText = "어제 오후 3:20", Title = "", Content = "이번 주 예측 모델 held-out 검증 결과 MAPE 개선됐습니다. 예측대조 화면에서 확인 가능합니다." },
-            new() { Id = "seed4", Author = Find("배주현"), TimeText = "2일 전", Title = "", Content = "신상품 5,000벌 입고 예정일 공유드립니다. 재고 부족 SKU는 별도로 알림 드릴게요." },
-            new() { Id = "seed5", Author = Find("박지민"), TimeText = "3일 전", Title = "", Content = "샘플 2차 수정본 오늘 중으로 업로드 예정입니다. 체형 패턴 QC 완료되는 대로 공유드릴게요." },
+            new() { Id = "seed1", Author = Find("brand-lead"), TimeText = "오늘 오전 9:10", Title = "", Content = "이번 주 금요일까지 프로모션 기획안 리뷰 부탁드립니다. 예산 승인 건도 같이 확인할게요." },
+            new() { Id = "seed2", Author = Find("data-infra-lead"), TimeText = "어제 오후 6:45", Title = "", Content = "Dataverse 파이프라인 야간 배치 정상 완료했습니다. 오늘 아침 재고 스냅샷 반영됐어요." },
+            new() { Id = "seed3", Author = Find("ai-forecast-lead"), TimeText = "어제 오후 3:20", Title = "", Content = "이번 주 예측 모델 held-out 검증 결과 MAPE 개선됐습니다. 예측대조 화면에서 확인 가능합니다." },
+            new() { Id = "seed4", Author = Find("scm-lead"), TimeText = "2일 전", Title = "", Content = "신상품 5,000벌 입고 예정일 공유드립니다. 재고 부족 SKU는 별도로 알림 드릴게요." },
+            new() { Id = "seed5", Author = Find("tech-designer"), TimeText = "3일 전", Title = "", Content = "샘플 2차 수정본 오늘 중으로 업로드 예정입니다. 체형 패턴 QC 완료되는 대로 공유드릴게요." },
         };
 
         return _cachedBoardPosts;
@@ -308,12 +328,12 @@ public static class MockDataService
         {
             var messages = new List<ChatMessage>();
 
-            if (s.Name == "최민")
+            if (s.Id == "data-infra-lead")
             {
-                // 문서 예시 대화 그대로 재현 (이나경 ↔ 최민)
+                // 문서 예시 대화 그대로 재현 (MD ↔ Data & Infra Lead)
                 messages.Add(new ChatMessage { IsFromMe = false, Text = "30-data/31-nqnq-frame/50-org-workflow/53-virtual-team-profiles", TimeText = "어제 오후 11:58" });
                 messages.Add(new ChatMessage { IsFromMe = false, Text = "경로 여기용", TimeText = "어제 오후 11:58" });
-                messages.Add(new ChatMessage { IsFromMe = true, Text = "민님 저", TimeText = "오전 12:01" });
+                messages.Add(new ChatMessage { IsFromMe = true, Text = "저", TimeText = "오전 12:01" });
                 messages.Add(new ChatMessage { IsFromMe = true, Text = "프로젝트 칸반보드 팀즈에 만들었는데", TimeText = "오전 12:01" });
                 messages.Add(new ChatMessage { IsFromMe = true, Text = "완료한거 체크해보실래요?", TimeText = "오전 12:01" });
             }
@@ -333,12 +353,12 @@ public static class MockDataService
     public static List<TaskListItem> GetTaskListItems()
     {
         var staff = GetStaffMembers();
-        StaffMember Find(string name) => staff.FirstOrDefault(s => s.Name == name) ?? staff[0];
+        StaffMember Find(string key) => staff.FirstOrDefault(s => s.Id == key) ?? staff[0];
 
         return new List<TaskListItem>
         {
-            new() { TaskType = "재고이관", Requester = Find("배주현"), Reviewer = Find("이나경"), SlaText = "SLA 2일", StatusText = "검토" },
-            new() { TaskType = "샘플수정요청", Requester = Find("박지민"), Reviewer = Find("이나경"), SlaText = "SLA 3일", StatusText = "요청" },
+            new() { TaskType = "재고이관", Requester = Find("scm-lead"), Reviewer = Find("md-main"), SlaText = "SLA 2일", StatusText = "검토" },
+            new() { TaskType = "샘플수정요청", Requester = Find("tech-designer"), Reviewer = Find("md-main"), SlaText = "SLA 3일", StatusText = "요청" },
         };
     }
 

@@ -31,14 +31,18 @@ internal class LookupResponseApiDto
 
 public class LookupApiService : ILookupDataService
 {
+    private const string Screen = "데이터 조회";
+
     public async Task<List<LookupQuestion>> GetQuestionsAsync()
     {
+        const string url = "/api/lookup/questions";
         try
         {
-            using var http = await CreateAuthorizedHttpClientAsync();
+            var http = await SharedApiHttpClient.GetAsync("LookupApiService");
             if (http is null) return new List<LookupQuestion>();
 
-            var dtos = await http.GetFromJsonAsync<List<LookupQuestionApiDto>>("/api/lookup/questions");
+            var dtos = await ApiCallLogService.TrackAsync(Screen, "GET", url,
+                () => http.GetFromJsonAsync<List<LookupQuestionApiDto>>(url));
             return dtos?.Select(d => new LookupQuestion { Id = d.Id, Title = d.Title }).ToList() ?? new List<LookupQuestion>();
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
@@ -50,15 +54,24 @@ public class LookupApiService : ILookupDataService
 
     public async Task<LookupRunResult> RunAsync(string questionId, string? period = null)
     {
+        const string url = "/api/lookup/run";
+        var sw = System.Diagnostics.Stopwatch.StartNew();
         try
         {
-            using var http = await CreateAuthorizedHttpClientAsync();
+            var http = await SharedApiHttpClient.GetAsync("LookupApiService");
             if (http is null) return new LookupRunResult();
 
-            var response = await http.PostAsJsonAsync("/api/lookup/run", new LookupRunApiRequest(questionId, period));
-            if (!response.IsSuccessStatusCode) return new LookupRunResult();
+            var response = await http.PostAsJsonAsync(url, new LookupRunApiRequest(questionId, period));
+            if (!response.IsSuccessStatusCode)
+            {
+                sw.Stop();
+                ApiCallLogService.Log(Screen, "POST", $"{url} ({questionId})", false, $"{(int)response.StatusCode} {response.StatusCode}", sw.ElapsedMilliseconds);
+                return new LookupRunResult();
+            }
 
             var dto = await response.Content.ReadFromJsonAsync<LookupResponseApiDto>();
+            sw.Stop();
+            ApiCallLogService.Log(Screen, "POST", $"{url} ({questionId})", true, "OK", sw.ElapsedMilliseconds);
             if (dto is null) return new LookupRunResult();
 
             return new LookupRunResult
@@ -72,22 +85,10 @@ public class LookupApiService : ILookupDataService
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
         {
+            sw.Stop();
+            ApiCallLogService.Log(Screen, "POST", $"{url} ({questionId})", false, ex.Message, sw.ElapsedMilliseconds);
             System.Diagnostics.Debug.WriteLine($"[LookupApiService] {questionId} 조회 실패: {ex.Message}");
             return new LookupRunResult();
         }
-    }
-
-    private async Task<HttpClient?> CreateAuthorizedHttpClientAsync()
-    {
-        var token = await TokenProvider.GetAccessTokenAsync();
-        if (string.IsNullOrEmpty(token))
-        {
-            System.Diagnostics.Debug.WriteLine("[LookupApiService] 액세스 토큰이 없어 호출을 건너뜀 (로그인 세션 만료?)");
-            return null;
-        }
-
-        var http = new HttpClient { BaseAddress = new Uri(AuthConfig.ApiBaseUrl), Timeout = TimeSpan.FromSeconds(15) };
-        http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-        return http;
     }
 }

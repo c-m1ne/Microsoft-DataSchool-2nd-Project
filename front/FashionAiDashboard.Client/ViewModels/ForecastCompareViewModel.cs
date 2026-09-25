@@ -43,13 +43,21 @@ public partial class ForecastCompareViewModel : ObservableObject
 
     public ForecastCompareViewModel() : this(new ForecastApiService()) { }
 
+    // 카테고리 필터 클릭 시 SKU 표를 다시 필터링할 수 있도록 전체 목록을 따로 들고 있는다.
+    private List<SkuErrorItem> _allSkuItems = new();
+
+    // 화면 전환/필터 변경이 겹쳐 눌렸을 때 먼저 보낸 요청의 응답이 늦게 도착해 최신 화면을
+    // 덮어써버리는 것(간헐적 "데이터를 가져오지 못했습니다")을 막기 위한 세대 카운터.
+    private int _loadGeneration;
+
     public ForecastCompareViewModel(IForecastDataService forecastService)
     {
         _forecastService = forecastService;
 
         // 카테고리 오차 막대 · SKU 표는 그대로 Mock (설계서 8.2절, 실 데이터 없음).
         var mockPoints = MockDataService.GetForecastPoints();
-        SkuErrorList = new ObservableCollection<SkuErrorItem>(MockDataService.GetSkuErrorItems());
+        _allSkuItems = MockDataService.GetSkuErrorItems();
+        SkuErrorList = new ObservableCollection<SkuErrorItem>(_allSkuItems);
         RecalcCategoryErrors(mockPoints);
 
         _ = LoadCompareAsync();
@@ -63,6 +71,17 @@ public partial class ForecastCompareViewModel : ObservableObject
 
     partial void OnCustomStartDateChanged(DateTime value) { if (SelectedPeriod == "직접 입력") _ = LoadCompareAsync(); }
     partial void OnCustomEndDateChanged(DateTime value) { if (SelectedPeriod == "직접 입력") _ = LoadCompareAsync(); }
+
+    // 카테고리 필터는 실 예측 데이터엔 아직 적용 안 됨(설계서 8.2절, 나경 결정 예정)이라
+    // 상단 실측/예측 그래프는 바뀌지 않는다 — 대신 Mock 기반인 SKU 표를 필터링하고,
+    // 카테고리별 오차율 막대에서 선택된 카테고리를 하이라이트해서 "눌러도 아무 반응이 없는"
+    // 것처럼 보이던 문제를 없앤다.
+    partial void OnSelectedCategoryChanged(string value)
+    {
+        SkuErrorList = new ObservableCollection<SkuErrorItem>(
+            value == "전체" ? _allSkuItems : _allSkuItems.Where(x => x.CategoryCode == value));
+        ChartUpdated?.Invoke();
+    }
 
     private (DateTime From, DateTime To) ComputeRange()
     {
@@ -79,11 +98,21 @@ public partial class ForecastCompareViewModel : ObservableObject
 
     private async Task LoadCompareAsync()
     {
+        var generation = ++_loadGeneration;
         IsLoading = true;
         var (from, to) = ComputeRange();
 
-        var points = await _forecastService.GetCompareAsync(from, to);
-        var summary = await _forecastService.GetSummaryAsync(from, to);
+        // compare/summary를 순서대로 기다리면 왕복이 두 번 직렬로 이어져 화면 전환이 느려 보인다.
+        // 서로 독립된 요청이라 동시에 보내고 같이 기다린다.
+        var compareTask = _forecastService.GetCompareAsync(from, to);
+        var summaryTask = _forecastService.GetSummaryAsync(from, to);
+        await Task.WhenAll(compareTask, summaryTask);
+
+        // 그 사이 기간/카테고리를 또 바꿔서 더 최신 요청이 나갔다면, 늦게 도착한 이 결과는 버린다.
+        if (generation != _loadGeneration) return;
+
+        var points = compareTask.Result;
+        var summary = summaryTask.Result;
 
         ChartPoints = points.Select(p => (p.Date, (double)p.Actual, (double?)p.Predicted)).ToList();
         ChartUpdated?.Invoke();

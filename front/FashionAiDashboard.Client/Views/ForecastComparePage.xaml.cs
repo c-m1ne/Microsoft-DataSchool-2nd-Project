@@ -34,6 +34,15 @@ public partial class ForecastComparePage : ContentPage
         _lineDrawable.Points = _vm.ChartPoints;
         ForecastChartView.Invalidate();
         RefreshCategoryBars();
+
+        // "그래프 안보이는 현상" 수정: 기간 변경 등으로 데이터가 비동기로 갱신되는 도중에
+        // Invalidate가 호출되면(레이아웃이 아직 자리잡기 전) 빈 화면으로 남는 경우가 있었다.
+        // 레이아웃 패스가 끝난 뒤 한 번 더 무효화해 확실히 다시 그리도록 보정한다.
+        Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(80), () =>
+        {
+            if (ForecastChartView.IsVisible)
+                ForecastChartView.Invalidate();
+        });
     }
 
     private void RefreshCategoryBars()
@@ -41,7 +50,17 @@ public partial class ForecastComparePage : ContentPage
         _barDrawable.Bars = _vm.CategoryErrorBars
             .Select(b => (b.CategoryCode, b.ErrorRatePercent, $"{b.ErrorRatePercent:F1}%"))
             .ToList();
+        // "전체"가 아니면 선택된 카테고리 막대만 강조하고 나머지는 흐리게 — 카테고리 필터를
+        // 눌러도 아무 반응이 없어 보이던 문제를 SKU 표 필터링과 함께 해결한다.
+        _barDrawable.HighlightLabel = _vm.SelectedCategory == "전체" ? null : _vm.SelectedCategory;
         CategoryErrorChartView.Invalidate();
+
+        // 위와 동일한 이유로 카테고리 막대 차트도 한 번 더 보정한다.
+        Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(80), () =>
+        {
+            if (CategoryErrorChartView.IsVisible)
+                CategoryErrorChartView.Invalidate();
+        });
     }
 
     // ===== 알약(pill) 버튼 — Picker 대신 사진1 목업 스타일로 코드에서 직접 그린다 =====

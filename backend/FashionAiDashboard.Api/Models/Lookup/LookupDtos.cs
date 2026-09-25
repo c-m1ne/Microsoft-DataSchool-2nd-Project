@@ -32,3 +32,15 @@ public class LookupResponseDto
     public string? Clarify { get; set; }
     public List<string> Warnings { get; set; } = new();
 }
+
+// 정책 질문(우측 채팅) — Foundry 연동. 이름은 전부 배제하고 직급/역할명만 쓴다
+// (사용자 지시, 2026-09-26: 향후 로그인 아이디 추가 대비).
+public record PolicyChatTurnDto(bool IsUser, string Text);
+
+public record PolicyAskRequestDto(string Question, List<PolicyChatTurnDto>? History);
+
+public class PolicyAskResponseDto
+{
+    public string Answer { get; set; } = "";
+    public List<string> Sources { get; set; } = new();
+}

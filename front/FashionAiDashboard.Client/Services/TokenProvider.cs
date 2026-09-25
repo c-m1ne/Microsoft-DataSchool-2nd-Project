@@ -14,10 +14,26 @@ namespace FashionAiDashboard.Client.Services;
 // 실패하면 null을 반환하고, 호출한 쪽(ChatApiService 등)이 "백엔드 연결 실패"와 동일하게 처리한다.
 public static class TokenProvider
 {
+    // 2026-09-26: 화면(예측대조/데이터조회)이 API를 부를 때마다 이 메서드를 호출하는데,
+    // AcquireTokenSilent가 매번 캐시된 토큰이어도 계정 조회 + MSAL 내부 처리를 다시 거치느라
+    // 체감 지연이 쌓였다. 토큰 자체는 보통 수십 분간 유효하므로, 만료 5분 전까지는
+    // 메모리에 들고 있다가 그대로 재사용한다.
+    private static string? _cachedToken;
+    private static DateTimeOffset _cachedExpiresOn;
+    private static readonly SemaphoreSlim _lock = new(1, 1);
+
     public static async Task<string?> GetAccessTokenAsync()
     {
+        if (_cachedToken is not null && DateTimeOffset.UtcNow < _cachedExpiresOn.AddMinutes(-5))
+            return _cachedToken;
+
+        await _lock.WaitAsync();
         try
         {
+            // 락 대기 중에 다른 호출이 이미 갱신했을 수 있으니 다시 확인.
+            if (_cachedToken is not null && DateTimeOffset.UtcNow < _cachedExpiresOn.AddMinutes(-5))
+                return _cachedToken;
+
             var pca = MsalClientProvider.Instance;
             var accounts = await pca.GetAccountsAsync();
             var account = accounts.FirstOrDefault();
@@ -25,12 +41,18 @@ public static class TokenProvider
                 return null;
 
             var result = await pca.AcquireTokenSilent(AuthConfig.Scopes, account).ExecuteAsync();
-            return result.AccessToken;
+            _cachedToken = result.AccessToken;
+            _cachedExpiresOn = result.ExpiresOn;
+            return _cachedToken;
         }
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"[TokenProvider] 토큰 조용히 갱신 실패: {ex.Message}");
             return null;
+        }
+        finally
+        {
+            _lock.Release();
         }
     }
 }

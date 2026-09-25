@@ -8,12 +8,14 @@ using FashionAiDashboard.Client.Services;
 namespace FashionAiDashboard.Client.ViewModels;
 
 // 2026-09-26: 데이터조회 탭 설계서(나경) 9절 반영 — 좌측 "숫자 질문 · 질문 칩"은
-// 실제 LookupController(/api/lookup/questions·run)로 교체했다. 자연어 질의(/ask)와
-// 정책 질문(우측 채팅)은 LLM 연동(5·6절, 최민 담당 9/27 이후)이 필요해서 당분간
-// 자연어 입력은 키워드로 기존 칩에 매핑하는 방식, 정책 채팅은 Mock 그대로 둔다.
+// 실제 LookupController(/api/lookup/questions·run)로 교체했다. 자연어 질의(/ask, 숫자 질문 쪽)는
+// 아직 LLM Structured Output 연동 전이라 키워드 매핑으로 기존 칩에 대응시킨다.
+// 정책 질문(우측 채팅)은 나경 결정(2026-09-24, Foundry gpt-5.6-terra + 프롬프트 내장 방식)에
+// 따라 실제 /api/lookup/ask를 호출하도록 교체했다(Mock은 API 실패 시 폴백으로만 유지).
 public partial class DataLookupViewModel : ObservableObject
 {
     private readonly ILookupDataService _lookupService;
+    private readonly IPolicyChatApiService _policyChatApiService;
 
     // ===== 좌측 "숫자 질문 · 질문 칩" 패널 =====
     [ObservableProperty] private ObservableCollection<LookupQuestion> questions = new();
@@ -34,11 +36,12 @@ public partial class DataLookupViewModel : ObservableObject
     public event Action? ResultsUpdated;
     public event Action? QuestionSelectionChanged;
 
-    public DataLookupViewModel() : this(new LookupApiService()) { }
+    public DataLookupViewModel() : this(new LookupApiService(), new PolicyChatApiService()) { }
 
-    public DataLookupViewModel(ILookupDataService lookupService)
+    public DataLookupViewModel(ILookupDataService lookupService, IPolicyChatApiService policyChatApiService)
     {
         _lookupService = lookupService;
+        _policyChatApiService = policyChatApiService;
         _ = InitAsync();
     }
 
@@ -153,9 +156,10 @@ public partial class DataLookupViewModel : ObservableObject
         };
     }
 
-    // ===== 우측 "정책 질문·채팅" 패널 (LLM 연동 전까지는 Mock 그대로) =====
+    // ===== 우측 "정책 질문·채팅" 패널 — Foundry(gpt-5.6-terra) 연동 =====
     [ObservableProperty] private ObservableCollection<PolicyChatMessage> chatMessages = new();
     [ObservableProperty] private string chatInputText = "";
+    [ObservableProperty] private bool isChatWaitingForAnswer;
 
     public event Action? ChatMessageAdded;
 
@@ -166,15 +170,28 @@ public partial class DataLookupViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void SendChatMessage()
+    private async Task SendChatMessage()
     {
         var text = ChatInputText?.Trim();
-        if (string.IsNullOrEmpty(text)) return;
+        if (string.IsNullOrEmpty(text) || IsChatWaitingForAnswer) return;
         ChatInputText = "";
 
+        // 질문을 보내기 전(마지막 메시지가 이 질문이 되기 전)의 대화 맥락을 그대로 넘겨서
+        // "top10으로 바꿔줘" 같은 이어지는 질문에도 백엔드가 맥락을 참고할 수 있게 한다.
+        var historyForRequest = ChatMessages.ToList();
+
         ChatMessages.Add(new PolicyChatMessage { IsUser = true, Text = text });
-        var answer = MockDataService.GetPolicyAnswer(text);
-        ChatMessages.Add(new PolicyChatMessage { IsUser = false, Text = answer });
+        ChatMessageAdded?.Invoke();
+
+        IsChatWaitingForAnswer = true;
+        var answer = await _policyChatApiService.AskAsync(text, historyForRequest);
+        IsChatWaitingForAnswer = false;
+
+        ChatMessages.Add(new PolicyChatMessage
+        {
+            IsUser = false,
+            Text = answer ?? "정책 답변을 가져오지 못했어요 — 잠시 후 다시 시도해 주세요."
+        });
         ChatMessageAdded?.Invoke();
     }
 }

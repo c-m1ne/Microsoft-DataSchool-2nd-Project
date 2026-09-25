@@ -50,6 +50,13 @@ builder.Services.AddScoped<IForecastService, ForecastService>();
 // 데이터조회 — 데이터조회 탭 설계서(나경, 2026-09-25) 7절, 최민 담당 작업 2/3번.
 builder.Services.AddScoped<ILookupService, LookupService>();
 
+// 정책 질문(데이터조회 탭 우측 채팅) — Foundry 배포 모델(gpt-5.6-terra) 연동.
+// 나경 결정(2026-09-24): AI Search 인덱스 없이 정책 문서 요약을 프롬프트에 직접 넣는 방식.
+// PolicyChat:Endpoint / PolicyChat:ApiKey는 Key Vault 또는 App Service Configuration으로만 설정한다.
+builder.Services.Configure<PolicyChatOptions>(builder.Configuration.GetSection(PolicyChatOptions.SectionName));
+builder.Services.AddHttpClient(nameof(PolicyChatService));
+builder.Services.AddScoped<IPolicyChatService, PolicyChatService>();
+
 // 협업허브 채팅 — 실제 메시지 저장(백엔드 우선 구축).
 builder.Services.AddScoped<IChatService, ChatService>();
 

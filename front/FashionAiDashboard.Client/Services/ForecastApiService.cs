@@ -45,15 +45,18 @@ internal class ForecastRunApiDto
 
 public class ForecastApiService : IForecastDataService
 {
+    private const string Screen = "예측대조";
+
     public async Task<List<ForecastComparePoint>> GetCompareAsync(DateTime from, DateTime to)
     {
+        var url = $"/api/forecast/compare?from={from:yyyy-MM-dd}&to={to:yyyy-MM-dd}";
         try
         {
-            using var http = await CreateAuthorizedHttpClientAsync();
+            var http = await SharedApiHttpClient.GetAsync("ForecastApiService");
             if (http is null) return new List<ForecastComparePoint>();
 
-            var url = $"/api/forecast/compare?from={from:yyyy-MM-dd}&to={to:yyyy-MM-dd}";
-            var dto = await http.GetFromJsonAsync<ForecastCompareApiResponse>(url);
+            var dto = await ApiCallLogService.TrackAsync(Screen, "GET", url,
+                () => http.GetFromJsonAsync<ForecastCompareApiResponse>(url));
             return dto?.Points.Select(ToModel).ToList() ?? new List<ForecastComparePoint>();
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
@@ -65,13 +68,14 @@ public class ForecastApiService : IForecastDataService
 
     public async Task<ForecastSummary?> GetSummaryAsync(DateTime from, DateTime to)
     {
+        var url = $"/api/forecast/summary?from={from:yyyy-MM-dd}&to={to:yyyy-MM-dd}";
         try
         {
-            using var http = await CreateAuthorizedHttpClientAsync();
+            var http = await SharedApiHttpClient.GetAsync("ForecastApiService");
             if (http is null) return null;
 
-            var url = $"/api/forecast/summary?from={from:yyyy-MM-dd}&to={to:yyyy-MM-dd}";
-            var dto = await http.GetFromJsonAsync<ForecastSummaryApiDto>(url);
+            var dto = await ApiCallLogService.TrackAsync(Screen, "GET", url,
+                () => http.GetFromJsonAsync<ForecastSummaryApiDto>(url));
             if (dto is null) return null;
 
             return new ForecastSummary
@@ -95,12 +99,14 @@ public class ForecastApiService : IForecastDataService
 
     public async Task<List<ForecastRunInfo>> GetRunsAsync()
     {
+        const string url = "/api/forecast/runs";
         try
         {
-            using var http = await CreateAuthorizedHttpClientAsync();
+            var http = await SharedApiHttpClient.GetAsync("ForecastApiService");
             if (http is null) return new List<ForecastRunInfo>();
 
-            var dtos = await http.GetFromJsonAsync<List<ForecastRunApiDto>>("/api/forecast/runs");
+            var dtos = await ApiCallLogService.TrackAsync(Screen, "GET", url,
+                () => http.GetFromJsonAsync<List<ForecastRunApiDto>>(url));
             return dtos?.Select(d => new ForecastRunInfo
             {
                 RunId = d.RunId,
@@ -125,18 +131,4 @@ public class ForecastApiService : IForecastDataService
         Cutoff = string.IsNullOrEmpty(dto.Cutoff) ? null : DateTime.Parse(dto.Cutoff),
         Period = dto.Period
     };
-
-    private async Task<HttpClient?> CreateAuthorizedHttpClientAsync()
-    {
-        var token = await TokenProvider.GetAccessTokenAsync();
-        if (string.IsNullOrEmpty(token))
-        {
-            System.Diagnostics.Debug.WriteLine("[ForecastApiService] 액세스 토큰이 없어 호출을 건너뜀 (로그인 세션 만료?)");
-            return null;
-        }
-
-        var http = new HttpClient { BaseAddress = new Uri(AuthConfig.ApiBaseUrl), Timeout = TimeSpan.FromSeconds(15) };
-        http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-        return http;
-    }
 }

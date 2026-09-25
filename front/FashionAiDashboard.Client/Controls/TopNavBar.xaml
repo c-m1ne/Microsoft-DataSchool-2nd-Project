@@ -84,8 +84,13 @@
         <!-- 가운데 여백 -->
         <BoxView Grid.Column="2" Color="Transparent" InputTransparent="True" />
 
-        <!-- 우측: 설정 + 로그인 정보(로그아웃) -->
+        <!-- 우측: 로그조회 + 설정 + 로그인 정보(로그아웃) -->
         <HorizontalStackLayout Grid.Column="3" Spacing="16" VerticalOptions="Center">
+            <Border x:Name="LogButton" Padding="12,7" StrokeThickness="1" Stroke="{DynamicResource BorderSubtle}"
+                    StrokeShape="RoundRectangle 8" BackgroundColor="Transparent" VerticalOptions="Center">
+                <Label Text="로그조회" FontSize="12" TextColor="{DynamicResource TextMuted}" />
+            </Border>
+
             <Border x:Name="SettingsButton" WidthRequest="40" HeightRequest="40" Padding="0"
                     StrokeThickness="0" StrokeShape="RoundRectangle 10"
                     HorizontalOptions="Center" VerticalOptions="Center">

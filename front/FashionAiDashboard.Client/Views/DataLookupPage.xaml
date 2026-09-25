@@ -33,7 +33,7 @@
                 <!-- ===== 좌측: 숫자 질문 · 질문 칩 패널 ===== -->
                 <Border Grid.Column="0" Style="{StaticResource ChartCardStyle}">
                     <VerticalStackLayout Spacing="14">
-                        <Label Text="숫자 질문 · 질문 칩" Style="{StaticResource SectionTitleStyle}" />
+                        <Label Text="데이터 조회" Style="{StaticResource SectionTitleStyle}" />
 
                         <FlexLayout BindableLayout.ItemsSource="{Binding Questions}" Wrap="Wrap" JustifyContent="Start">
                             <BindableLayout.ItemTemplate>
@@ -84,7 +84,7 @@
                 </Border>
 
                 <!-- ===== 우측: 정책 질문 · 채팅 패널 ===== -->
-                <Border Grid.Column="1" Style="{StaticResource ChartCardStyle}" Padding="0" HeightRequest="480">
+                <Border Grid.Column="1" Style="{StaticResource ChartCardStyle}" Padding="0" HeightRequest="580">
                     <Grid RowDefinitions="Auto,*,Auto" Padding="20" RowSpacing="12">
 
                         <Label Grid.Row="0" Text="정책 질문 · 채팅" Style="{StaticResource SectionTitleStyle}" />
@@ -115,23 +115,83 @@
                             </CollectionView>
                         </ScrollView>
 
-                        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                            <Border Grid.Column="0" BackgroundColor="{DynamicResource Bg}" Stroke="{DynamicResource BorderDefault}"
-                                    StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12,4">
-                                <Entry Placeholder="정책 문서에 대해 질문하세요..." Text="{Binding ChatInputText}"
-                                       TextColor="{DynamicResource TextPrimary}" PlaceholderColor="{DynamicResource TextMuted}"
-                                       ReturnCommand="{Binding SendChatMessageCommand}" />
-                            </Border>
-                            <Button Grid.Column="1" Text="전송" Command="{Binding SendChatMessageCommand}"
-                                    Style="{StaticResource PrimaryButtonStyle}" Padding="16,10" />
-                        </Grid>
+                        <VerticalStackLayout Grid.Row="2" Spacing="6">
+                            <Label Text="답변 작성 중..." FontSize="11.5" TextColor="{DynamicResource TextMuted}"
+                                   IsVisible="{Binding IsChatWaitingForAnswer}" />
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Border Grid.Column="0" BackgroundColor="{DynamicResource Bg}" Stroke="{DynamicResource BorderDefault}"
+                                        StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12,4">
+                                    <Entry Placeholder="정책 문서에 대해 질문하세요..." Text="{Binding ChatInputText}"
+                                           TextColor="{DynamicResource TextPrimary}" PlaceholderColor="{DynamicResource TextMuted}"
+                                           IsEnabled="{Binding IsChatWaitingForAnswer, Converter={StaticResource InvertedBool}}"
+                                           ReturnCommand="{Binding SendChatMessageCommand}" />
+                                </Border>
+                                <Button Grid.Column="1" Text="전송" Command="{Binding SendChatMessageCommand}"
+                                        Style="{StaticResource PrimaryButtonStyle}" Padding="16,10"
+                                        IsEnabled="{Binding IsChatWaitingForAnswer, Converter={StaticResource InvertedBool}}" />
+                            </Grid>
+                        </VerticalStackLayout>
 
                     </Grid>
                 </Border>
 
             </Grid>
 
+            <!-- ===== 이용 가이드 안내 (버튼 → 가운데 팝업) ===== -->
+            <Border Style="{StaticResource ChartCardStyle}">
+                <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <Label Text="이용 가이드" Style="{StaticResource SectionTitleStyle}" />
+                        <Label Text="숫자 질문 · 정책 질문을 어떻게 물어보면 좋은지 예시와 함께 확인하세요." Style="{StaticResource CaptionStyle}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1" x:Name="GuideOpenButton" Text="정책문서 가이드 보기"
+                            Clicked="OnGuideOpenClicked" Style="{StaticResource SecondaryButtonStyle}" />
+                </Grid>
+            </Border>
+
         </VerticalStackLayout>
     </ScrollView>
+
+    <!-- ===== 가운데 팝업: 이용 가이드 (화면을 꽉 채우지 않고 카드만 중앙에 노출) ===== -->
+    <Grid x:Name="GuideOverlay" Grid.RowSpan="2" BackgroundColor="#B3000000" IsVisible="False">
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Tapped="OnGuideOverlayBackgroundTapped" />
+        </Grid.GestureRecognizers>
+
+        <Border MaximumWidthRequest="640" Padding="28" BackgroundColor="{DynamicResource Surface}"
+                Stroke="{DynamicResource BorderSubtle}" StrokeThickness="1" StrokeShape="RoundRectangle 18"
+                HorizontalOptions="Center" VerticalOptions="Center">
+            <Border.GestureRecognizers>
+                <!-- 카드 내부 탭은 배경 탭과 분리해서, 카드를 눌러도 팝업이 안 닫히게 한다. -->
+                <TapGestureRecognizer Tapped="OnGuideCardTapped" />
+            </Border.GestureRecognizers>
+
+            <VerticalStackLayout Spacing="16">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="이용 가이드" FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                    <Button Grid.Column="1" Text="✕" Clicked="OnGuideCloseClicked" BackgroundColor="Transparent"
+                            TextColor="{DynamicResource TextMuted}" FontSize="18" Padding="4" />
+                </Grid>
+
+                <Grid ColumnDefinitions="1*,1*" ColumnSpacing="20">
+                    <VerticalStackLayout Grid.Column="0" Spacing="8">
+                        <Label Text="숫자 질문 (통계 · 집계)" FontSize="14" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                        <Label FontSize="13" LineBreakMode="WordWrap" TextColor="{DynamicResource TextMuted}"
+                               Text="위쪽 질문 칩을 누르거나, 숫자로 답할 수 있는 질문을 직접 입력하세요. 결과는 표 · 막대 차트로 보여주고, CSV로 내려받을 수 있습니다." />
+                        <Label FontSize="12.5" TextColor="{DynamicResource TextMuted}"
+                               Text="예시: '이번 주 반품 많은 카테고리는?' · '가장 위험한 SKU 5개는?' · '이번 달 채널별 매출은?'" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="8">
+                        <Label Text="정책 질문 (문서 검색 · 채팅)" FontSize="14" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                        <Label FontSize="13" LineBreakMode="WordWrap" TextColor="{DynamicResource TextMuted}"
+                               Text="사내 정책 · 협업 문서 내용을 자연어로 물어보세요. 관련 조항을 찾아 요약하고, 원문 위치를 함께 표시합니다." />
+                        <Label FontSize="12.5" TextColor="{DynamicResource TextMuted}"
+                               Text="예시: '체형 스펙 수정 반려 기준이 뭐였지?' · '승인/반려는 어디서 처리되나요?' · 'R05 반품이 뭔가요?'" />
+                    </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
     </Grid>
 </ContentPage>
