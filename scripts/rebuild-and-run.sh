@@ -20,9 +20,12 @@ echo "0/4) 실행 중인 앱 종료..."
 osascript -e "tell application \"$APP_NAME\" to quit" 2>/dev/null || true
 sleep 1
 
-echo "1/4) dotnet build (Release, maccatalyst)..."
+echo "1/4) dotnet build (Release, maccatalyst, arm64 단일 아키텍처)..."
+# -r maccatalyst-arm64: x64+arm64 유니버설(lipo) 빌드를 시도하다가 Microsoft.Identity.Client.Broker의
+# msalruntime 네이티브 라이브러리가 x64용을 안 줘서 lipo 병합이 실패하는 문제(2026-09-27)가 있어서
+# arm64 하나만 빌드하도록 명시한다. csproj에도 같은 내용을 RuntimeIdentifier로 고정해뒀다.
 cd "$CLIENT_DIR"
-dotnet build -c Release -f net10.0-maccatalyst
+dotnet build -c Release -f net10.0-maccatalyst -r maccatalyst-arm64
 
 echo "2/4) 코드사이닝 수정..."
 cd "$REPO_ROOT"

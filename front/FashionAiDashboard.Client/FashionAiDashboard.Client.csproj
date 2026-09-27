@@ -25,6 +25,14 @@
 		<!-- Windows 전용 설정 (Windows에서 net10.0-windows10.0.19041.0으로 빌드될 때만 적용) -->
 		<WindowsPackageType Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">None</WindowsPackageType>
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+
+		<!-- 2026-09-27: 개발 Mac이 전부 Apple Silicon(arm64)이라 Intel(x64) 빌드가 필요 없는데,
+		     RuntimeIdentifier를 안 정해주면 Release 빌드 시 x64+arm64를 각각 빌드한 뒤
+		     lipo로 유니버설 바이너리를 합친다. 근데 Microsoft.Identity.Client.Broker의
+		     네이티브 msalruntime 라이브러리가 x64용을 따로 안 주고 arm64만 줘서, lipo가
+		     "have the same architectures (arm64) and can't be in the same fat output file"
+		     에러로 실패했다. arm64 단일 아키텍처로 고정해서 애초에 lipo 합치기 자체를 건너뛴다. -->
+		<RuntimeIdentifier Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">maccatalyst-arm64</RuntimeIdentifier>
 	</PropertyGroup>
 
 	<ItemGroup>
