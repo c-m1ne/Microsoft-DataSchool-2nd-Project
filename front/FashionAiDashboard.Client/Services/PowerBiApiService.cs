@@ -245,11 +245,24 @@ public class PowerBiApiService
                                 showError('이 비주얼은 setFilters를 지원하지 않음 (SDK 버전/임베드 타입 확인 필요)');
                                 return;
                             }
-                            embedded.setFilters([filter]).then(function () {
-                                flashOk('필터 적용됨: ' + startIso + ' ~ ' + endIso);
-                            }).catch(function (e) {
-                                showError('필터 적용 오류: ' + (e && e.message ? e.message : JSON.stringify(e)));
-                            });
+                            // 매트릭스처럼 내부 렌더링 단계가 여러 번인 비주얼은 'loaded' 이벤트가 뜬
+                            // 직후에도 필터 수신 준비가 아직 안 끝나 'visualNotFound'를 던질 때가 있다
+                            // (2026-09-28, 활동 히트맵에서 실제로 재현됨) — 실제로 못 찾은 게 아니라
+                            // 준비가 조금 늦게 끝나는 타이밍 문제라, 잠깐 기다렸다 재시도하면 해결된다.
+                            var maxAttempts = 4;
+                            function attempt(n) {
+                                embedded.setFilters([filter]).then(function () {
+                                    flashOk('필터 적용됨: ' + startIso + ' ~ ' + endIso);
+                                }).catch(function (e) {
+                                    var msg = e && e.message ? e.message : JSON.stringify(e);
+                                    if (n < maxAttempts && /visualNotFound|notFound/i.test(msg)) {
+                                        setTimeout(function () { attempt(n + 1); }, 600 * n);
+                                    } else {
+                                        showError('필터 적용 오류: ' + msg);
+                                    }
+                                });
+                            }
+                            attempt(1);
                         };
 
                         embedded.on('error', function (event) {

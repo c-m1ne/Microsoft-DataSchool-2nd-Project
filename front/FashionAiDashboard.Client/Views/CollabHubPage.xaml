@@ -385,5 +385,35 @@
         </Border>
 
         </Grid>
+
+        <!-- ===== 신규 발주 도착 토스트 팝업 =====
+             Pending 건수가 늘어나면(CollabHubViewModel.PollPendingApprovalsAsync) 우측 상단에
+             잠깐 노출된다. 우측 "내 계정" 패널의 Teams 카드와 달리 항상 떠있는 카드가 아니라
+             일이 생겼을 때만 보이는 알림이라, 3번째 컬럼과 별개로 루트 Grid의 Row 1 전체 위에
+             떠 있도록 별도 Grid.Row="1" 자식으로 얹었다(항상 최상단에 그려짐). -->
+        <Border Grid.Row="1" IsVisible="{Binding IsNewOrderPopupVisible}"
+                HorizontalOptions="End" VerticalOptions="Start" Margin="0,20,20,0"
+                Style="{StaticResource ChartCardStyle}" Padding="16" WidthRequest="280"
+                Stroke="{DynamicResource Accent}" StrokeThickness="1.5">
+            <Border.Shadow>
+                <Shadow Brush="{DynamicResource Accent}" Opacity="0.55" Radius="24" Offset="0,10" />
+            </Border.Shadow>
+            <VerticalStackLayout Spacing="10">
+                <Grid ColumnDefinitions="*,Auto">
+                    <HorizontalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
+                        <Image Source="nav_approval.png" WidthRequest="16" HeightRequest="16" Aspect="AspectFit" />
+                        <Label Text="신규 발주 도착" FontSize="13" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                    </HorizontalStackLayout>
+                    <Button Grid.Column="1" Text="✕" Command="{Binding DismissNewOrderPopupCommand}"
+                            BackgroundColor="Transparent" TextColor="{DynamicResource TextMuted}"
+                            FontSize="14" Padding="0" WidthRequest="24" HeightRequest="24" />
+                </Grid>
+                <Label Text="{Binding NewOrderPopupText}" FontSize="15" FontAttributes="Bold" TextColor="{DynamicResource Accent}" />
+                <Label Text="재발주 승인/반려는 Teams 카드에서 처리됩니다." FontSize="11.5" TextColor="{DynamicResource TextMuted}" />
+                <Button Text="Teams로 이동" Command="{Binding GoToTeamsFromPopupCommand}"
+                        Style="{StaticResource PrimaryButtonStyle}" FontSize="12.5" Padding="12,7" HorizontalOptions="Fill" />
+            </VerticalStackLayout>
+        </Border>
+
     </Grid>
 </ContentPage>

@@ -78,6 +78,17 @@ public partial class CollabHubViewModel : ObservableObject
     // 지금 스키마(DataverseReorderRecommendation)엔 그 값이 없어 프론트만으로는 구현 불가.
     [ObservableProperty] private int pendingApprovalCount;
 
+    // ===== 신규 발주 도착 팝업 =====
+    // 주기적으로(20초) 재발주 추천 건수를 다시 조회해서, Pending 건수가 이전보다 늘어나 있으면
+    // "새로 들어온 발주"가 있다고 보고 토스트 팝업을 띄운다. 특정 건을 식별하는 게 아니라
+    // 단순히 Pending 총 건수의 증가분만 보는 근사치 방식 — 백엔드에 실시간 이벤트/웹훅이 없어
+    // 폴링으로 흉내낸 것이다.
+    [ObservableProperty] private bool isNewOrderPopupVisible;
+    [ObservableProperty] private string newOrderPopupText = "";
+
+    private IDispatcherTimer? _pendingPollTimer;
+    private bool _pendingCountInitialized;
+
     // 좌측 채팅 상대 목록이 비어있을 때 안내 문구 — StaffList 자체가 비었는지(아직 다른 실제
     // 계정이 없음) 검색 결과만 없는 건지 구분해서 보여준다.
     public string EmptyStaffListMessage => StaffList.Count == 0
@@ -110,12 +121,63 @@ public partial class CollabHubViewModel : ObservableObject
         _ = LoadStaffListAsync();
         _ = LoadBoardPostsAsync();
         _ = LoadPendingApprovalCountAsync();
+        StartPolling();
     }
 
     private async Task LoadPendingApprovalCountAsync()
     {
         var all = await _reorderService.GetReorderRecommendationsAsync();
         PendingApprovalCount = all.Count(r => r.Status == RecommendationStatus.Pending);
+        _pendingCountInitialized = true;
+    }
+
+    // 협업 허브 화면에 머무는 동안에만 폴링한다 — 페이지가 사라지면 CollabHubPage.xaml.cs의
+    // OnDisappearing에서 StopPolling을 호출해 타이머를 반드시 멈춰야 한다(안 그러면 다른 탭으로
+    // 이동해도 타이머가 백그라운드에서 계속 돌면서 매 방문마다 하나씩 쌓인다).
+    public void StartPolling()
+    {
+        if (_pendingPollTimer is not null) return;
+        var dispatcher = Application.Current?.Dispatcher;
+        if (dispatcher is null) return;
+
+        _pendingPollTimer = dispatcher.CreateTimer();
+        _pendingPollTimer.Interval = TimeSpan.FromSeconds(20);
+        _pendingPollTimer.Tick += async (_, _) => await PollPendingApprovalsAsync();
+        _pendingPollTimer.Start();
+    }
+
+    public void StopPolling()
+    {
+        _pendingPollTimer?.Stop();
+        _pendingPollTimer = null;
+    }
+
+    private async Task PollPendingApprovalsAsync()
+    {
+        var all = await _reorderService.GetReorderRecommendationsAsync();
+        var newCount = all.Count(r => r.Status == RecommendationStatus.Pending);
+
+        if (_pendingCountInitialized && newCount > PendingApprovalCount)
+        {
+            var delta = newCount - PendingApprovalCount;
+            NewOrderPopupText = $"승인/반려 {delta}건 대기중";
+            IsNewOrderPopupVisible = true;
+        }
+
+        PendingApprovalCount = newCount;
+        _pendingCountInitialized = true;
+    }
+
+    [RelayCommand]
+    private void DismissNewOrderPopup() => IsNewOrderPopupVisible = false;
+
+    // 팝업의 "Teams로 이동" 버튼은 팝업을 닫고 나서 기존 OpenTeamsCommand 로직을 그대로 탄다 —
+    // 우측 패널의 "Teams로 이동" 버튼과 동작이 완전히 같다.
+    [RelayCommand]
+    private async Task GoToTeamsFromPopup()
+    {
+        IsNewOrderPopupVisible = false;
+        await OpenTeams();
     }
 
     [RelayCommand]

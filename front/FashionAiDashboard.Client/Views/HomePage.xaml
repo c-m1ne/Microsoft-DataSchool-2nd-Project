@@ -92,8 +92,13 @@
 
                     </VerticalStackLayout>
 
-                    <!-- 우측: 반품 현황 + 매출액 + 매장 별 매출 지도 -->
-                    <VerticalStackLayout Grid.Column="1" Spacing="24">
+                    <!-- 우측: 반품 현황 + 매출액 + 매장 별 매출 지도.
+                         VerticalOptions="Start"를 반드시 명시해야 한다 — 안 그러면 기본값(Fill)
+                         때문에 이 컬럼 전체가 더 긴 좌측 컬럼(KPI+매출추이+재고현황) 높이만큼
+                         강제로 늘어나고, 그 남는 공간이 마지막 카드인 매장 별 매출 지도의 테두리
+                         Border 안쪽 여백처럼 보여서 지도 카드만 비정상적으로 커 보이는 문제가 있었다
+                         (2026-09-28). Start로 바꾸면 이 컬럼은 자기 콘텐츠 높이만큼만 차지한다. -->
+                    <VerticalStackLayout Grid.Column="1" Spacing="24" VerticalOptions="Start">
 
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
                             <VerticalStackLayout Grid.Column="0" Spacing="14">
