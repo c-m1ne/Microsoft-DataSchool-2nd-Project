@@ -56,4 +56,17 @@ public partial class DataLookupPage : ContentPage
 
     // 카드 내부를 눌렀을 때는 배경 탭 핸들러로 이벤트가 전달되지 않도록 여기서 소비만 한다.
     private void OnGuideCardTapped(object? sender, TappedEventArgs e) { }
+
+    // 아코디언: 섹션 헤더를 누르면 해당 섹션만 펼치고/접는다(다른 섹션과는 독립적).
+    private void OnGuideSection1HeaderTapped(object? sender, TappedEventArgs e)
+        => ToggleGuideSection(GuideSection1Content, GuideSection1Chevron);
+
+    private void OnGuideSection2HeaderTapped(object? sender, TappedEventArgs e)
+        => ToggleGuideSection(GuideSection2Content, GuideSection2Chevron);
+
+    private static void ToggleGuideSection(VerticalStackLayout content, Label chevron)
+    {
+        content.IsVisible = !content.IsVisible;
+        chevron.Text = content.IsVisible ? "▲" : "▼";
+    }
 }

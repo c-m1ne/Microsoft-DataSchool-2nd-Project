@@ -14,14 +14,40 @@
         <ScrollView>
             <VerticalStackLayout Padding="32" Spacing="28">
 
-                <Grid ColumnDefinitions="*,Auto">
-                    <VerticalStackLayout Grid.Column="0" Spacing="2">
-                        <Label Text="{Binding GreetingText}" FontSize="14" TextColor="{DynamicResource TextMuted}" />
-                        <Label Text="오늘의 대시보드" Style="{StaticResource PageTitleStyle}" />
-                    </VerticalStackLayout>
-                    <Button Grid.Column="1" Text="새로고침" Command="{Binding LoadPowerBiCommand}"
-                            Style="{StaticResource SecondaryButtonStyle}" FontSize="12" Padding="12,6" VerticalOptions="Start" />
-                </Grid>
+                <!-- 헤더 바: 제목 + 대시보드 전체 날짜 필터(캘린더) + 새로고침.
+                     날짜를 바꾸고 "적용"을 누르면 KPI 카드 4개 + 매출추이 + 카테고리별 재고현황
+                     등 이 화면의 파워BI 비주얼 전체에 같은 기간이 반영된다(ApplyDateRangeCommand →
+                     HomePage.xaml.cs의 ApplyDateRangeToVisuals가 9개 컨테이너 모두에 필터를 쏜다).
+                     기존엔 이 컨트롤이 "최근 14일 매출 추이" 섹션 옆에 작게 붙어있어서 그 차트만
+                     바뀌는 것처럼 보였는데, 실제로는 전체 대시보드용이라 헤더로 옮기고 한눈에
+                     보이게 키웠다. 폭이 좁은 화면에서도 겹치지 않도록 제목 줄과 필터 줄을
+                     세로로 분리했다(바 높이를 필터에 맞춰 늘림). -->
+                <VerticalStackLayout Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                            <Label Text="{Binding GreetingText}" FontSize="14" TextColor="{DynamicResource TextMuted}" />
+                            <Label Text="오늘의 대시보드" Style="{StaticResource PageTitleStyle}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" Text="새로고침" Command="{Binding LoadPowerBiCommand}"
+                                Style="{StaticResource SecondaryButtonStyle}" FontSize="12" Padding="12,6" VerticalOptions="Start" />
+                    </Grid>
+
+                    <Border BackgroundColor="{DynamicResource Surface}" Stroke="{DynamicResource BorderSubtle}"
+                            StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="16,12" HorizontalOptions="Start">
+                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                            <Label Text="📅" FontSize="18" VerticalOptions="Center" />
+                            <Label Text="대시보드 기간" FontSize="14" FontAttributes="Bold"
+                                   TextColor="{DynamicResource TextPrimary}" VerticalOptions="Center" />
+                            <DatePicker x:Name="HomeRangeStartPicker" Date="{Binding RangeStart}" Format="yyyy.MM.dd" FontSize="14"
+                                        BackgroundColor="{DynamicResource Bg}" TextColor="{DynamicResource TextPrimary}" />
+                            <Label Text="~" FontSize="14" VerticalOptions="Center" TextColor="{DynamicResource TextMuted}" />
+                            <DatePicker x:Name="HomeRangeEndPicker" Date="{Binding RangeEnd}" Format="yyyy.MM.dd" FontSize="14"
+                                        BackgroundColor="{DynamicResource Bg}" TextColor="{DynamicResource TextPrimary}" />
+                            <Button Text="적용" Command="{Binding ApplyDateRangeCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}" FontSize="14" Padding="16,8" />
+                        </HorizontalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
                 <Label Text="{Binding PowerBiStatusText}" IsVisible="{Binding PowerBiStatusVisible}"
                        FontSize="12" TextColor="{DynamicResource TextMuted}" />
 
@@ -53,15 +79,8 @@
                         <VerticalStackLayout Spacing="14">
                             <Grid ColumnDefinitions="*,Auto">
                                 <Label Grid.Column="0" Text="최근 14일 매출 추이" Style="{StaticResource SectionTitleStyle}" VerticalOptions="Center" />
-                                <HorizontalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
-                                    <DatePicker Date="{Binding RangeStart}" Format="yyyy.MM.dd" FontSize="12"
-                                                BackgroundColor="{DynamicResource Surface}" TextColor="{DynamicResource TextPrimary}" />
-                                    <Label Text="~" VerticalOptions="Center" TextColor="{DynamicResource TextMuted}" />
-                                    <DatePicker Date="{Binding RangeEnd}" Format="yyyy.MM.dd" FontSize="12"
-                                                BackgroundColor="{DynamicResource Surface}" TextColor="{DynamicResource TextPrimary}" />
-                                    <Button Text="적용" Command="{Binding ApplyDateRangeCommand}"
-                                            Style="{StaticResource SecondaryButtonStyle}" FontSize="12" Padding="12,6" />
-                                </HorizontalStackLayout>
+                                <Label Grid.Column="1" Text="↑ 상단 '대시보드 기간' 필터 적용" FontSize="11"
+                                       TextColor="{DynamicResource TextMuted}" VerticalOptions="Center" />
                             </Grid>
                             <Grid x:Name="SalesTrendContainer">
                                 <Border x:Name="SalesTrendCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
