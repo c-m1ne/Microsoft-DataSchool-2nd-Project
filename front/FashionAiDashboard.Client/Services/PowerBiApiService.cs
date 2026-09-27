@@ -122,6 +122,7 @@ public class PowerBiApiService
         public const string SalesPieChart = "dc96b6fd5c9059088ace";       // 매출액 (pieChart)
         public const string ReturnReasonChart = "4087d16ad4d298847508";   // 반품 현황 (clusteredBarChart)
         public const string StoreMapChart = "cc8f03efa9c007969702";       // 매장 별 매출 (map)
+        public const string ActivityHeatmap = "047cfbc9da976cbd50dd";     // 활동 히트맵 (요일 x 시간대, pivotTable)
     }
 
     // KPI 카드/차트를 각자 자리에 하나씩 그리기 위한 개별 비주얼 임베드.

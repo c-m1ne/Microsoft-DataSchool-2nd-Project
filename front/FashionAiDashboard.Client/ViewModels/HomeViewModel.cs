@@ -60,6 +60,7 @@ public partial class HomeViewModel : ObservableObject
     [ObservableProperty] private string? salesPieHtml;
     [ObservableProperty] private string? returnReasonHtml;
     [ObservableProperty] private string? storeMapHtml;
+    [ObservableProperty] private string? activityHeatmapHtml;
     [ObservableProperty] private bool isPowerBiLoading = true;
     [ObservableProperty] private string powerBiStatusText = "Power BI 리포트를 불러오는 중...";
     // 로딩 성공/실패와 무관하게 "보여줄 상태 메시지가 있는지"만 따로 관리한다.
@@ -153,6 +154,7 @@ public partial class HomeViewModel : ObservableObject
                 SalesPieHtml = Build(PowerBiApiService.HomeReportVisuals.SalesPieChart, isCard: false);
                 ReturnReasonHtml = Build(PowerBiApiService.HomeReportVisuals.ReturnReasonChart, isCard: false, table: "return_request", column: "request_date");
                 StoreMapHtml = Build(PowerBiApiService.HomeReportVisuals.StoreMapChart, isCard: false);
+                ActivityHeatmapHtml = Build(PowerBiApiService.HomeReportVisuals.ActivityHeatmap, isCard: false);
 
                 PowerBiStatusVisible = false;
 

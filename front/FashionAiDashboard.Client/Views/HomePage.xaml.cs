@@ -23,6 +23,7 @@ public partial class HomePage : ContentPage
         HoverEffect.Attach(ReturnReasonCard);
         HoverEffect.Attach(SalesPieCard);
         HoverEffect.Attach(StoreMapCard);
+        HoverEffect.Attach(ActivityHeatmapCard);
 
         // HTML이 준비되면 vm이 이 이벤트를 발행 — 그때 각 카드의 WebView를 새로 만들어 교체한다.
         vm.PowerBiVisualsReady += () => ApplyPowerBiVisuals(vm);
@@ -149,5 +150,6 @@ public partial class HomePage : ContentPage
         Replace(ReturnReasonContainer, vm.ReturnReasonHtml, "ReturnReasonChart", 340, 5);
         Replace(SalesPieContainer, vm.SalesPieHtml, "SalesPieChart", 340, 5);
         Replace(StoreMapContainer, vm.StoreMapHtml, "StoreMapChart", 380, 5);
+        Replace(ActivityHeatmapContainer, vm.ActivityHeatmapHtml, "ActivityHeatmap", 340, 5);
     }
 }
