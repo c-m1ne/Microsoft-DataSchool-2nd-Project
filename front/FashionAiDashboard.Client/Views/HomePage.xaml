@@ -31,7 +31,11 @@
                     <controls:DashboardRangeCalendar x:Name="DashboardCalendarControl" Grid.Column="0"
                         RangeStart="{Binding RangeStart}" RangeEnd="{Binding RangeEnd}" WidthRequest="300" />
 
-                    <Grid x:Name="ActivityHeatmapContainer" Grid.Column="1" HeightRequest="340">
+                    <!-- 2026-09-29: displayOption이 FitToWidth라 너비 기준으로만 맞춰지고 높이는
+                         비주얼 원래 종횡비를 따라간다 — 컨테이너가 실제 필요한 높이보다 훨씬 커서
+                         히트맵 아래쪽에 빈 여백이 크게 남는다는 피드백으로 340 → 210으로 축소.
+                         (실기기에서 여전히 크거나 작으면 이 값만 조정하면 됨) -->
+                    <Grid x:Name="ActivityHeatmapContainer" Grid.Column="1" HeightRequest="210">
                         <Border x:Name="ActivityHeatmapCard" Style="{StaticResource ChartCardStyle}" Padding="16" InputTransparent="True" />
                         <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="6" InputTransparent="True">
                             <Label Text="🔥 활동 히트맵" FontSize="14" FontAttributes="Bold"
@@ -93,14 +97,18 @@
                     </VerticalStackLayout>
 
                     <!-- 우측: 반품 현황 + 매출액 + 매장 별 매출 지도.
-                         VerticalOptions="Start"를 반드시 명시해야 한다 — 안 그러면 기본값(Fill)
-                         때문에 이 컬럼 전체가 더 긴 좌측 컬럼(KPI+매출추이+재고현황) 높이만큼
-                         강제로 늘어나고, 그 남는 공간이 마지막 카드인 매장 별 매출 지도의 테두리
-                         Border 안쪽 여백처럼 보여서 지도 카드만 비정상적으로 커 보이는 문제가 있었다
-                         (2026-09-28). Start로 바꾸면 이 컬럼은 자기 콘텐츠 높이만큼만 차지한다. -->
-                    <VerticalStackLayout Grid.Column="1" Spacing="24" VerticalOptions="Start">
+                         2026-09-28: VerticalStackLayout + VerticalOptions="Start"로 좌측 컬럼(KPI+매출추이+재고현황)보다
+                         짧아졌을 때 지도 카드 안쪽에 빈 여백이 생기던 문제는 고쳤지만, 그 결과 이번엔 반대로
+                         우측 컬럼 전체가 좌측보다 짧아져 "카테고리별 재고 현황" 오른쪽/지도 카드 아래쪽에
+                         빈 공간이 그대로 남는 문제가 새로 보고됨 (2026-09-29). VerticalStackLayout은 자식을
+                         자연 높이만큼만 쌓고 남는 공간을 개별 자식에 분배하지 않으므로, 마지막 카드(지도)가
+                         부모 컬럼 높이에 맞춰 "늘어나게"(Fill) 만들 수가 없다. Grid RowDefinitions="Auto,*"로
+                         바꾸면 이 Grid의 전체 높이는 (같은 행에 있는) 좌측 컬럼의 자연 높이에 맞춰 정해지고,
+                         Row 1("*")이 그 안에서 남는 높이를 전부 차지하도록 늘어난다 — 지도 카드가 실제로
+                         좌측 컬럼 하단까지 꽉 차게 된다. -->
+                    <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="24">
 
-                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                        <Grid Grid.Row="0" ColumnDefinitions="*,*" ColumnSpacing="16">
                             <VerticalStackLayout Grid.Column="0" Spacing="14">
                                 <Label Text="반품 현황" Style="{StaticResource SectionTitleStyle}" />
                                 <Grid x:Name="ReturnReasonContainer">
@@ -117,15 +125,17 @@
                             </VerticalStackLayout>
                         </Grid>
 
-                        <VerticalStackLayout Spacing="14">
+                        <VerticalStackLayout Grid.Row="1" Spacing="14">
                             <Label Text="매장 별 매출" Style="{StaticResource SectionTitleStyle}" />
-                            <Grid x:Name="StoreMapContainer">
+                            <!-- HeightRequest를 고정값 대신 VerticalOptions="Fill"로 바꿔서 Row 1이 배분한
+                                 나머지 높이를 그대로 채우도록 한다 (남는 높이는 부모 Grid.Row="*"가 결정). -->
+                            <Grid x:Name="StoreMapContainer" VerticalOptions="Fill" MinimumHeightRequest="380">
                                 <Border x:Name="StoreMapCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
-                                <WebView x:Name="StoreMapWebView" HeightRequest="380" Margin="5" BackgroundColor="{DynamicResource Surface}" />
+                                <WebView x:Name="StoreMapWebView" Margin="5" BackgroundColor="{DynamicResource Surface}" />
                             </Grid>
                         </VerticalStackLayout>
 
-                    </VerticalStackLayout>
+                    </Grid>
 
                 </Grid>
 
