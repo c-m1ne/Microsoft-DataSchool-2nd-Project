@@ -14,40 +14,34 @@
         <ScrollView>
             <VerticalStackLayout Padding="32" Spacing="28">
 
-                <!-- 헤더 바: 제목 + 대시보드 전체 날짜 필터(캘린더) + 새로고침.
-                     날짜를 바꾸고 "적용"을 누르면 KPI 카드 4개 + 매출추이 + 카테고리별 재고현황
-                     등 이 화면의 파워BI 비주얼 전체에 같은 기간이 반영된다(ApplyDateRangeCommand →
-                     HomePage.xaml.cs의 ApplyDateRangeToVisuals가 9개 컨테이너 모두에 필터를 쏜다).
-                     기존엔 이 컨트롤이 "최근 14일 매출 추이" 섹션 옆에 작게 붙어있어서 그 차트만
-                     바뀌는 것처럼 보였는데, 실제로는 전체 대시보드용이라 헤더로 옮기고 한눈에
-                     보이게 키웠다. 폭이 좁은 화면에서도 겹치지 않도록 제목 줄과 필터 줄을
-                     세로로 분리했다(바 높이를 필터에 맞춰 늘림). -->
-                <VerticalStackLayout Spacing="14">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <VerticalStackLayout Grid.Column="0" Spacing="2">
-                            <Label Text="{Binding GreetingText}" FontSize="14" TextColor="{DynamicResource TextMuted}" />
-                            <Label Text="오늘의 대시보드" Style="{StaticResource PageTitleStyle}" />
-                        </VerticalStackLayout>
-                        <Button Grid.Column="1" Text="새로고침" Command="{Binding LoadPowerBiCommand}"
-                                Style="{StaticResource SecondaryButtonStyle}" FontSize="12" Padding="12,6" VerticalOptions="Start" />
-                    </Grid>
+                <!-- 헤더 바: 인사말 + 새로고침, 그 아래 "대시보드 기간" 캘린더(좌) + 활동 히트맵(우).
+                     "오늘의 대시보드" 제목 텍스트 자리를 캘린더 UI로 완전히 대체했다 — 날짜 하나를
+                     탭하면 시작일, 다음 탭한 날짜가 종료일로 확정되며 자동으로 반영된다(별도 "적용"
+                     버튼 없음, DashboardRangeCalendar.RangeApplied → HomeViewModel.ApplyDateRangeCommand).
+                     이 필터는 기존과 동일하게 KPI 카드 4개 + 매출추이 + 카테고리별 재고현황 등 홈
+                     화면 전체에 적용된다. 히트맵은 Power BI 쪽 비주얼 GUID가 아직 없어서 자리만
+                     잡아둔 상태 — GUID 확보되면 다른 KPI 카드들과 같은 패턴으로 바로 연결 가능. -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="{Binding GreetingText}" FontSize="14" TextColor="{DynamicResource TextMuted}" />
+                    <Button Grid.Column="1" Text="새로고침" Command="{Binding LoadPowerBiCommand}"
+                            Style="{StaticResource SecondaryButtonStyle}" FontSize="12" Padding="12,6" VerticalOptions="Start" />
+                </Grid>
 
-                    <Border BackgroundColor="{DynamicResource Surface}" Stroke="{DynamicResource BorderSubtle}"
-                            StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="16,12" HorizontalOptions="Start">
-                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
-                            <Label Text="📅" FontSize="18" VerticalOptions="Center" />
-                            <Label Text="대시보드 기간" FontSize="14" FontAttributes="Bold"
-                                   TextColor="{DynamicResource TextPrimary}" VerticalOptions="Center" />
-                            <DatePicker x:Name="HomeRangeStartPicker" Date="{Binding RangeStart}" Format="yyyy.MM.dd" FontSize="14"
-                                        BackgroundColor="{DynamicResource Bg}" TextColor="{DynamicResource TextPrimary}" />
-                            <Label Text="~" FontSize="14" VerticalOptions="Center" TextColor="{DynamicResource TextMuted}" />
-                            <DatePicker x:Name="HomeRangeEndPicker" Date="{Binding RangeEnd}" Format="yyyy.MM.dd" FontSize="14"
-                                        BackgroundColor="{DynamicResource Bg}" TextColor="{DynamicResource TextPrimary}" />
-                            <Button Text="적용" Command="{Binding ApplyDateRangeCommand}"
-                                    Style="{StaticResource SecondaryButtonStyle}" FontSize="14" Padding="16,8" />
-                        </HorizontalStackLayout>
-                    </Border>
-                </VerticalStackLayout>
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20">
+                    <controls:DashboardRangeCalendar x:Name="DashboardCalendarControl" Grid.Column="0"
+                        RangeStart="{Binding RangeStart}" RangeEnd="{Binding RangeEnd}" WidthRequest="300" />
+
+                    <Grid x:Name="ActivityHeatmapContainer" Grid.Column="1" HeightRequest="340">
+                        <Border x:Name="ActivityHeatmapCard" Style="{StaticResource ChartCardStyle}" Padding="16" InputTransparent="True" />
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="6" InputTransparent="True">
+                            <Label Text="🔥 활동 히트맵" FontSize="14" FontAttributes="Bold"
+                                   TextColor="{DynamicResource TextMuted}" HorizontalOptions="Center" />
+                            <Label Text="Power BI 비주얼 GUID 연결 대기 중" FontSize="12"
+                                   TextColor="{DynamicResource TextMuted}" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Grid>
+
                 <Label Text="{Binding PowerBiStatusText}" IsVisible="{Binding PowerBiStatusVisible}"
                        FontSize="12" TextColor="{DynamicResource TextMuted}" />
 

@@ -27,9 +27,15 @@ public partial class HomePage : ContentPage
         // HTML이 준비되면 vm이 이 이벤트를 발행 — 그때 각 카드의 WebView를 새로 만들어 교체한다.
         vm.PowerBiVisualsReady += () => ApplyPowerBiVisuals(vm);
 
-        // 캘린더에서 "적용"을 누르면 기간이 바뀐다 — 이미 로드된 WebView들에 재임베드 없이
-        // applyDateFilter만 다시 호출한다 (최초 로드분은 BuildVisualEmbedHtml이 'loaded' 시점에 자동 적용).
+        // 캘린더에서 날짜 범위가 바뀌면(적용 버튼 없이, 두 번째 날짜 탭으로 자동 확정) 기간이 바뀐다
+        // — 이미 로드된 WebView들에 재임베드 없이 applyDateFilter만 다시 호출한다
+        // (최초 로드분은 BuildVisualEmbedHtml이 'loaded' 시점에 자동 적용).
         vm.DateRangeChanged += ApplyDateRangeToVisuals;
+
+        // 헤더의 DashboardRangeCalendar가 범위 선택을 끝내면(두 번째 날짜 탭) 발행 —
+        // ViewModel의 RangeStart/RangeEnd는 양방향 바인딩으로 이미 갱신돼 있으므로
+        // ApplyDateRangeCommand만 실행해서 위 DateRangeChanged 파이프라인을 그대로 태운다.
+        DashboardCalendarControl.RangeApplied += (_, _) => vm.ApplyDateRangeCommand.Execute(null);
 
         // 구독을 먼저 끝낸 뒤에 로딩을 시작해야 완료 이벤트를 놓치지 않는다.
         _ = vm.LoadPowerBiCommand.ExecuteAsync(null);
@@ -62,6 +68,11 @@ public partial class HomePage : ContentPage
         PushDateFilter(SalesPieContainer, start, end);
         PushDateFilter(ReturnReasonContainer, start, end, "return_request", "request_date");
         PushDateFilter(StoreMapContainer, start, end);
+
+        // 활동 히트맵은 아직 Power BI 비주얼 GUID가 없어서 WebView가 안 들어있는 상태라
+        // PushDateFilter 내부에서 조용히 무시된다(container.Children[^1]이 WebView가 아니면 return).
+        // GUID 연결 후 ApplyPowerBiVisuals에 Replace(...) 호출만 추가하면 이 줄이 그대로 작동한다.
+        PushDateFilter(ActivityHeatmapContainer, start, end);
     }
 
     private static T GetResource<T>(string key, T fallback)

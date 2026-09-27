@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FashionAiDashboard.Client.Controls.DashboardRangeCalendar">
+
+    <!-- 홈 대시보드 헤더용 컴팩트 날짜범위 캘린더. 날짜 하나를 탭하면 시작일이 되고,
+         그다음 탭한 날짜가 종료일로 확정되면서 RangeApplied가 발행된다(코드비하인드 참고). -->
+    <Border BackgroundColor="{DynamicResource Surface}" Stroke="{DynamicResource BorderSubtle}"
+            StrokeThickness="1" StrokeShape="RoundRectangle 16" Padding="18">
+        <VerticalStackLayout Spacing="14">
+
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Button Grid.Column="0" Text="&#8249;" Clicked="OnPrevMonthClicked"
+                        Style="{StaticResource SecondaryButtonStyle}" WidthRequest="36" HeightRequest="36"
+                        Padding="0" FontSize="16" />
+                <Label x:Name="MonthLabel" Grid.Column="1" FontSize="16" FontAttributes="Bold"
+                       TextColor="{DynamicResource TextPrimary}" HorizontalOptions="Center" VerticalOptions="Center" />
+                <Button Grid.Column="2" Text="&#8250;" Clicked="OnNextMonthClicked"
+                        Style="{StaticResource SecondaryButtonStyle}" WidthRequest="36" HeightRequest="36"
+                        Padding="0" FontSize="16" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*,*,*,*,*,*" ColumnSpacing="2">
+                <Label Grid.Column="0" Text="월" FontSize="11" FontAttributes="Bold" TextColor="{DynamicResource TextMuted}" HorizontalOptions="Center" />
+                <Label Grid.Column="1" Text="화" FontSize="11" FontAttributes="Bold" TextColor="{DynamicResource TextMuted}" HorizontalOptions="Center" />
+                <Label Grid.Column="2" Text="수" FontSize="11" FontAttributes="Bold" TextColor="{DynamicResource TextMuted}" HorizontalOptions="Center" />
+                <Label Grid.Column="3" Text="목" FontSize="11" FontAttributes="Bold" TextColor="{DynamicResource TextMuted}" HorizontalOptions="Center" />
+                <Label Grid.Column="4" Text="금" FontSize="11" FontAttributes="Bold" TextColor="{DynamicResource TextMuted}" HorizontalOptions="Center" />
+                <Label Grid.Column="5" Text="토" FontSize="11" FontAttributes="Bold" TextColor="{DynamicResource TextMuted}" HorizontalOptions="Center" />
+                <Label Grid.Column="6" Text="일" FontSize="11" FontAttributes="Bold" TextColor="{DynamicResource TextMuted}" HorizontalOptions="Center" />
+            </Grid>
+
+            <Grid x:Name="DaysGrid" ColumnDefinitions="*,*,*,*,*,*,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="4" ColumnSpacing="2" />
+
+            <Label x:Name="RangeSummaryLabel" FontSize="12" TextColor="{DynamicResource TextMuted}"
+                   HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </Border>
+
+</ContentView>
