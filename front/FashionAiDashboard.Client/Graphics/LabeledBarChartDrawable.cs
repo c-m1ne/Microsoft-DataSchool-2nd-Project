@@ -13,7 +13,7 @@ public class LabeledBarChartDrawable : IDrawable
     public void Draw(ICanvas canvas, RectF dirtyRect)
     {
         canvas.SaveState();
-        if (Bars.Count == 0) { canvas.RestoreState(); return; }
+        if (Bars.Count == 0) { DrawEmptyState(canvas, dirtyRect); canvas.RestoreState(); return; }
 
         float padding = 12;
         float topLabelHeight = 20;
@@ -50,5 +50,17 @@ public class LabeledBarChartDrawable : IDrawable
         }
 
         canvas.RestoreState();
+    }
+
+    // 데이터가 없어도 캔버스를 비워서 이전 프레임(다른 날짜/카테고리 결과)이
+    // 그대로 남아있는 것처럼 보이지 않게 한다 — "날짜를 바꿔도 그래프가 안
+    // 바뀐다"는 문제의 실제 원인 중 하나였다 (2026-09-27).
+    static void DrawEmptyState(ICanvas canvas, RectF dirtyRect)
+    {
+        canvas.FillColor = Color.FromArgb("#1B1B20");
+        canvas.FillRectangle(dirtyRect);
+        canvas.FontColor = Color.FromArgb("#66FFFFFF");
+        canvas.FontSize = 13;
+        canvas.DrawString("해당 기간 데이터 없음", dirtyRect.X, dirtyRect.Y, dirtyRect.Width, dirtyRect.Height, HorizontalAlignment.Center, VerticalAlignment.Center);
     }
 }
