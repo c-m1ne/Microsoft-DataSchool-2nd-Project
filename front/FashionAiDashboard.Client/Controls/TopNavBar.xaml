@@ -31,7 +31,7 @@
                 <Grid ColumnDefinitions="18,*" ColumnSpacing="9" VerticalOptions="Center">
                     <Image Grid.Column="0" x:Name="NavHomeIcon" Source="nav_home.png" WidthRequest="17" HeightRequest="17"
                            Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center" />
-                    <Label Grid.Column="1" x:Name="NavHomeLabel" Text="홈" TextColor="{DynamicResource Accent}" FontSize="14" VerticalOptions="Center" />
+                    <Label Grid.Column="1" x:Name="NavHomeLabel" Text="홈" TextColor="{DynamicResource TextMuted}" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" />
                 </Grid>
             </Border>
 
@@ -42,7 +42,7 @@
                 <Grid ColumnDefinitions="18,*" ColumnSpacing="9" VerticalOptions="Center">
                     <Image Grid.Column="0" x:Name="NavCollabIcon" Source="nav_collab.png" WidthRequest="17" HeightRequest="17"
                            Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center" />
-                    <Label Grid.Column="1" x:Name="NavCollabLabel" Text="협업 허브" TextColor="{DynamicResource Accent}" FontSize="14" VerticalOptions="Center" />
+                    <Label Grid.Column="1" x:Name="NavCollabLabel" Text="협업 허브" TextColor="{DynamicResource TextMuted}" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" />
                 </Grid>
             </Border>
 
@@ -53,7 +53,7 @@
                 <Grid ColumnDefinitions="18,*" ColumnSpacing="9" VerticalOptions="Center">
                     <Image Grid.Column="0" x:Name="NavApprovalIcon" Source="nav_approval.png" WidthRequest="17" HeightRequest="17"
                            Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center" />
-                    <Label Grid.Column="1" x:Name="NavApprovalLabel" Text="승인이력" TextColor="{DynamicResource Accent}" FontSize="14" VerticalOptions="Center" />
+                    <Label Grid.Column="1" x:Name="NavApprovalLabel" Text="승인이력" TextColor="{DynamicResource TextMuted}" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" />
                 </Grid>
             </Border>
 
@@ -64,7 +64,7 @@
                 <Grid ColumnDefinitions="18,*" ColumnSpacing="9" VerticalOptions="Center">
                     <Image Grid.Column="0" x:Name="NavForecastIcon" Source="nav_forecast.png" WidthRequest="17" HeightRequest="17"
                            Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center" />
-                    <Label Grid.Column="1" x:Name="NavForecastLabel" Text="예측대조" TextColor="{DynamicResource Accent}" FontSize="14" VerticalOptions="Center" />
+                    <Label Grid.Column="1" x:Name="NavForecastLabel" Text="예측대조" TextColor="{DynamicResource TextMuted}" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" />
                 </Grid>
             </Border>
 
@@ -75,7 +75,7 @@
                 <Grid ColumnDefinitions="18,*" ColumnSpacing="9" VerticalOptions="Center">
                     <Image Grid.Column="0" x:Name="NavLookupIcon" Source="nav_lookup.png" WidthRequest="17" HeightRequest="17"
                            Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center" />
-                    <Label Grid.Column="1" x:Name="NavLookupLabel" Text="데이터 조회" TextColor="{DynamicResource Accent}" FontSize="14" VerticalOptions="Center" />
+                    <Label Grid.Column="1" x:Name="NavLookupLabel" Text="데이터 조회" TextColor="{DynamicResource TextMuted}" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" />
                 </Grid>
             </Border>
 

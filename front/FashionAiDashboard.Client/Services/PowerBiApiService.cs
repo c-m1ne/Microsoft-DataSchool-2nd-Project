@@ -156,6 +156,9 @@ public class PowerBiApiService
             <style>
                 html, body { margin:0; padding:0; width:100%; height:100%; background:#1B1B20; overflow:hidden; position:relative; }
                 #vc { position:absolute; inset:0; border-radius:20px; overflow:hidden; background:#1B1B20; }
+                /* Power BI가 비주얼 주위에 그리는 기본 사각 테두리/그림자를 제거해서 카드 안에
+                   자연스럽게 묻히도록 함 (뼈대가 그대로 드러나 보이던 문제, 2026-09-27). */
+                #vc iframe { border: none !important; outline: none !important; box-shadow: none !important; background: transparent !important; }
                 #err { position:absolute; top:0; left:0; right:0; z-index:10; background:rgba(27,27,32,0.92); }
             </style>
         </head>
@@ -205,7 +208,10 @@ public class PowerBiApiService
                             visualName: "{{visualName}}",
                             permissions: models.Permissions.Read,
                             settings: {
-                                background: models.BackgroundType.Default,
+                                // Default(리포트 테마 배경) 대신 Transparent로 바꿔서 비주얼 자체 배경/테두리
+                                // 박스가 그려지지 않게 하고, 카드 배경(#1B1B20)이 그대로 비치게 한다
+                                // — "PowerBI 사각 테두리가 그대로 노출된다"는 문제의 원인이었다 (2026-09-27).
+                                background: models.BackgroundType.Transparent,
                                 layoutType: models.LayoutType.Custom,
                                 customLayout: { displayOption: models.DisplayOption["{{displayOption}}"] },
                                 visualSettings: {

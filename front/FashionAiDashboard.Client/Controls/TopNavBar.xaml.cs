@@ -11,6 +11,7 @@ public partial class TopNavBar : ContentView
 {
     private Border? _selectedBorder;
     private Dictionary<Border, string> _routes = new();
+    private Dictionary<Border, Label> _labels = new();
     private string _activeRoute = "home";
     private bool _isNavigating;
 
@@ -36,6 +37,16 @@ public partial class TopNavBar : ContentView
             [NavApproval] = "approvalhistory",
             [NavForecast] = "forecastcompare",
             [NavLookup] = "datalookup"
+        };
+
+        // 탭 5개 라벨 — SetSelected()에서 선택된 탭만 강조색으로, 나머지는 다시 무채색으로 되돌린다.
+        _labels = new Dictionary<Border, Label>
+        {
+            [NavHome] = NavHomeLabel,
+            [NavCollab] = NavCollabLabel,
+            [NavApproval] = NavApprovalLabel,
+            [NavForecast] = NavForecastLabel,
+            [NavLookup] = NavLookupLabel
         };
 
         foreach (var pair in _routes)
@@ -153,12 +164,15 @@ public partial class TopNavBar : ContentView
     {
         var surfaceColor = GetResource("Surface", Colors.Black);
         var accentColor = GetResource("Accent", Colors.HotPink);
+        var mutedColor = GetResource("TextMuted", Colors.Gray);
         var buttonIdleColor = Colors.Transparent;
 
         if (_selectedBorder is not null)
         {
             _selectedBorder.BackgroundColor = buttonIdleColor;
             _selectedBorder.Shadow = null;
+            if (_labels.TryGetValue(_selectedBorder, out var prevLabel))
+                prevLabel.TextColor = mutedColor;
         }
 
         border.BackgroundColor = surfaceColor;
@@ -169,11 +183,23 @@ public partial class TopNavBar : ContentView
             Radius = 16,
             Offset = new Point(0, -4)
         };
+        if (_labels.TryGetValue(border, out var newLabel))
+            newLabel.TextColor = accentColor;
+
+        // 탭 전환이 눈에 덜 뚝뚝 끊겨 보이도록 살짝 페이드 인 — FadeTo(0→1)는 InputTransparent라
+        // 클릭 반응성에는 영향 없다.
+        border.Opacity = 0.4;
+        _ = border.FadeTo(1, 120, Easing.CubicOut);
 
         foreach (var b in _routes.Keys)
         {
-            if (b != border && b.BackgroundColor != buttonIdleColor)
-                b.BackgroundColor = buttonIdleColor;
+            if (b != border)
+            {
+                if (b.BackgroundColor != buttonIdleColor)
+                    b.BackgroundColor = buttonIdleColor;
+                if (_labels.TryGetValue(b, out var otherLabel) && otherLabel.TextColor != mutedColor)
+                    otherLabel.TextColor = mutedColor;
+            }
         }
 
         _selectedBorder = border;
