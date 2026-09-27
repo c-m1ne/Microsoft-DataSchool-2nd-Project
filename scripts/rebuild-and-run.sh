@@ -32,7 +32,13 @@ cd "$REPO_ROOT"
 ./scripts/fix-mac-codesign.sh
 
 echo "3/4) 빌드된 .app 경로 찾는 중..."
-APP=$(find "$REPO_ROOT/front" -type d -name "*.app" -path "*maccatalyst-arm64*" 2>/dev/null | grep -i Release | head -n 1)
+# RuntimeIdentifier를 arm64로 고정해서 결과물 경로가 항상 고정이라 이 경로를 먼저 본다.
+# obj/ 밑에도 이름이 같은 코드사이닝 작업용 임시 .app이 생기므로(2026-09-27, "bundle format
+# unrecognized" 에러의 원인이었음) find로 대체 탐색할 땐 obj/는 반드시 제외한다.
+APP="$CLIENT_DIR/bin/Release/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app"
+if [ ! -d "$APP" ]; then
+  APP=$(find "$REPO_ROOT/front" -type d -name "*.app" -path "*maccatalyst-arm64*" ! -path "*/obj/*" 2>/dev/null | grep -i Release | head -n 1)
+fi
 if [ -z "$APP" ] || [ ! -d "$APP" ]; then
   echo "오류: 빌드된 .app을 찾지 못했습니다. 위 빌드 로그를 확인하세요."
   exit 1

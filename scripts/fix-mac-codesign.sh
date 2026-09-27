@@ -21,7 +21,18 @@ APP="$1"
 
 if [ -z "$APP" ]; then
   REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-  APP=$(find "$REPO_ROOT/front" -type d -name "*.app" -path "*maccatalyst-arm64*" 2>/dev/null | grep -i Release | head -n 1)
+  # 2026-09-27: RuntimeIdentifier를 arm64로 고정한 뒤로는 결과물 경로가 항상 고정이라
+  # 이 경로를 먼저 본다. dotnet build는 obj/ 밑에도 코드사이닝 작업용 임시 폴더를
+  # 만드는데 이름이 똑같이 "FashionAiDashboard.Client.app"이라(예:
+  # obj/Release/.../codesign/bin/Release/.../FashionAiDashboard.Client.app) 예전
+  # find 방식은 가끔 이 가짜 폴더를 집어서 "bundle format unrecognized" 에러가 났다.
+  DEFAULT_APP="$REPO_ROOT/front/FashionAiDashboard.Client/bin/Release/net10.0-maccatalyst/maccatalyst-arm64/FashionAiDashboard.Client.app"
+  if [ -d "$DEFAULT_APP" ]; then
+    APP="$DEFAULT_APP"
+  else
+    # 위 기본 경로가 없을 때만 찾아보되, obj/ 밑의 가짜 .app은 반드시 제외한다.
+    APP=$(find "$REPO_ROOT/front" -type d -name "*.app" -path "*maccatalyst-arm64*" ! -path "*/obj/*" 2>/dev/null | grep -i Release | head -n 1)
+  fi
 fi
 
 if [ -z "$APP" ] || [ ! -d "$APP" ]; then
