@@ -66,6 +66,8 @@
                         </HorizontalStackLayout>
                     </Grid>
                     <GraphicsView x:Name="ForecastChartView" HeightRequest="220" />
+                    <Label Text="{Binding CategoryEstimateNoteText}" FontSize="11.5" TextColor="{DynamicResource Accent}"
+                           IsVisible="{Binding IsCategoryEstimated}" />
                 </VerticalStackLayout>
             </Border>
 

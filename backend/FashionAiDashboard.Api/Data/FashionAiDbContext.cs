@@ -33,6 +33,10 @@ public class FashionAiDbContext : DbContext
     public DbSet<ForecastDailyRecord> ForecastDaily => Set<ForecastDailyRecord>();
     public DbSet<VActualDailyRow> ActualDailyView => Set<VActualDailyRow>();
 
+    // 카테고리/SKU별 예측 참고값 뷰(나경, 2026-09-27 추가) — 예측대조 탭 카테고리 필터용.
+    public DbSet<VForecastCategoryDailyRow> ForecastCategoryDaily => Set<VForecastCategoryDailyRow>();
+    public DbSet<VForecastSkuDailyRow> ForecastSkuDaily => Set<VForecastSkuDailyRow>();
+
     // 데이터조회 탭 설계서(나경) 4.2절 — 기존 운영 데이터(dbo), 읽기 전용.
     public DbSet<ReturnRequestRow> ReturnRequests => Set<ReturnRequestRow>();
     public DbSet<ChannelRecord> Channels => Set<ChannelRecord>();
@@ -65,6 +69,8 @@ public class FashionAiDbContext : DbContext
         modelBuilder.Entity<ForecastDailyRecord>().HasKey(x => new { x.RunId, x.ForecastDate });
         modelBuilder.Entity<ForecastDailyRecord>().ToTable("forecast_daily", t => t.ExcludeFromMigrations());
         modelBuilder.Entity<VActualDailyRow>().HasNoKey().ToView("v_actual_daily");
+        modelBuilder.Entity<VForecastCategoryDailyRow>().HasNoKey().ToView("v_forecast_category_daily");
+        modelBuilder.Entity<VForecastSkuDailyRow>().HasNoKey().ToView("v_forecast_sku_daily");
 
         modelBuilder.Entity<ReturnRequestRow>().ToTable("return_request", t => t.ExcludeFromMigrations());
         modelBuilder.Entity<ChannelRecord>().ToTable("channel", t => t.ExcludeFromMigrations());

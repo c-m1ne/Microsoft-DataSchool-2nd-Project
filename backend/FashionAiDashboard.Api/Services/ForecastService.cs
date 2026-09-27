@@ -8,6 +8,9 @@ namespace FashionAiDashboard.Api.Services;
 // - 6절 규칙: 날짜 D의 예측 = cutoff < D인 실행 중 가장 최근 것의 forecast_date=D 값.
 //   OUTER APPLY SQL 대신, 데이터량이 작아서(최대 몇 달치) 후보를 메모리로 가져와 C#에서 고른다.
 // - 7절 API 응답 형태 그대로.
+// - 2026-09-27 추가: 카테고리 필터(예측대조 화면)가 상단 차트에 반영 안 되던 문제 — 나경님이
+//   만들어 둔 v_forecast_category_daily 뷰(전체 예측 × 카테고리 비중, 참고값)를 그대로 조회해서
+//   해결. 평균 오차율(MAPE) 요약 카드는 나경님 요청대로 카테고리와 무관하게 항상 전체 기준 유지.
 public class ForecastService : IForecastService
 {
     // 설계서 3절/각주 2 — 검증(8/21~9/20) / 운영(9/21~) 경계선. 발표 시나리오 고정값.
@@ -17,6 +20,9 @@ public class ForecastService : IForecastService
     private const int FixedFormulaDailyTotal = 4924;
 
     private const string Model = "M2+";
+
+    // 카테고리 필터의 "전체"는 카테고리 구분 없는 원본 집계 예측을 그대로 쓴다(참고값 아님).
+    private const string AllCategoriesCode = "전체";
 
     private readonly FashionAiDbContext _db;
 
@@ -142,5 +148,66 @@ public class ForecastService : IForecastService
             Source = r.Source,
             BacktestWeekMape = r.BacktestWeekMape
         }).ToList();
+    }
+
+    public async Task<ForecastCategoryCompareResponseDto> GetCategoryCompareAsync(DateTime from, DateTime to, string categoryCode)
+    {
+        // "전체"는 카테고리 구분이 없는 원본 집계 예측(forecast_daily)을 그대로 재사용한다 —
+        // 참고값이 아니라 진짜 예측값이므로 IsEstimated=false.
+        if (categoryCode == AllCategoriesCode)
+        {
+            var overall = await GetCompareAsync(from, to);
+            return new ForecastCategoryCompareResponseDto
+            {
+                From = overall.From,
+                To = overall.To,
+                CategoryCode = categoryCode,
+                IsEstimated = false,
+                Points = overall.Points.Select(p => new ForecastCategoryComparePointDto
+                {
+                    Date = p.Date,
+                    Actual = p.Actual,
+                    Predicted = p.Predicted,
+                    Cutoff = p.Cutoff,
+                    Period = p.Period
+                }).ToList()
+            };
+        }
+
+        var candidates = await _db.ForecastCategoryDaily
+            .Where(r => r.CategoryCode == categoryCode && r.SalesDate >= from && r.SalesDate <= to)
+            .ToListAsync();
+
+        // 집계 예측과 같은 규칙(설계서 6절): 날짜 D의 값은 cutoff < D인 것 중 가장 최근 것을 쓴다.
+        var bestByDate = candidates
+            .GroupBy(x => x.SalesDate)
+            .ToDictionary(
+                g => g.Key,
+                g => g.Where(x => x.Cutoff < g.Key)
+                      .OrderByDescending(x => x.Cutoff)
+                      .FirstOrDefault());
+
+        var points = new List<ForecastCategoryComparePointDto>();
+        for (var date = from.Date; date <= to.Date; date = date.AddDays(1))
+        {
+            bestByDate.TryGetValue(date, out var best);
+            points.Add(new ForecastCategoryComparePointDto
+            {
+                Date = date.ToString("yyyy-MM-dd"),
+                Actual = best?.Actual ?? 0,
+                Predicted = best?.Predicted,
+                Cutoff = best?.Cutoff.ToString("yyyy-MM-dd"),
+                Period = date <= ValidationCutoffDate ? "검증" : "운영"
+            });
+        }
+
+        return new ForecastCategoryCompareResponseDto
+        {
+            From = from.ToString("yyyy-MM-dd"),
+            To = to.ToString("yyyy-MM-dd"),
+            CategoryCode = categoryCode,
+            IsEstimated = true,
+            Points = points
+        };
     }
 }

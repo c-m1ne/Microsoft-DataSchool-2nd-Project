@@ -66,4 +66,22 @@ public class ForecastController : ControllerBase
             return StatusCode(500, new { message = "재학습 이력을 가져오지 못했습니다." });
         }
     }
+
+    // GET /api/forecast/category-compare?from=&to=&category=TOP
+    // 2026-09-27 추가 — 예측대조 화면 카테고리 필터가 상단 차트에 반영되도록.
+    // category="전체"면 원본 집계 예측, 그 외엔 v_forecast_category_daily 기반 참고값을 반환한다.
+    [HttpGet("category-compare")]
+    public async Task<ActionResult<object>> CategoryCompare([FromQuery] DateTime from, [FromQuery] DateTime to, [FromQuery] string category)
+    {
+        try
+        {
+            var result = await _forecastService.GetCategoryCompareAsync(from.Date, to.Date, category);
+            return Ok(result);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "예측대조 category-compare 조회 실패");
+            return StatusCode(500, new { message = "카테고리별 예측 대조 데이터를 가져오지 못했습니다." });
+        }
+    }
 }

@@ -37,3 +37,24 @@ public class ForecastRunDto
     public string Source { get; set; } = "";
     public double? BacktestWeekMape { get; set; }
 }
+
+// 카테고리별 예측대조(나경 설계서, 2026-09-27 추가) — v_forecast_category_daily 기반.
+public class ForecastCategoryComparePointDto
+{
+    public string Date { get; set; } = "";
+    public int Actual { get; set; }
+    public int? Predicted { get; set; }
+    public string? Cutoff { get; set; }
+    public string Period { get; set; } = "";
+}
+
+public class ForecastCategoryCompareResponseDto
+{
+    public string From { get; set; } = "";
+    public string To { get; set; } = "";
+    public string CategoryCode { get; set; } = "";
+    // "전체 예측 × 카테고리 비중"으로 계산된 값이면 true — 프론트에서 "참고값"으로 표기한다.
+    // category="전체"일 땐 원본 집계 예측 그대로라 false.
+    public bool IsEstimated { get; set; }
+    public List<ForecastCategoryComparePointDto> Points { get; set; } = new();
+}

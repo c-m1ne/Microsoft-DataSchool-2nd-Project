@@ -71,3 +71,59 @@ public class VActualDailyRow
     [Column("source")]
     public string Source { get; set; } = "";
 }
+
+// v_forecast_category_daily 뷰 — 날짜 × 카테고리 예측/실측(나경 설계서, 2026-09-27 추가).
+// "전체 예측 × 재학습 시점 카테고리 비중"으로 계산된 값이라 앱에서는 "참고값"으로 표시한다.
+// 검증 구간(8/21~9/20)도 같은 방식으로 백필되어 있음 — 뷰 안에서 나경님이 이미 채워둔 것.
+[Keyless]
+public class VForecastCategoryDailyRow
+{
+    [Column("sales_date")]
+    public DateTime SalesDate { get; set; }
+
+    [Column("category_code")]
+    public string CategoryCode { get; set; } = "";
+
+    [Column("actual")]
+    public int Actual { get; set; }
+
+    [Column("predicted")]
+    public int Predicted { get; set; }
+
+    [Column("cutoff")]
+    public DateTime Cutoff { get; set; }
+
+    [Column("run_id")]
+    public string RunId { get; set; } = "";
+}
+
+// v_forecast_sku_daily 뷰 — 날짜 × SKU 예측/실측. 지금은 매핑만 해두고(향후 SKU 표를 실데이터로
+// 바꿀 때 쓰려고) 예측대조 화면에서는 아직 쓰지 않는다. predicted가 float인 점 주의 — 카테고리
+// 뷰와 달리 SKU 단위 비중 계산이라 소수가 남는다.
+[Keyless]
+public class VForecastSkuDailyRow
+{
+    [Column("sales_date")]
+    public DateTime SalesDate { get; set; }
+
+    [Column("sku_code")]
+    public string SkuCode { get; set; } = "";
+
+    [Column("category_code")]
+    public string CategoryCode { get; set; } = "";
+
+    [Column("style_name")]
+    public string StyleName { get; set; } = "";
+
+    [Column("predicted")]
+    public double Predicted { get; set; }
+
+    [Column("actual")]
+    public int Actual { get; set; }
+
+    [Column("cutoff")]
+    public DateTime Cutoff { get; set; }
+
+    [Column("run_id")]
+    public string RunId { get; set; } = "";
+}

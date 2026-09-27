@@ -7,4 +7,5 @@ public interface IForecastService
     Task<ForecastCompareResponseDto> GetCompareAsync(DateTime from, DateTime to);
     Task<ForecastSummaryDto> GetSummaryAsync(DateTime from, DateTime to);
     Task<List<ForecastRunDto>> GetRunsAsync();
+    Task<ForecastCategoryCompareResponseDto> GetCategoryCompareAsync(DateTime from, DateTime to, string categoryCode);
 }

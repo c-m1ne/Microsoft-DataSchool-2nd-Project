@@ -43,6 +43,25 @@ internal class ForecastRunApiDto
     [JsonPropertyName("backtestWeekMape")] public double? BacktestWeekMape { get; set; }
 }
 
+// 카테고리별 예측대조(나경 설계서, 2026-09-27 추가) 응답 모델.
+internal class ForecastCategoryComparePointApiDto
+{
+    [JsonPropertyName("date")] public string Date { get; set; } = "";
+    [JsonPropertyName("actual")] public int Actual { get; set; }
+    [JsonPropertyName("predicted")] public int? Predicted { get; set; }
+    [JsonPropertyName("cutoff")] public string? Cutoff { get; set; }
+    [JsonPropertyName("period")] public string Period { get; set; } = "";
+}
+
+internal class ForecastCategoryCompareApiResponse
+{
+    [JsonPropertyName("from")] public string From { get; set; } = "";
+    [JsonPropertyName("to")] public string To { get; set; } = "";
+    [JsonPropertyName("categoryCode")] public string CategoryCode { get; set; } = "";
+    [JsonPropertyName("isEstimated")] public bool IsEstimated { get; set; }
+    [JsonPropertyName("points")] public List<ForecastCategoryComparePointApiDto> Points { get; set; } = new();
+}
+
 public class ForecastApiService : IForecastDataService
 {
     private const string Screen = "예측대조";
@@ -119,6 +138,39 @@ public class ForecastApiService : IForecastDataService
         {
             System.Diagnostics.Debug.WriteLine($"[ForecastApiService] runs 조회 실패: {ex.Message}");
             return new List<ForecastRunInfo>();
+        }
+    }
+
+    public async Task<ForecastCategoryCompareResult?> GetCategoryCompareAsync(DateTime from, DateTime to, string categoryCode)
+    {
+        var url = $"/api/forecast/category-compare?from={from:yyyy-MM-dd}&to={to:yyyy-MM-dd}&category={Uri.EscapeDataString(categoryCode)}";
+        try
+        {
+            var http = await SharedApiHttpClient.GetAsync("ForecastApiService");
+            if (http is null) return null;
+
+            var dto = await ApiCallLogService.TrackAsync(Screen, "GET", url,
+                () => http.GetFromJsonAsync<ForecastCategoryCompareApiResponse>(url));
+            if (dto is null) return null;
+
+            return new ForecastCategoryCompareResult
+            {
+                CategoryCode = dto.CategoryCode,
+                IsEstimated = dto.IsEstimated,
+                Points = dto.Points.Select(p => new ForecastCategoryComparePoint
+                {
+                    Date = DateTime.Parse(p.Date),
+                    Actual = p.Actual,
+                    Predicted = p.Predicted,
+                    Cutoff = string.IsNullOrEmpty(p.Cutoff) ? null : DateTime.Parse(p.Cutoff),
+                    Period = p.Period
+                }).ToList()
+            };
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+        {
+            System.Diagnostics.Debug.WriteLine($"[ForecastApiService] category-compare 조회 실패: {ex.Message}");
+            return null;
         }
     }
 

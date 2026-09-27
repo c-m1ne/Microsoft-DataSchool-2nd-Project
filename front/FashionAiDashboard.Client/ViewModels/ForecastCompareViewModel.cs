@@ -10,6 +10,10 @@ namespace FashionAiDashboard.Client.ViewModels;
 // ForecastController(/api/forecast/*)로 교체했다. 카테고리 오차 막대 · SKU 표는
 // 설계서 8.2절에 "실 데이터 없음 · 나경 결정 예정"이라고 명시되어 있어 당분간
 // MockDataService 그대로 둔다 — 그래서 이 화면은 실데이터+목업이 같이 있다.
+// 2026-09-27: 카테고리 필터를 눌러도 상단 차트가 안 바뀌던 문제 — 나경님이 만들어 둔
+// v_forecast_category_daily 뷰(전체 예측 × 카테고리 비중, 참고값)를 쓰는
+// /api/forecast/category-compare로 상단 차트도 카테고리별로 갱신하도록 바꿨다.
+// 평균 오차율(MAPE) 요약 카드는 나경님 요청대로 카테고리와 무관하게 항상 전체 기준 유지.
 public partial class ForecastCompareViewModel : ObservableObject
 {
     private readonly IForecastDataService _forecastService;
@@ -22,7 +26,6 @@ public partial class ForecastCompareViewModel : ObservableObject
 
     // 목업(사진1) 반영 — Picker 2개 대신 Period/Category를 알약(pill) 버튼 목록으로 노출.
     public List<string> PeriodOptions { get; } = new() { "최근 7일", "최근 14일", "최근 21일", "직접 입력" };
-    // 카테고리 필터는 실 데이터엔 아직 적용 안 됨(설계서 8.2절) — 사진과 맞추기 위해 UI만 유지.
     public List<string> CategoryOptions { get; } = new() { "전체", "TOP", "PNT", "OUT", "DRS", "CLR", "ACC" };
 
     [ObservableProperty] private string selectedPeriod = "최근 21일";
@@ -36,6 +39,10 @@ public partial class ForecastCompareViewModel : ObservableObject
     [ObservableProperty] private string categoryChartCaption = "";
     [ObservableProperty] private ObservableCollection<SkuErrorItem> skuErrorList = new();
     [ObservableProperty] private string highlightedSkuCode = "없음";
+
+    // 상단 차트가 지금 카테고리 참고값(전체 예측 × 비중)을 보여주고 있는지 — "전체"를 고르면 false.
+    [ObservableProperty] private bool isCategoryEstimated;
+    [ObservableProperty] private string categoryEstimateNoteText = "";
 
     public List<(DateTime Date, double Actual, double? Predicted)> ChartPoints { get; private set; } = new();
 
@@ -72,15 +79,13 @@ public partial class ForecastCompareViewModel : ObservableObject
     partial void OnCustomStartDateChanged(DateTime value) { if (SelectedPeriod == "직접 입력") _ = LoadCompareAsync(); }
     partial void OnCustomEndDateChanged(DateTime value) { if (SelectedPeriod == "직접 입력") _ = LoadCompareAsync(); }
 
-    // 카테고리 필터는 실 예측 데이터엔 아직 적용 안 됨(설계서 8.2절, 나경 결정 예정)이라
-    // 상단 실측/예측 그래프는 바뀌지 않는다 — 대신 Mock 기반인 SKU 표를 필터링하고,
-    // 카테고리별 오차율 막대에서 선택된 카테고리를 하이라이트해서 "눌러도 아무 반응이 없는"
-    // 것처럼 보이던 문제를 없앤다.
+    // 카테고리 필터 — SKU 표(Mock)를 다시 필터링하고, 상단 차트도 선택된 카테고리의
+    // 참고값(/api/forecast/category-compare)으로 다시 불러온다("전체"면 원본 집계 예측).
     partial void OnSelectedCategoryChanged(string value)
     {
         SkuErrorList = new ObservableCollection<SkuErrorItem>(
             value == "전체" ? _allSkuItems : _allSkuItems.Where(x => x.CategoryCode == value));
-        ChartUpdated?.Invoke();
+        _ = LoadCompareAsync();
     }
 
     private (DateTime From, DateTime To) ComputeRange()
@@ -101,22 +106,54 @@ public partial class ForecastCompareViewModel : ObservableObject
         var generation = ++_loadGeneration;
         IsLoading = true;
         var (from, to) = ComputeRange();
+        var category = SelectedCategory;
 
-        // compare/summary를 순서대로 기다리면 왕복이 두 번 직렬로 이어져 화면 전환이 느려 보인다.
-        // 서로 독립된 요청이라 동시에 보내고 같이 기다린다.
-        var compareTask = _forecastService.GetCompareAsync(from, to);
+        // 요약 카드(평균 오차율 등)는 나경님 요청대로 카테고리와 무관하게 항상 전체 기준으로
+        // 계산한다 — 그래서 category 값과 상관없이 summary는 항상 같은 방식으로 요청한다.
         var summaryTask = _forecastService.GetSummaryAsync(from, to);
-        await Task.WhenAll(compareTask, summaryTask);
+
+        List<ForecastComparePoint>? overallPoints = null;
+        ForecastCategoryCompareResult? categoryResult = null;
+
+        if (category == "전체")
+        {
+            var compareTask = _forecastService.GetCompareAsync(from, to);
+            await Task.WhenAll(compareTask, summaryTask);
+            overallPoints = compareTask.Result;
+        }
+        else
+        {
+            var categoryTask = _forecastService.GetCategoryCompareAsync(from, to, category);
+            await Task.WhenAll(categoryTask, summaryTask);
+            categoryResult = categoryTask.Result;
+        }
 
         // 그 사이 기간/카테고리를 또 바꿔서 더 최신 요청이 나갔다면, 늦게 도착한 이 결과는 버린다.
         if (generation != _loadGeneration) return;
 
-        var points = compareTask.Result;
-        var summary = summaryTask.Result;
+        if (overallPoints is not null)
+        {
+            ChartPoints = overallPoints.Select(p => (p.Date, (double)p.Actual, (double?)p.Predicted)).ToList();
+            IsCategoryEstimated = false;
+        }
+        else if (categoryResult is not null)
+        {
+            ChartPoints = categoryResult.Points.Select(p => (p.Date, (double)p.Actual, (double?)p.Predicted)).ToList();
+            IsCategoryEstimated = categoryResult.IsEstimated;
+        }
+        else
+        {
+            ChartPoints = new List<(DateTime, double, double?)>();
+            IsCategoryEstimated = false;
+        }
 
-        ChartPoints = points.Select(p => (p.Date, (double)p.Actual, (double?)p.Predicted)).ToList();
+        CategoryEstimateNoteText = IsCategoryEstimated
+            ? $"{category} 값은 전체 예측 × 카테고리 비중으로 계산된 참고값입니다"
+            : "";
+
         ChartUpdated?.Invoke();
 
+        var summary = summaryTask.Result;
         if (summary is not null)
         {
             ValidationPeriodText = $"{summary.From:MM/dd} ~ {summary.To:MM/dd} ({(summary.To - summary.From).Days + 1}일)";
