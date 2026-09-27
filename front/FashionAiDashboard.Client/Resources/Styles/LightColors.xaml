@@ -18,6 +18,7 @@
 
     <!-- 배경/표면 -->
     <Color x:Key="Surface">#FFFFFF</Color>
+    <Color x:Key="ChatBotBubble">#EEEEF2</Color>
     <Color x:Key="Bg">#FAF9F8</Color>
     <Color x:Key="SidebarBg">#FAF9F8</Color>
 
