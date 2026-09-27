@@ -61,8 +61,7 @@ public class PolicyChatService : IPolicyChatService
         var requestBody = new ChatCompletionRequest
         {
             Messages = messages,
-            Temperature = 0.2,
-            MaxTokens = 700
+            MaxCompletionTokens = 700
         };
 
         using var request = new HttpRequestMessage(HttpMethod.Post, _options.Endpoint);
@@ -144,11 +143,12 @@ public class PolicyChatService : IPolicyChatService
         [JsonPropertyName("messages")]
         public List<ChatMessage> Messages { get; set; } = new();
 
-        [JsonPropertyName("temperature")]
-        public double Temperature { get; set; } = 0.2;
-
-        [JsonPropertyName("max_tokens")]
-        public int MaxTokens { get; set; } = 700;
+        // gpt-5.6-terra는 GPT-5 계열 reasoning 모델이라 temperature(기본값 1 외의 값)를
+        // 보내면 Foundry가 400을 반환한다(그게 이번 500 에러의 원인이었다) — 그래서 temperature는
+        // 아예 안 보낸다. 토큰 제한도 reasoning 모델 규격에 맞춰 max_tokens 대신
+        // max_completion_tokens를 사용한다.
+        [JsonPropertyName("max_completion_tokens")]
+        public int MaxCompletionTokens { get; set; } = 700;
     }
 
     private class ChatCompletionResponse
