@@ -126,13 +126,15 @@ public partial class TopNavBar : ContentView
 
         try
         {
+            // 2026-09-27: 예전엔 GoToAsync를 시작하기도 전에 SetSelected/activeRoute를 먼저
+            // 반영했다(네비게이션 대기 없이 탭이 즉시 눌리는 것처럼 보이게 하려는 의도였음).
+            // 근데 모달(설정/API 로그 팝업)이 떠 있는 상태 등에서 GoToAsync가 실제로는 화면을
+            // 못 바꾸는 경우에도 탭 강조만 먼저 바뀌어버려서, "탭은 A인데 화면은 B" 식으로
+            // 어긋나는 문제가 있었다. 그래서 이제 실제 네비게이션이 성공한 뒤에만 탭을 반영한다.
+            await Shell.Current!.GoToAsync($"//{route}", animate: false);
+
             SetSelected(border);
             _activeRoute = route;
-
-            // 예전엔 페이드아웃 45ms를 기다린 다음 네비게이션을 시작해서, 탭 전환마다
-            // 최소 150ms 이상의 고정 지연이 매번 붙었다. 지금은 네비게이션을 바로 시작하고
-            // 새 페이지가 뜬 뒤에만 짧게 페이드인해서 체감 지연을 없앤다.
-            await Shell.Current!.GoToAsync($"//{route}", animate: false);
 
             var newPage = Shell.Current?.CurrentPage;
             if (newPage is not null)

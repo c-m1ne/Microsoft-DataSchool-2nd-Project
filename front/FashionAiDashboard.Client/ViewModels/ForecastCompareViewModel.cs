@@ -65,6 +65,15 @@ public partial class ForecastCompareViewModel : ObservableObject
     // 덮어써버리는 것(간헐적 "데이터를 가져오지 못했습니다")을 막기 위한 세대 카운터.
     private int _loadGeneration;
 
+    // summary(평균 오차율 등)와 카테고리별 오차율 막대는 "선택된 기간"에만 의존하고
+    // 카테고리 선택과는 무관한데, 예전엔 카테고리만 바꿔도 이 둘을 매번 다시 불러왔다.
+    // 특히 summary 호출이 느려서(로그 기준 4초 가까이) 카테고리 전환마다 가장 느린 호출을
+    // 불필요하게 다시 기다리는 게 체감 지연의 대부분이었다(2026-09-27). 같은 기간이면
+    // 캐시를 재사용해서 카테고리만 바꿀 땐 category-compare 호출 하나만 기다리면 되게 줄인다.
+    private (DateTime From, DateTime To)? _periodCacheKey;
+    private ForecastSummary? _cachedSummary;
+    private List<ForecastCategoryErrorRate>? _cachedErrorRates;
+
     public ForecastCompareViewModel(IForecastDataService forecastService)
     {
         _forecastService = forecastService;
@@ -113,11 +122,18 @@ public partial class ForecastCompareViewModel : ObservableObject
         var (from, to) = ComputeRange();
         var category = SelectedCategory;
 
-        // 요약 카드(평균 오차율 등)는 나경님 요청대로 카테고리와 무관하게 항상 전체 기준으로
-        // 계산한다 — 그래서 category 값과 상관없이 summary는 항상 같은 방식으로 요청한다.
-        // 카테고리별 오차율 막대도 선택된 기간 전체를 대상으로 매번 같이 갱신한다.
-        var summaryTask = _forecastService.GetSummaryAsync(from, to);
-        var errorSummaryTask = _forecastService.GetCategoryErrorSummaryAsync(from, to);
+        // 요약 카드(평균 오차율 등)와 카테고리별 오차율 막대는 나경님 요청대로 카테고리와
+        // 무관하게 항상 "선택된 기간" 기준으로만 계산된다 — 기간이 그대로인데 카테고리만
+        // 바꿨다면 다시 물어볼 필요가 없어서 캐시를 재사용한다.
+        var periodKey = (from, to);
+        var periodCached = _periodCacheKey == periodKey;
+
+        var summaryTask = periodCached
+            ? Task.FromResult(_cachedSummary)
+            : _forecastService.GetSummaryAsync(from, to);
+        var errorSummaryTask = periodCached && _cachedErrorRates is not null
+            ? Task.FromResult(_cachedErrorRates!)
+            : _forecastService.GetCategoryErrorSummaryAsync(from, to);
 
         List<ForecastComparePoint>? overallPoints = null;
         ForecastCategoryCompareResult? categoryResult = null;
@@ -137,6 +153,16 @@ public partial class ForecastCompareViewModel : ObservableObject
 
         // 그 사이 기간/카테고리를 또 바꿔서 더 최신 요청이 나갔다면, 늦게 도착한 이 결과는 버린다.
         if (generation != _loadGeneration) return;
+
+        // 방금 새로 받아온 값이면(캐시를 안 썼으면) 다음 카테고리 전환을 위해 캐시에 담아둔다.
+        // summary가 실패(null)했을 땐 그 실패를 캐시하지 않는다 — 다음 카테고리 클릭에서
+        // 다시 시도할 기회를 남겨둔다.
+        if (!periodCached && summaryTask.Result is not null)
+        {
+            _periodCacheKey = periodKey;
+            _cachedSummary = summaryTask.Result;
+            _cachedErrorRates = errorSummaryTask.Result;
+        }
 
         if (overallPoints is not null)
         {
