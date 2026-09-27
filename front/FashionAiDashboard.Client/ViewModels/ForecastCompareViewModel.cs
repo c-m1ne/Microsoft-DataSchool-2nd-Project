@@ -10,9 +10,11 @@ namespace FashionAiDashboard.Client.ViewModels;
 // ForecastController(/api/forecast/*)로 교체했다. 카테고리 오차 막대 · SKU 표는
 // 설계서 8.2절에 "실 데이터 없음 · 나경 결정 예정"이라고 명시되어 있어 당분간
 // MockDataService 그대로 둔다 — 그래서 이 화면은 실데이터+목업이 같이 있다.
-// 2026-09-27: 카테고리 필터를 눌러도 상단 차트가 안 바뀌던 문제 — 나경님이 만들어 둔
+// 2026-09-27 (1차): 카테고리 필터를 눌러도 상단 차트가 안 바뀌던 문제 — 나경님이 만들어 둔
 // v_forecast_category_daily 뷰(전체 예측 × 카테고리 비중, 참고값)를 쓰는
 // /api/forecast/category-compare로 상단 차트도 카테고리별로 갱신하도록 바꿨다.
+// 2026-09-27 (2차): 카테고리별 오차율 막대 그래프도 같은 뷰 기반 /api/forecast/category-error-
+// summary로 교체 — 이제 Mock은 SKU 표에만 남아 있다.
 // 평균 오차율(MAPE) 요약 카드는 나경님 요청대로 카테고리와 무관하게 항상 전체 기준 유지.
 public partial class ForecastCompareViewModel : ObservableObject
 {
@@ -27,6 +29,11 @@ public partial class ForecastCompareViewModel : ObservableObject
     // 목업(사진1) 반영 — Picker 2개 대신 Period/Category를 알약(pill) 버튼 목록으로 노출.
     public List<string> PeriodOptions { get; } = new() { "최근 7일", "최근 14일", "최근 21일", "직접 입력" };
     public List<string> CategoryOptions { get; } = new() { "전체", "TOP", "PNT", "OUT", "DRS", "CLR", "ACC" };
+
+    // 카테고리별 오차율 막대 그래프 대상 카테고리 목록("전체" 제외).
+    private static readonly string[] BarCategories = { "TOP", "PNT", "OUT", "DRS", "CLR", "ACC" };
+    // 막대 위에 그리는 기준선(임계치) — 데이터가 아니라 화면 디자인용 고정값이라 그대로 둔다.
+    private static readonly Dictionary<string, double> BarThresholds = new() { ["TOP"] = 22, ["PNT"] = 28, ["CLR"] = 15 };
 
     [ObservableProperty] private string selectedPeriod = "최근 21일";
     [ObservableProperty] private string selectedCategory = "전체";
@@ -51,6 +58,7 @@ public partial class ForecastCompareViewModel : ObservableObject
     public ForecastCompareViewModel() : this(new ForecastApiService()) { }
 
     // 카테고리 필터 클릭 시 SKU 표를 다시 필터링할 수 있도록 전체 목록을 따로 들고 있는다.
+    // SKU별 오차 표는 설계서 8.2절 그대로 Mock 유지(범위 밖).
     private List<SkuErrorItem> _allSkuItems = new();
 
     // 화면 전환/필터 변경이 겹쳐 눌렸을 때 먼저 보낸 요청의 응답이 늦게 도착해 최신 화면을
@@ -61,11 +69,8 @@ public partial class ForecastCompareViewModel : ObservableObject
     {
         _forecastService = forecastService;
 
-        // 카테고리 오차 막대 · SKU 표는 그대로 Mock (설계서 8.2절, 실 데이터 없음).
-        var mockPoints = MockDataService.GetForecastPoints();
         _allSkuItems = MockDataService.GetSkuErrorItems();
         SkuErrorList = new ObservableCollection<SkuErrorItem>(_allSkuItems);
-        RecalcCategoryErrors(mockPoints);
 
         _ = LoadCompareAsync();
     }
@@ -110,7 +115,9 @@ public partial class ForecastCompareViewModel : ObservableObject
 
         // 요약 카드(평균 오차율 등)는 나경님 요청대로 카테고리와 무관하게 항상 전체 기준으로
         // 계산한다 — 그래서 category 값과 상관없이 summary는 항상 같은 방식으로 요청한다.
+        // 카테고리별 오차율 막대도 선택된 기간 전체를 대상으로 매번 같이 갱신한다.
         var summaryTask = _forecastService.GetSummaryAsync(from, to);
+        var errorSummaryTask = _forecastService.GetCategoryErrorSummaryAsync(from, to);
 
         List<ForecastComparePoint>? overallPoints = null;
         ForecastCategoryCompareResult? categoryResult = null;
@@ -118,13 +125,13 @@ public partial class ForecastCompareViewModel : ObservableObject
         if (category == "전체")
         {
             var compareTask = _forecastService.GetCompareAsync(from, to);
-            await Task.WhenAll(compareTask, summaryTask);
+            await Task.WhenAll(compareTask, summaryTask, errorSummaryTask);
             overallPoints = compareTask.Result;
         }
         else
         {
             var categoryTask = _forecastService.GetCategoryCompareAsync(from, to, category);
-            await Task.WhenAll(categoryTask, summaryTask);
+            await Task.WhenAll(categoryTask, summaryTask, errorSummaryTask);
             categoryResult = categoryTask.Result;
         }
 
@@ -151,6 +158,7 @@ public partial class ForecastCompareViewModel : ObservableObject
             ? $"{category} 값은 전체 예측 × 카테고리 비중으로 계산된 참고값입니다"
             : "";
 
+        ApplyCategoryErrorBars(errorSummaryTask.Result);
         ChartUpdated?.Invoke();
 
         var summary = summaryTask.Result;
@@ -174,31 +182,31 @@ public partial class ForecastCompareViewModel : ObservableObject
         IsLoading = false;
     }
 
-    private void RecalcCategoryErrors(List<ForecastPoint> mockPoints)
+    // 카테고리별 오차율 막대 그래프 — v_forecast_category_daily 기반 /api/forecast/
+    // category-error-summary 응답을 반영한다(2026-09-27, Mock에서 실데이터로 교체).
+    // 값이 없는 카테고리는 0%로 표시한다(선택 기간에 해당 카테고리 예측이 아직 없다는 뜻).
+    private void ApplyCategoryErrorBars(List<ForecastCategoryErrorRate> rates)
     {
-        var categories = new[] { "TOP", "PNT", "OUT", "DRS", "CLR", "ACC" };
-        var thresholds = new Dictionary<string, double> { ["TOP"] = 22, ["PNT"] = 28, ["CLR"] = 15 };
+        var byCode = rates.ToDictionary(r => r.CategoryCode, r => r.ErrorRatePercent);
 
-        var bars = new List<CategoryErrorBar>();
-        foreach (var cat in categories)
+        var bars = BarCategories.Select(cat => new CategoryErrorBar
         {
-            var pts = mockPoints.Where(p => p.CategoryCode == cat).ToList();
-            var mape = pts.Count == 0
-                ? 0
-                : pts.Average(p => Math.Abs(p.Actual - p.Predicted) / (double)Math.Max(1, p.Actual)) * 100;
+            CategoryCode = cat,
+            ErrorRatePercent = byCode.TryGetValue(cat, out var v) ? Math.Round(v, 1) : 0,
+            ThresholdPercent = BarThresholds.TryGetValue(cat, out var t) ? t : (double?)null
+        }).ToList();
 
-            bars.Add(new CategoryErrorBar
-            {
-                CategoryCode = cat,
-                ErrorRatePercent = Math.Round(mape, 1),
-                ThresholdPercent = thresholds.TryGetValue(cat, out var t) ? t : (double?)null
-            });
-        }
         CategoryErrorBars = new ObservableCollection<CategoryErrorBar>(bars);
 
-        var axisMax = Math.Ceiling(bars.Max(b => b.ErrorRatePercent) / 2) * 2;
-        var niche = bars.Where(b => b.CategoryCode is "ACC" or "DRS").OrderByDescending(b => b.ErrorRatePercent).First();
-        CategoryChartCaption = $"축 0~{axisMax:F0}% · NICHE 비중 높은 {niche.CategoryCode}가 계절 민감도로 오차율이 큼";
+        var maxBar = bars.OrderByDescending(b => b.ErrorRatePercent).First();
+        if (maxBar.ErrorRatePercent <= 0)
+        {
+            CategoryChartCaption = "선택한 기간에 카테고리별 예측 데이터가 없습니다";
+            return;
+        }
+
+        var axisMax = Math.Max(2, Math.Ceiling(maxBar.ErrorRatePercent / 2) * 2);
+        CategoryChartCaption = $"축 0~{axisMax:F0}% · {maxBar.CategoryCode} 카테고리 오차율이 {maxBar.ErrorRatePercent:F1}%로 가장 큼 (참고값)";
     }
 
     [RelayCommand]

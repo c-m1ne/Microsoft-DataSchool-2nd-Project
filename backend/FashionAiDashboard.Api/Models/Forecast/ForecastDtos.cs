@@ -58,3 +58,11 @@ public class ForecastCategoryCompareResponseDto
     public bool IsEstimated { get; set; }
     public List<ForecastCategoryComparePointDto> Points { get; set; } = new();
 }
+
+// 카테고리별 오차율 막대 그래프(나경 설계서, 2026-09-27 추가) — v_forecast_category_daily 기반.
+// 선택 기간 전체를 합산한 단일 MAPE(카테고리당 값 1개)라 주간 평균인 요약 카드와는 계산 방식이 다르다.
+public class ForecastCategoryErrorDto
+{
+    public string CategoryCode { get; set; } = "";
+    public double ErrorRatePercent { get; set; }
+}

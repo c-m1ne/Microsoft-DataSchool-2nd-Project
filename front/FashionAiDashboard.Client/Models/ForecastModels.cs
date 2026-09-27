@@ -77,3 +77,10 @@ public class ForecastCategoryCompareResult
     public bool IsEstimated { get; set; }
     public List<ForecastCategoryComparePoint> Points { get; set; } = new();
 }
+
+// 카테고리별 오차율 막대 그래프(나경 설계서, 2026-09-27 추가) — /api/forecast/category-error-summary 응답.
+public class ForecastCategoryErrorRate
+{
+    public string CategoryCode { get; set; } = "";
+    public double ErrorRatePercent { get; set; }
+}

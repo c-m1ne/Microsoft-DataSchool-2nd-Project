@@ -84,4 +84,21 @@ public class ForecastController : ControllerBase
             return StatusCode(500, new { message = "카테고리별 예측 대조 데이터를 가져오지 못했습니다." });
         }
     }
+
+    // GET /api/forecast/category-error-summary?from=&to=
+    // 2026-09-27 추가 — 카테고리별 오차율 막대 그래프를 Mock 대신 실데이터로 연동.
+    [HttpGet("category-error-summary")]
+    public async Task<ActionResult<object>> CategoryErrorSummary([FromQuery] DateTime from, [FromQuery] DateTime to)
+    {
+        try
+        {
+            var result = await _forecastService.GetCategoryErrorSummaryAsync(from.Date, to.Date);
+            return Ok(result);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "예측대조 category-error-summary 조회 실패");
+            return StatusCode(500, new { message = "카테고리별 오차율 데이터를 가져오지 못했습니다." });
+        }
+    }
 }

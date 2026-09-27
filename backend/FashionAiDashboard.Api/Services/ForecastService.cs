@@ -210,4 +210,41 @@ public class ForecastService : IForecastService
             Points = points
         };
     }
+
+    // 카테고리별 오차율 막대 그래프용 — 지금까지 Mock이던 것을 v_forecast_category_daily로 교체.
+    // 카테고리 단위 화면(compare)과 다르게 여러 카테고리를 한 번에 봐야 해서, 기간 내 전체
+    // 카테고리 행을 한 번에 읽고 C#에서 카테고리별로 나눠 cutoff<날짜 최신 규칙을 적용한다.
+    // 막대 하나당 값 하나면 충분해서 주간 평균이 아니라 선택 기간 합산 기준 단일 MAPE로 계산한다.
+    public async Task<List<ForecastCategoryErrorDto>> GetCategoryErrorSummaryAsync(DateTime from, DateTime to)
+    {
+        var rows = await _db.ForecastCategoryDaily
+            .Where(r => r.SalesDate >= from && r.SalesDate <= to)
+            .ToListAsync();
+
+        var result = new List<ForecastCategoryErrorDto>();
+        foreach (var group in rows.GroupBy(r => r.CategoryCode))
+        {
+            var bestByDate = group
+                .GroupBy(x => x.SalesDate)
+                .ToDictionary(
+                    g => g.Key,
+                    g => g.Where(x => x.Cutoff < g.Key)
+                          .OrderByDescending(x => x.Cutoff)
+                          .FirstOrDefault());
+
+            var withForecast = bestByDate.Values.Where(v => v is not null).ToList();
+            if (withForecast.Count == 0)
+            {
+                result.Add(new ForecastCategoryErrorDto { CategoryCode = group.Key, ErrorRatePercent = 0 });
+                continue;
+            }
+
+            var sumActual = withForecast.Sum(v => v!.Actual);
+            var sumPredicted = withForecast.Sum(v => v!.Predicted);
+            var mape = sumActual > 0 ? Math.Abs(sumActual - sumPredicted) / (double)sumActual * 100 : 0;
+            result.Add(new ForecastCategoryErrorDto { CategoryCode = group.Key, ErrorRatePercent = Math.Round(mape, 1) });
+        }
+
+        return result.OrderBy(r => r.CategoryCode).ToList();
+    }
 }

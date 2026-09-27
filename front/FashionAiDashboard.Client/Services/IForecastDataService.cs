@@ -8,4 +8,5 @@ public interface IForecastDataService
     Task<ForecastSummary?> GetSummaryAsync(DateTime from, DateTime to);
     Task<List<ForecastRunInfo>> GetRunsAsync();
     Task<ForecastCategoryCompareResult?> GetCategoryCompareAsync(DateTime from, DateTime to, string categoryCode);
+    Task<List<ForecastCategoryErrorRate>> GetCategoryErrorSummaryAsync(DateTime from, DateTime to);
 }

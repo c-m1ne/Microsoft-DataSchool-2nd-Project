@@ -62,6 +62,12 @@ internal class ForecastCategoryCompareApiResponse
     [JsonPropertyName("points")] public List<ForecastCategoryComparePointApiDto> Points { get; set; } = new();
 }
 
+internal class ForecastCategoryErrorApiDto
+{
+    [JsonPropertyName("categoryCode")] public string CategoryCode { get; set; } = "";
+    [JsonPropertyName("errorRatePercent")] public double ErrorRatePercent { get; set; }
+}
+
 public class ForecastApiService : IForecastDataService
 {
     private const string Screen = "예측대조";
@@ -174,7 +180,30 @@ public class ForecastApiService : IForecastDataService
         }
     }
 
-    private static ForecastComparePoint ToModel(ForecastComparePointApiDto dto) => new()
+    public async Task<List<ForecastCategoryErrorRate>> GetCategoryErrorSummaryAsync(DateTime from, DateTime to)
+    {
+        var url = $"/api/forecast/category-error-summary?from={from:yyyy-MM-dd}&to={to:yyyy-MM-dd}";
+        try
+        {
+            var http = await SharedApiHttpClient.GetAsync("ForecastApiService");
+            if (http is null) return new List<ForecastCategoryErrorRate>();
+
+            var dtos = await ApiCallLogService.TrackAsync(Screen, "GET", url,
+                () => http.GetFromJsonAsync<List<ForecastCategoryErrorApiDto>>(url));
+            return dtos?.Select(d => new ForecastCategoryErrorRate
+            {
+                CategoryCode = d.CategoryCode,
+                ErrorRatePercent = d.ErrorRatePercent
+            }).ToList() ?? new List<ForecastCategoryErrorRate>();
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+        {
+            System.Diagnostics.Debug.WriteLine($"[ForecastApiService] category-error-summary 조회 실패: {ex.Message}");
+            return new List<ForecastCategoryErrorRate>();
+        }
+    }
+
+        private static ForecastComparePoint ToModel(ForecastComparePointApiDto dto) => new()
     {
         Date = DateTime.Parse(dto.Date),
         Actual = dto.Actual,
