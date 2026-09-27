@@ -224,6 +224,8 @@ public class PowerBiApiService
                         };
                         var container = document.getElementById('vc');
                         var embedded = window.powerbi.embed(container, config);
+                        var visualRendered = false;
+                        embedded.on('rendered', function () { visualRendered = true; });
 
                         // 조회 기간 캘린더 필터 브릿지 — HomePage.xaml.cs가 "적용"을 누를 때마다
                         // WebView.EvaluateJavaScriptAsync로 이 함수를 다시 호출한다.
@@ -247,22 +249,44 @@ public class PowerBiApiService
                             }
                             // 매트릭스처럼 내부 렌더링 단계가 여러 번인 비주얼은 'loaded' 이벤트가 뜬
                             // 직후에도 필터 수신 준비가 아직 안 끝나 'visualNotFound'를 던질 때가 있다
-                            // (2026-09-28, 활동 히트맵에서 실제로 재현됨) — 실제로 못 찾은 게 아니라
-                            // 준비가 조금 늦게 끝나는 타이밍 문제라, 잠깐 기다렸다 재시도하면 해결된다.
-                            var maxAttempts = 4;
+                            // (2026-09-28, 활동 히트맵에서 실제로 재현됨). 1차 수정(재시도 4회, 최대 3.6초)은
+                            // 실기기에서 매번 실패해 여유가 부족했던 것으로 보여, 2차 수정(2026-09-29)에서
+                            // 'rendered' 이벤트까지 기다렸다가 첫 시도를 하고 재시도 폭도 늘림.
+                            // 그래도 실패하면 detailedMessage/errorCode까지 화면에 표시해 실제 원인을 알 수 있게 함.
+                            var maxAttempts = 6;
+                            var delays = [500, 1000, 2000, 3000, 4000];
+                            function describe(e) {
+                                if (!e) return 'unknown';
+                                var parts = [];
+                                if (e.message) parts.push(e.message);
+                                if (e.detailedMessage) parts.push(e.detailedMessage);
+                                if (e.errorCode) parts.push('code=' + e.errorCode);
+                                return parts.length ? parts.join(' / ') : JSON.stringify(e);
+                            }
                             function attempt(n) {
                                 embedded.setFilters([filter]).then(function () {
                                     flashOk('필터 적용됨: ' + startIso + ' ~ ' + endIso);
                                 }).catch(function (e) {
-                                    var msg = e && e.message ? e.message : JSON.stringify(e);
+                                    var msg = describe(e);
                                     if (n < maxAttempts && /visualNotFound|notFound/i.test(msg)) {
-                                        setTimeout(function () { attempt(n + 1); }, 600 * n);
+                                        setTimeout(function () { attempt(n + 1); }, delays[n - 1] || 4000);
                                     } else {
-                                        showError('필터 적용 오류: ' + msg);
+                                        showError('필터 적용 오류(' + n + '회 시도): ' + msg);
                                     }
                                 });
                             }
-                            attempt(1);
+                            if (visualRendered) {
+                                attempt(1);
+                            } else {
+                                var waited = 0;
+                                var waitTimer = setInterval(function () {
+                                    waited += 200;
+                                    if (visualRendered || waited >= 2000) {
+                                        clearInterval(waitTimer);
+                                        attempt(1);
+                                    }
+                                }, 200);
+                            }
                         };
 
                         embedded.on('error', function (event) {
