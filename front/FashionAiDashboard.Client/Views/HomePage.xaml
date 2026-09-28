@@ -12,7 +12,7 @@
         <Grid Grid.Row="1">
 
         <ScrollView>
-            <VerticalStackLayout Padding="{OnIdiom Default=32, Phone=16}" Spacing="{OnIdiom Default=28, Phone=20}">
+            <VerticalStackLayout x:Name="MainStack" Padding="{OnIdiom Default=32, Phone=16}" Spacing="{OnIdiom Default=28, Phone=20}">
 
                 <!-- 헤더 바: 인사말 + 새로고침, 그 아래 "대시보드 기간" 캘린더(좌) + 활동 히트맵(우).
                      "오늘의 대시보드" 제목 텍스트 자리를 캘린더 UI로 완전히 대체했다 — 날짜 하나를
@@ -21,7 +21,7 @@
                      이 필터는 기존과 동일하게 KPI 카드 4개 + 매출추이 + 카테고리별 재고현황 등 홈
                      화면 전체에 적용된다. 히트맵은 Power BI 쪽 비주얼 GUID가 아직 없어서 자리만
                      잡아둔 상태 — GUID 확보되면 다른 KPI 카드들과 같은 패턴으로 바로 연결 가능. -->
-                <Grid ColumnDefinitions="*,Auto">
+                <Grid x:Name="GreetingRow" ColumnDefinitions="*,Auto">
                     <Label Grid.Column="0" Text="{Binding GreetingText}" FontSize="14" TextColor="{DynamicResource TextMuted}" />
                     <Button Grid.Column="1" Text="새로고침" Command="{Binding LoadPowerBiCommand}"
                             Style="{StaticResource SecondaryButtonStyle}" FontSize="12" Padding="12,6" VerticalOptions="Start" />
@@ -47,8 +47,8 @@
                         </VerticalStackLayout>
                     </Grid>
 
-                    <!-- 폰: 캘린더 바로 아래(히트맵 자리)에 매장 별 매출 지도, 히트맵은 그 아래로 -->
-                    <VerticalStackLayout Grid.Column="{OnIdiom Default=2, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" Spacing="14">
+                    <!-- 폰: 섹션 순서는 HomePage.xaml.cs의 ArrangePhoneSections()가 다시 쌓는다 -->
+                    <VerticalStackLayout x:Name="StoreMapSection" Grid.Column="{OnIdiom Default=2, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" Spacing="14">
                         <Label Text="매장 별 매출" Style="{StaticResource SectionTitleStyle}" />
                         <Grid x:Name="StoreMapContainer" HeightRequest="{OnIdiom Default=420, Phone=360}">
                             <Border x:Name="StoreMapCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
@@ -57,7 +57,7 @@
                     </VerticalStackLayout>
                 </Grid>
 
-                <Label Text="{Binding PowerBiStatusText}" IsVisible="{Binding PowerBiStatusVisible}"
+                <Label x:Name="PowerBiStatusLabel" Text="{Binding PowerBiStatusText}" IsVisible="{Binding PowerBiStatusVisible}"
                        FontSize="12" TextColor="{DynamicResource TextMuted}" />
 
                 <!-- ===== KPI 2x2 + 반품현황 + 매출액 + 매출추이/재고현황 + 매장별매출 (v3 레이아웃) ===== -->
@@ -67,7 +67,7 @@
                     <!-- 좌측: KPI 2x2 + 매출추이 + 카테고리별 재고현황 -->
                     <VerticalStackLayout Grid.Column="0" Spacing="24">
 
-                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="{OnIdiom Default=16, Phone=12}" RowSpacing="{OnIdiom Default=16, Phone=12}">
+                        <Grid x:Name="KpiGrid" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="{OnIdiom Default=16, Phone=12}" RowSpacing="{OnIdiom Default=16, Phone=12}">
                             <Grid x:Name="KpiReturnRateContainer" Grid.Row="0" Grid.Column="0">
                                 <Border x:Name="KpiReturnRateCard" Style="{StaticResource ChartCardStyle}" HeightRequest="160" InputTransparent="True" />
                                 <WebView x:Name="KpiReturnRateWebView" HeightRequest="160" Margin="{OnIdiom Default=21, Phone=14}" BackgroundColor="{DynamicResource Surface}" />
@@ -94,14 +94,14 @@
                     <VerticalStackLayout Grid.Column="{OnIdiom Default=1, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" Spacing="24" VerticalOptions="Start">
                         <Grid ColumnDefinitions="{OnIdiom Default='*,*', Phone='*'}" RowDefinitions="{OnIdiom Default='*', Phone='Auto,Auto'}"
                               ColumnSpacing="16" RowSpacing="24">
-                            <VerticalStackLayout Grid.Column="0" Spacing="14">
+                            <VerticalStackLayout x:Name="ReturnReasonSection" Grid.Column="0" Spacing="14">
                                 <Label Text="반품 현황" Style="{StaticResource SectionTitleStyle}" />
                                 <Grid x:Name="ReturnReasonContainer">
                                     <Border x:Name="ReturnReasonCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
                                     <WebView x:Name="ReturnReasonWebView" HeightRequest="{OnIdiom Default=340, Phone=320}" Margin="5" BackgroundColor="{DynamicResource Surface}" />
                                 </Grid>
                             </VerticalStackLayout>
-                            <VerticalStackLayout Grid.Column="{OnIdiom Default=1, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" Spacing="14">
+                            <VerticalStackLayout x:Name="SalesPieSection" Grid.Column="{OnIdiom Default=1, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" Spacing="14">
                                 <Label Text="매출액" Style="{StaticResource SectionTitleStyle}" />
                                 <Grid x:Name="SalesPieContainer">
                                     <Border x:Name="SalesPieCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
@@ -115,7 +115,7 @@
 
                 <!-- 2026-09-29: 14일 매출 추이 / 카테고리별 재고 현황을 좌측 40% 컬럼(4*,6* 그리드 안)에서
                      꺼내 페이지 전체 폭을 쓰도록 이동. 세로 높이는 늘었는데 가로 폭은 그대로였던 문제 해결. -->
-                <VerticalStackLayout Spacing="14">
+                <VerticalStackLayout x:Name="SalesTrendSection" Spacing="14">
                     <Grid ColumnDefinitions="{OnIdiom Default='*,Auto', Phone='*'}" RowDefinitions="{OnIdiom Default='*', Phone='Auto,Auto'}" RowSpacing="4">
                         <Label Grid.Column="0" Text="최근 14일 매출 추이" Style="{StaticResource SectionTitleStyle}" VerticalOptions="Center" />
                         <Label Grid.Column="{OnIdiom Default=1, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" Text="↑ 상단 '대시보드 기간' 필터 적용" FontSize="11"
@@ -127,7 +127,7 @@
                     </Grid>
                 </VerticalStackLayout>
 
-                <VerticalStackLayout Spacing="14">
+                <VerticalStackLayout x:Name="CategoryInventorySection" Spacing="14">
                     <Label Text="카테고리별 재고 현황" Style="{StaticResource SectionTitleStyle}" />
                     <Grid x:Name="CategoryInventoryContainer">
                         <Border x:Name="CategoryInventoryCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
@@ -136,7 +136,7 @@
                 </VerticalStackLayout>
 
                 <!-- ===== 팀 일정 캘린더 ===== -->
-                <VerticalStackLayout Spacing="14">
+                <VerticalStackLayout x:Name="TeamScheduleSection" Spacing="14">
                     <Label Text="팀 일정" Style="{StaticResource SectionTitleStyle}" />
                     <Border Style="{StaticResource ChartCardStyle}">
                         <VerticalStackLayout Spacing="14">

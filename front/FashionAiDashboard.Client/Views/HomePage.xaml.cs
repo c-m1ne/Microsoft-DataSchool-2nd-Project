@@ -28,6 +28,8 @@ public partial class HomePage : ContentPage
         // 폰: Power BI 로드 전 플레이스홀더 WebView도 스와이프를 가로채지 않게 (ApplyPowerBiVisuals의 폰 처리 참고)
         if (DeviceInfo.Idiom == DeviceIdiom.Phone)
         {
+            ArrangePhoneSections();
+
             foreach (var wv in new[] { StoreMapWebView, KpiReturnRateWebView, KpiInventoryTurnWebView, KpiAvgOrderWebView,
                                        KpiSalesWebView, ReturnReasonWebView, SalesPieWebView, SalesTrendWebView, CategoryInventoryWebView })
                 wv.InputTransparent = true;
@@ -48,6 +50,41 @@ public partial class HomePage : ContentPage
 
         // 구독을 먼저 끝낸 뒤에 로딩을 시작해야 완료 이벤트를 놓치지 않는다.
         _ = vm.LoadPowerBiCommand.ExecuteAsync(null);
+    }
+
+    // 폰 전용 섹션 순서 (사용자 지정, 2026-09-28). 맥 레이아웃은 XAML의 여러 Grid(3컬럼 헤더,
+    // KPI|반품+매출액 2컬럼 등)에 섹션이 나뉘어 있어서 OnIdiom Grid.Row만으로는 순서를 자유롭게 못 바꾼다.
+    // 그래서 폰에서만 각 섹션을 원래 부모에서 떼어내 MainStack 한 줄에 원하는 순서로 다시 쌓는다.
+    // 컨테이너(x:Name)는 그대로 옮겨지므로 ApplyPowerBiVisuals/PushDateFilter는 수정 없이 동작한다.
+    private void ArrangePhoneSections()
+    {
+        var heatmapSection = new VerticalStackLayout { Spacing = 14 };
+        heatmapSection.Children.Add(new Label { Text = "활동 히트맵", Style = (Style)Application.Current!.Resources["SectionTitleStyle"] });
+
+        var order = new View[]
+        {
+            GreetingRow,
+            PowerBiStatusLabel,
+            TeamScheduleSection,        // 1. 팀 일정
+            SalesPieSection,            // 2. 매출액 (도넛/파이)
+            DashboardCalendarControl,   // 3. 대시보드 기간 캘린더
+            SalesTrendSection,          // 4. 최근 14일 매출 추이
+            CategoryInventorySection,   // 5. 카테고리별 재고 현황
+            KpiGrid,                    // 6. KPI 2x2
+            ReturnReasonSection,        // 7. 반품 현황
+            heatmapSection,             // 8. 활동 히트맵 (매트릭스)
+            StoreMapSection,            // 순서 목록에 없던 매장 별 매출 지도 — 맨 아래에 둔다
+        };
+
+        foreach (var view in order)
+            (view.Parent as Layout)?.Remove(view);
+
+        ((Layout?)ActivityHeatmapContainer.Parent)?.Remove(ActivityHeatmapContainer);
+        heatmapSection.Children.Add(ActivityHeatmapContainer);
+
+        MainStack.Children.Clear();
+        foreach (var view in order)
+            MainStack.Children.Add(view);
     }
 
     // table/column을 생략하면 각 비주얼이 임베드될 때 정해둔 기본 기준(orders/order_date, 반품
