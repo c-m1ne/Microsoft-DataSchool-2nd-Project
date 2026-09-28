@@ -46,6 +46,17 @@ public static class MsalClientProvider
         return builder.Build();
     }
 
+    // 로그아웃: MSAL 토큰 캐시(iOS는 키체인)에서 모든 계정을 지운다. 이걸 안 하면 다음 로그인 때
+    // EntraAuthService가 캐시된 계정으로 AcquireTokenSilent에 성공해서 로그인 창 없이 바로 들어간다.
+    public static async Task SignOutAsync()
+    {
+        var pca = Instance;
+        foreach (var account in await pca.GetAccountsAsync())
+            await pca.RemoveAsync(account);
+
+        TokenProvider.Clear();
+    }
+
     private static string GetRedirectUri()
     {
 #if MACCATALYST || WINDOWS

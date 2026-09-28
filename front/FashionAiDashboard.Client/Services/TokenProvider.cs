@@ -22,6 +22,14 @@ public static class TokenProvider
     private static DateTimeOffset _cachedExpiresOn;
     private static readonly SemaphoreSlim _lock = new(1, 1);
 
+    // 로그아웃 시 메모리에 들고 있던 토큰도 버린다 — 안 그러면 다른 계정으로 다시 로그인해도
+    // 만료 전까지 이전 사용자의 토큰으로 API를 호출하게 된다.
+    public static void Clear()
+    {
+        _cachedToken = null;
+        _cachedExpiresOn = default;
+    }
+
     public static async Task<string?> GetAccessTokenAsync()
     {
         if (_cachedToken is not null && DateTimeOffset.UtcNow < _cachedExpiresOn.AddMinutes(-5))

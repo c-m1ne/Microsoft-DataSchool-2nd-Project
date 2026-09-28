@@ -141,9 +141,20 @@ public partial class TopNavBar : ContentView
         ToolTipProperties.SetText(LogoutButton, $"{ProfileIdLabel.Text} · {user.Title} (로그아웃)");
     }
 
-    private void OnLogoutTapped(object? sender, TappedEventArgs e)
+    private async void OnLogoutTapped(object? sender, TappedEventArgs e)
     {
         CurrentUserService.Current = null;
+
+        // 앱 안의 사용자 정보만 지우면 MSAL 토큰 캐시(키체인)가 남아서, 다음에 로그인 버튼을 누르면
+        // 로그인 창 없이 바로 홈으로 들어갔다(2026-09-28). 캐시된 계정/토큰까지 실제로 삭제한다.
+        try
+        {
+            await MsalClientProvider.SignOutAsync();
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Logout] MSAL 캐시 삭제 실패: {ex.Message}");
+        }
 
         if (Application.Current?.Windows.Count > 0)
         {

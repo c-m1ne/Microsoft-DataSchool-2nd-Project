@@ -93,7 +93,16 @@ public class EntraAuthService : IAuthService
 
     private Task<AuthenticationResult> AcquireInteractiveAsync()
     {
-        var builder = Pca.AcquireTokenInteractive(AuthConfig.Scopes);
+        // SelectAccount: 로그아웃 후 다시 로그인할 때 이전 계정으로 자동 통과하지 않고 계정 선택/입력을 받는다.
+        var builder = Pca.AcquireTokenInteractive(AuthConfig.Scopes)
+            .WithPrompt(Prompt.SelectAccount);
+
+#if IOS
+        // iOS: 시스템 브라우저(ASWebAuthenticationSession)를 임시(ephemeral) 세션으로 띄워서 Safari의
+        // Microsoft 로그인 쿠키를 공유하지 않는다 — 로그아웃 후 쿠키 때문에 비밀번호 입력 없이 다시
+        // 들어가는 걸 막는다. (부수효과로 "…을(를) 사용하여 로그인하려고 합니다" 확인창도 안 뜬다)
+        builder = builder.WithSystemWebViewOptions(new SystemWebViewOptions { iOSHidePrivacyPrompt = true });
+#endif
 
 #if IOS || MACCATALYST
         builder = builder.WithParentActivityOrWindow(
