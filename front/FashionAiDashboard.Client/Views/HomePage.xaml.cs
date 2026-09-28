@@ -154,7 +154,7 @@ public partial class HomePage : ContentPage
 
         Replace(ReturnReasonContainer, vm.ReturnReasonHtml, "ReturnReasonChart", 340, 5);
         Replace(SalesPieContainer, vm.SalesPieHtml, "SalesPieChart", 340, 5);
-        Replace(StoreMapContainer, vm.StoreMapHtml, "StoreMapChart", 260, 5);
-        Replace(ActivityHeatmapContainer, vm.ActivityHeatmapHtml, "ActivityHeatmap", 260, 5);
+        Replace(StoreMapContainer, vm.StoreMapHtml, "StoreMapChart", 420, 5);
+        Replace(ActivityHeatmapContainer, vm.ActivityHeatmapHtml, "ActivityHeatmap", 420, 5);
     }
 }

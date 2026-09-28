@@ -35,7 +35,7 @@
                     <controls:DashboardRangeCalendar x:Name="DashboardCalendarControl" Grid.Column="0"
                         RangeStart="{Binding RangeStart}" RangeEnd="{Binding RangeEnd}" WidthRequest="300" />
 
-                    <Grid x:Name="ActivityHeatmapContainer" Grid.Column="1" HeightRequest="260">
+                    <Grid x:Name="ActivityHeatmapContainer" Grid.Column="1" HeightRequest="420">
                         <Border x:Name="ActivityHeatmapCard" Style="{StaticResource ChartCardStyle}" Padding="16" InputTransparent="True" />
                         <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="6" InputTransparent="True">
                             <Label Text="🔥 활동 히트맵" FontSize="14" FontAttributes="Bold"
@@ -47,7 +47,7 @@
 
                     <VerticalStackLayout Grid.Column="2" Spacing="14">
                         <Label Text="매장 별 매출" Style="{StaticResource SectionTitleStyle}" />
-                        <Grid x:Name="StoreMapContainer" HeightRequest="260">
+                        <Grid x:Name="StoreMapContainer" HeightRequest="420">
                             <Border x:Name="StoreMapCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
                             <WebView x:Name="StoreMapWebView" Margin="5" BackgroundColor="{DynamicResource Surface}" />
                         </Grid>
@@ -82,29 +82,6 @@
                             </Grid>
                         </Grid>
 
-                        <VerticalStackLayout Spacing="14">
-                            <Grid ColumnDefinitions="*,Auto">
-                                <Label Grid.Column="0" Text="최근 14일 매출 추이" Style="{StaticResource SectionTitleStyle}" VerticalOptions="Center" />
-                                <Label Grid.Column="1" Text="↑ 상단 '대시보드 기간' 필터 적용" FontSize="11"
-                                       TextColor="{DynamicResource TextMuted}" VerticalOptions="Center" />
-                            </Grid>
-                            <Grid x:Name="SalesTrendContainer">
-                                <Border x:Name="SalesTrendCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
-                                <!-- 2026-09-29: 매장 별 매출 지도가 위쪽 헤더 행으로 옮겨가면서 생긴 여유 공간을
-                                     활용해 좀 더 길게(280→420) 뺐다. -->
-                                <WebView x:Name="SalesTrendWebView" HeightRequest="420" Margin="5" BackgroundColor="{DynamicResource Surface}" />
-                            </Grid>
-                        </VerticalStackLayout>
-
-                        <VerticalStackLayout Spacing="14">
-                            <Label Text="카테고리별 재고 현황" Style="{StaticResource SectionTitleStyle}" />
-                            <Grid x:Name="CategoryInventoryContainer">
-                                <Border x:Name="CategoryInventoryCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
-                                <!-- 2026-09-29: 위와 같은 이유로 300→440으로 확장. -->
-                                <WebView x:Name="CategoryInventoryWebView" HeightRequest="440" Margin="5" BackgroundColor="{DynamicResource Surface}" />
-                            </Grid>
-                        </VerticalStackLayout>
-
                     </VerticalStackLayout>
 
                     <!-- 우측: 반품 현황 + 매출액. 2026-09-29: 매장 별 매출 지도를 헤더 행(히트맵 옆)으로
@@ -130,6 +107,28 @@
                     </VerticalStackLayout>
 
                 </Grid>
+
+                <!-- 2026-09-29: 14일 매출 추이 / 카테고리별 재고 현황을 좌측 40% 컬럼(4*,6* 그리드 안)에서
+                     꺼내 페이지 전체 폭을 쓰도록 이동. 세로 높이는 늘었는데 가로 폭은 그대로였던 문제 해결. -->
+                <VerticalStackLayout Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="최근 14일 매출 추이" Style="{StaticResource SectionTitleStyle}" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="↑ 상단 '대시보드 기간' 필터 적용" FontSize="11"
+                               TextColor="{DynamicResource TextMuted}" VerticalOptions="Center" />
+                    </Grid>
+                    <Grid x:Name="SalesTrendContainer">
+                        <Border x:Name="SalesTrendCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
+                        <WebView x:Name="SalesTrendWebView" HeightRequest="420" Margin="5" BackgroundColor="{DynamicResource Surface}" />
+                    </Grid>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="카테고리별 재고 현황" Style="{StaticResource SectionTitleStyle}" />
+                    <Grid x:Name="CategoryInventoryContainer">
+                        <Border x:Name="CategoryInventoryCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
+                        <WebView x:Name="CategoryInventoryWebView" HeightRequest="440" Margin="5" BackgroundColor="{DynamicResource Surface}" />
+                    </Grid>
+                </VerticalStackLayout>
 
                 <!-- ===== 팀 일정 캘린더 ===== -->
                 <VerticalStackLayout Spacing="14">
