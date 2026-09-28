@@ -67,13 +67,13 @@ public partial class HomePage : ContentPage
             PowerBiStatusLabel,
             TeamScheduleSection,        // 1. 팀 일정
             SalesPieSection,            // 2. 매출액 (도넛/파이)
+            StoreMapSection,            //    매장 별 매출 지도 (매출액과 캘린더 사이)
             DashboardCalendarControl,   // 3. 대시보드 기간 캘린더
             SalesTrendSection,          // 4. 최근 14일 매출 추이
             CategoryInventorySection,   // 5. 카테고리별 재고 현황
             KpiGrid,                    // 6. KPI 2x2
             ReturnReasonSection,        // 7. 반품 현황
             heatmapSection,             // 8. 활동 히트맵 (매트릭스)
-            StoreMapSection,            // 순서 목록에 없던 매장 별 매출 지도 — 맨 아래에 둔다
         };
 
         foreach (var view in order)
@@ -177,7 +177,9 @@ public partial class HomePage : ContentPage
                     // 폰: 홈은 화면 대부분이 Power BI WebView라, 손가락이 차트 위에 있으면 세로 스와이프를
                     // WKWebView 자체 스크롤/Power BI 터치 핸들러가 가져가서 페이지(ScrollView)가 안 움직인다.
                     // 폰에서는 차트를 보기 전용으로 두고 터치를 받지 않게 해서 스와이프가 항상 페이지 스크롤로 가게 한다.
-                    if (DeviceInfo.Idiom == DeviceIdiom.Phone)
+                    // 예외: 활동 히트맵(매트릭스)은 시간 컬럼이 많아 폰 폭에 다 안 들어가므로, 매트릭스 안에서
+                    // 가로로 밀어 볼 수 있게 터치를 살려둔다 (이 카드 위에서는 페이지 세로 스크롤이 안 될 수 있음).
+                    if (DeviceInfo.Idiom == DeviceIdiom.Phone && label != "ActivityHeatmap")
                     {
                         native.ScrollView.ScrollEnabled = false;
                         native.ScrollView.Bounces = false;

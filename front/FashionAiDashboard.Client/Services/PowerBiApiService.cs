@@ -140,6 +140,16 @@ public class PowerBiApiService
     // rangeStart/rangeEnd: 로드 직후('loaded' 이벤트) 자동으로 걸어 줄 초기 날짜 범위.
     //         이후 사용자가 캘린더에서 "적용"을 누르면 HomePage.xaml.cs가 EvaluateJavaScriptAsync로
     //         같은 window.applyDateFilter를 다시 호출한다 (재임베드 없이 setFilters만 다시 호출).
+    // 폰에서 Power BI 비주얼을 축소해 보여주는 배율 (BuildVisualEmbedHtml의 viewportScale 설명 참고).
+    private const string PhoneVisualScale = "0.7";
+
+    // 비주얼별 폰 배율 예외 — 매장 지도는 범례(매장 이름)가 길어서 0.7로도 "청량리 오프라인..."처럼
+    // 잘려서 더 넓은 캔버스(더 작은 배율)를 준다.
+    private static readonly Dictionary<string, string> PhoneVisualScaleOverrides = new()
+    {
+        [HomeReportVisuals.StoreMapChart] = "0.55",
+    };
+
     public static string BuildVisualEmbedHtml(
         PowerBiEmbedInfo info,
         string visualName,
@@ -152,6 +162,13 @@ public class PowerBiApiService
         var initialStartIso = (rangeStart ?? DateTime.Today.AddDays(-13)).ToString("yyyy-MM-dd");
         var initialEndIso = (rangeEnd ?? DateTime.Today).ToString("yyyy-MM-dd");
 
+        // 폰: 비주얼을 화면보다 넓게(1/scale 배) 배치한 뒤 scale 배로 축소해서 보여준다.
+        // 폰 폭(약 350pt)에 1:1로 그리면 Power BI가 범례/표 셀에 줄 공간이 모자라 "강동 오..."처럼
+        // 글자가 잘린다. 보기 전용 임베드(Read 권한)라 범례 위치 같은 서식은 런타임에 못 바꾸므로
+        // 캔버스를 키우는 방식으로 대응한다. MacCatalyst WKWebView는 viewport 메타를 무시하므로 영향 없음.
+        var viewportScale = DeviceInfo.Idiom != DeviceIdiom.Phone ? "1"
+            : PhoneVisualScaleOverrides.TryGetValue(visualName, out var overrideScale) ? overrideScale : PhoneVisualScale;
+
         // 카드/차트 모두 리포트에 적용해 둔 다크 테마(ReportThemeDark)의 배경/색을 그대로 사용한다.
         return $$"""
         <!DOCTYPE html>
@@ -160,7 +177,7 @@ public class PowerBiApiService
             <meta charset="utf-8" />
             <!-- iOS(아이폰) WKWebView는 viewport 메타가 없으면 980px 데스크톱 폭으로 배치한 뒤 축소해서
                  Power BI 비주얼이 아주 작게 보인다. MacCatalyst WKWebView는 이 태그를 무시하므로 영향 없음. -->
-            <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+            <meta name="viewport" content="width=device-width, initial-scale={{viewportScale}}, maximum-scale={{viewportScale}}, user-scalable=no" />
             <script src="https://cdn.jsdelivr.net/npm/powerbi-client@2.23.1/dist/powerbi.min.js"></script>
             <style>
                 html, body { margin:0; padding:0; width:100%; height:100%; background:#1B1B20; overflow:hidden; position:relative; }
