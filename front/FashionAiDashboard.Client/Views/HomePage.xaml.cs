@@ -203,12 +203,19 @@ public partial class HomePage : ContentPage
                     // WKWebView 자체 스크롤/Power BI 터치 핸들러가 가져가서 페이지(ScrollView)가 안 움직인다.
                     // 폰에서는 차트를 보기 전용으로 두고 터치를 받지 않게 해서 스와이프가 항상 페이지 스크롤로 가게 한다.
                     // 예외: 활동 히트맵(매트릭스)은 시간 컬럼이 많아 폰 폭에 다 안 들어가므로, 매트릭스 안에서
-                    // 가로로 밀어 볼 수 있게 터치를 살려둔다 (이 카드 위에서는 페이지 세로 스크롤이 안 될 수 있음).
-                    if (DeviceInfo.Idiom == DeviceIdiom.Phone && label != "ActivityHeatmap")
+                    // 가로로 밀어 볼 수 있게 터치를 살려둔다.
+                    if (DeviceInfo.Idiom == DeviceIdiom.Phone)
                     {
+                        // 모든 WebView 공통: WKWebView 자체 스크롤 뷰의 PanGestureRecognizer를 꺼서, WebView 위에서
+                        // 세로로 밀어도 이 제스처가 먼저 잡아 부모 ScrollView(페이지) 스크롤을 막지 않게 한다.
+                        // (Power BI 비주얼은 WebView 크기에 딱 맞게 그려져서 WebView 자체 스크롤은 원래 필요 없음.
+                        //  매트릭스 가로 스크롤은 Power BI가 iframe 안에서 JS로 처리하므로 이걸 꺼도 동작한다.)
                         native.ScrollView.ScrollEnabled = false;
                         native.ScrollView.Bounces = false;
-                        native.UserInteractionEnabled = false;
+                        native.ScrollView.PanGestureRecognizer.Enabled = false;
+
+                        if (label != "ActivityHeatmap")
+                            native.UserInteractionEnabled = false;
                     }
 #endif
                 }

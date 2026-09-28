@@ -47,7 +47,14 @@
 
 	<ItemGroup>
 		<!-- App Icon -->
-		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4"
+		          Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'ios'" />
+		<!-- iOS 홈 화면 아이콘: 브랜드 로고(핑크 소용돌이) + 앱 다크 테마 배경(#0a0a0c).
+		     배경 SVG 안의 fill 색이 그대로 쓰이고 Color 속성으로는 안 덮어써져서(빌드 결과 #512BD4 확인),
+		     iOS 전용 배경 SVG(Resources/AppIcon/iOS/appicon.svg, fill #0a0a0c)를 따로 둔다.
+		     파일명(appicon)은 Info.plist의 XSAppIconAssets(appicon.appiconset)와 맞아야 해서 같은 이름을 쓴다. -->
+		<MauiIcon Include="Resources\AppIcon\iOS\appicon.svg" ForegroundFile="Resources\Images\brand_logo.png" ForegroundScale="0.65" Color="#0a0a0c"
+		          Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'" />
 		<!-- Splash Screen -->
 		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#1A1A1A" BaseSize="200,200" />
 		<!-- Images -->
