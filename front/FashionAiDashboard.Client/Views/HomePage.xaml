@@ -160,7 +160,7 @@
                                 <Label Grid.Column="6" Text="토" FontSize="13" FontAttributes="Bold" TextColor="{DynamicResource TextMuted}" HorizontalOptions="Center" />
                             </Grid>
 
-                            <CollectionView ItemsSource="{Binding CalendarDays}" HeightRequest="{OnIdiom Default=860, Phone=366}">
+                            <CollectionView x:Name="TeamCalendarDaysView" ItemsSource="{Binding CalendarDays}" HeightRequest="{OnIdiom Default=860, Phone=366}">
                                 <CollectionView.ItemsLayout>
                                     <GridItemsLayout Orientation="Vertical" Span="7" HorizontalItemSpacing="{OnIdiom Default=5, Phone=3}" VerticalItemSpacing="{OnIdiom Default=5, Phone=3}" />
                                 </CollectionView.ItemsLayout>

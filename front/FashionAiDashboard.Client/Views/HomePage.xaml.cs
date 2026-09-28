@@ -30,6 +30,11 @@ public partial class HomePage : ContentPage
         {
             ArrangePhoneSections();
 
+            // 팀 일정 달력(CollectionView)은 iOS에서 그 자체가 스크롤 뷰(UICollectionView)라, 폰 첫 화면
+            // 대부분을 차지하는 이 달력 위에서 세로로 밀면 달력이 바운스만 하고 페이지는 안 내려간다.
+            // 높이가 고정(366)이라 내부 스크롤이 필요 없으므로 폰에서는 꺼서 스와이프가 페이지로 가게 한다.
+            TeamCalendarDaysView.Loaded += (_, _) => DisableNativeScrolling(TeamCalendarDaysView);
+
             foreach (var wv in new[] { StoreMapWebView, KpiReturnRateWebView, KpiInventoryTurnWebView, KpiAvgOrderWebView,
                                        KpiSalesWebView, ReturnReasonWebView, SalesPieWebView, SalesTrendWebView, CategoryInventoryWebView })
                 wv.InputTransparent = true;
@@ -85,6 +90,24 @@ public partial class HomePage : ContentPage
         MainStack.Children.Clear();
         foreach (var view in order)
             MainStack.Children.Add(view);
+    }
+
+    private static void DisableNativeScrolling(VisualElement view)
+    {
+#if IOS
+        static void Walk(UIKit.UIView v)
+        {
+            if (v is UIKit.UIScrollView sv)
+            {
+                sv.ScrollEnabled = false;
+                sv.Bounces = false;
+            }
+            foreach (var child in v.Subviews)
+                Walk(child);
+        }
+        if (view.Handler?.PlatformView is UIKit.UIView root)
+            Walk(root);
+#endif
     }
 
     // table/column을 생략하면 각 비주얼이 임베드될 때 정해둔 기본 기준(orders/order_date, 반품
@@ -158,6 +181,8 @@ public partial class HomePage : ContentPage
             {
                 Source = new UrlWebViewSource { Url = localUrl },
                 BackgroundColor = GetResource("Surface", Colors.Black),
+                // 폰: 히트맵 외 차트는 터치를 받지 않게(페이지 스크롤 우선) — 아래 HandlerChanged의 네이티브 처리와 같은 목적
+                InputTransparent = DeviceInfo.Idiom == DeviceIdiom.Phone && label != "ActivityHeatmap",
                 HeightRequest = heightRequest,
                 Margin = new Thickness(margin)
             };
