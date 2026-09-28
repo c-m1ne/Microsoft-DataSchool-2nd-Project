@@ -95,54 +95,136 @@
                 <!-- 게시판 -->
                 <Grid IsVisible="{Binding IsBoardView}" RowDefinitions="Auto,Auto,*">
 
-                    <!-- 탭 (Teams 채널 스타일, '게시물'만 활성) + 새 게시물 버튼 -->
+                    <!-- 탭 ('게시물' / '승인 대기' 전환 가능, '공지사항'은 아직 내용 없어 비활성 유지) + 새 게시물 버튼 -->
                     <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,Auto,*,Auto" Padding="{OnIdiom Default='24,18,24,10', Phone='16,14,16,10'}" ColumnSpacing="{OnIdiom Default=28, Phone=14}">
                         <VerticalStackLayout Grid.Column="0" Spacing="8">
-                            <Label Text="게시물" FontSize="15" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
-                            <BoxView HeightRequest="2.5" BackgroundColor="{DynamicResource Accent}" />
+                            <VerticalStackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SelectPostsTabCommand}" />
+                            </VerticalStackLayout.GestureRecognizers>
+                            <Label Text="게시물" FontSize="15" VerticalOptions="Start">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsPostsTabSelected}" Value="True">
+                                        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+                                        <Setter Property="FontAttributes" Value="Bold" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsPostsTabSelected}" Value="False">
+                                        <Setter Property="TextColor" Value="{DynamicResource TextMuted}" />
+                                        <Setter Property="FontAttributes" Value="None" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <BoxView HeightRequest="2.5" BackgroundColor="{DynamicResource Accent}" IsVisible="{Binding IsPostsTabSelected}" />
                         </VerticalStackLayout>
                         <Label Grid.Column="1" Text="공지사항" FontSize="15" TextColor="{DynamicResource TextMuted}" VerticalOptions="Start" Margin="0,0,0,8" />
-                        <Label Grid.Column="2" Text="파일" FontSize="15" TextColor="{DynamicResource TextMuted}" VerticalOptions="Start" Margin="0,0,0,8" />
+                        <VerticalStackLayout Grid.Column="2" Spacing="8">
+                            <VerticalStackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SelectPendingApprovalTabCommand}" />
+                            </VerticalStackLayout.GestureRecognizers>
+                            <!-- '파일' 탭 자리를 대체 — Teams로 나간 위험재고 재발주 승인 요청을 앱 안에서
+                                 바로 훑어볼 수 있게 한다 (2026-09-28). 승인/반려 자체는 Teams 카드에서만
+                                 처리(CollabHubViewModel 주석 참고) — 여기선 조회 + Teams 바로가기만. -->
+                            <Label Text="{Binding PendingApprovalCount, StringFormat='승인 대기 ({0})'}" FontSize="15" VerticalOptions="Start">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsPendingApprovalTabSelected}" Value="True">
+                                        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+                                        <Setter Property="FontAttributes" Value="Bold" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsPendingApprovalTabSelected}" Value="False">
+                                        <Setter Property="TextColor" Value="{DynamicResource TextMuted}" />
+                                        <Setter Property="FontAttributes" Value="None" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                            <BoxView HeightRequest="2.5" BackgroundColor="{DynamicResource Accent}" IsVisible="{Binding IsPendingApprovalTabSelected}" />
+                        </VerticalStackLayout>
                         <Button Grid.Column="4" Text="{OnIdiom Default='+ 새 게시물 작성', Phone='+ 새 글'}" Command="{Binding OpenComposerCommand}"
+                                IsVisible="{Binding IsPostsTabSelected}"
                                 Style="{StaticResource PrimaryButtonStyle}" FontSize="13" Padding="{OnIdiom Default='16,9', Phone='12,8'}" VerticalOptions="Center" />
                     </Grid>
                     <BoxView Grid.Row="1" HeightRequest="1" BackgroundColor="{DynamicResource BorderSubtle}" Margin="{OnIdiom Default='24,0,24,0', Phone='16,0'}" />
 
-                    <ScrollView Grid.Row="2" Padding="{OnIdiom Default='24,16', Phone='16,12'}">
-                        <VerticalStackLayout Spacing="14">
-                            <CollectionView ItemsSource="{Binding BoardPosts}">
-                                <CollectionView.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,4">
-                                            <VerticalStackLayout Spacing="8">
-                                                <Grid ColumnDefinitions="36,*,Auto,Auto" ColumnSpacing="10">
-                                                    <Border Grid.Column="0" WidthRequest="36" HeightRequest="36" StrokeThickness="0"
-                                                            StrokeShape="Ellipse" BackgroundColor="{Binding Author.AvatarColorHex, Converter={StaticResource HexToColor}}">
-                                                        <Label Text="{Binding Author.Initial}" TextColor="White" FontAttributes="Bold"
-                                                               FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" />
-                                                    </Border>
-                                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
-                                                        <Label Text="{Binding Author.Name}" FontSize="14" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
-                                                        <Label Text="{Binding Author.Title}" FontSize="11" TextColor="{DynamicResource TextMuted}" />
-                                                    </VerticalStackLayout>
-                                                    <Label Grid.Column="2" Text="{Binding TimeText}" FontSize="11" TextColor="{DynamicResource TextMuted}" VerticalOptions="Start" />
-                                                    <Button Grid.Column="3" Text="삭제" FontSize="11" Padding="8,4" BackgroundColor="Transparent"
-                                                            TextColor="{DynamicResource StatusRejected}" VerticalOptions="Start"
-                                                            IsVisible="{Binding CanDelete}"
-                                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeletePostCommand}"
-                                                            CommandParameter="{Binding .}" />
-                                                </Grid>
-                                                <Label Text="{Binding Title}" FontSize="15" FontAttributes="Bold"
-                                                       TextColor="{DynamicResource TextPrimary}" IsVisible="{Binding HasTitle}" />
-                                                <Label Text="{Binding Content}" FontSize="14" TextColor="{DynamicResource TextPrimary}"
-                                                       FontAttributes="{Binding FontAttributes}" TextDecorations="{Binding TextDecorations}" />
-                                            </VerticalStackLayout>
-                                        </Border>
-                                    </DataTemplate>
-                                </CollectionView.ItemTemplate>
-                            </CollectionView>
-                        </VerticalStackLayout>
-                    </ScrollView>
+                    <Grid Grid.Row="2">
+                        <!-- 게시물 탭 -->
+                        <ScrollView Padding="{OnIdiom Default='24,16', Phone='16,12'}" IsVisible="{Binding IsPostsTabSelected}">
+                            <VerticalStackLayout Spacing="14">
+                                <CollectionView ItemsSource="{Binding BoardPosts}">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,4">
+                                                <VerticalStackLayout Spacing="8">
+                                                    <Grid ColumnDefinitions="36,*,Auto,Auto" ColumnSpacing="10">
+                                                        <Border Grid.Column="0" WidthRequest="36" HeightRequest="36" StrokeThickness="0"
+                                                                StrokeShape="Ellipse" BackgroundColor="{Binding Author.AvatarColorHex, Converter={StaticResource HexToColor}}">
+                                                            <Label Text="{Binding Author.Initial}" TextColor="White" FontAttributes="Bold"
+                                                                   FontSize="13" HorizontalOptions="Center" VerticalOptions="Center" />
+                                                        </Border>
+                                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                                                            <Label Text="{Binding Author.Name}" FontSize="14" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                                                            <Label Text="{Binding Author.Title}" FontSize="11" TextColor="{DynamicResource TextMuted}" />
+                                                        </VerticalStackLayout>
+                                                        <Label Grid.Column="2" Text="{Binding TimeText}" FontSize="11" TextColor="{DynamicResource TextMuted}" VerticalOptions="Start" />
+                                                        <Button Grid.Column="3" Text="삭제" FontSize="11" Padding="8,4" BackgroundColor="Transparent"
+                                                                TextColor="{DynamicResource StatusRejected}" VerticalOptions="Start"
+                                                                IsVisible="{Binding CanDelete}"
+                                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeletePostCommand}"
+                                                                CommandParameter="{Binding .}" />
+                                                    </Grid>
+                                                    <Label Text="{Binding Title}" FontSize="15" FontAttributes="Bold"
+                                                           TextColor="{DynamicResource TextPrimary}" IsVisible="{Binding HasTitle}" />
+                                                    <Label Text="{Binding Content}" FontSize="14" TextColor="{DynamicResource TextPrimary}"
+                                                           FontAttributes="{Binding FontAttributes}" TextDecorations="{Binding TextDecorations}" />
+                                                </VerticalStackLayout>
+                                            </Border>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </VerticalStackLayout>
+                        </ScrollView>
+
+                        <!-- 승인 대기 탭 ('파일' 자리 대체, 2026-09-28) — 위험재고 재발주 승인 대기 목록.
+                             승인/반려는 Teams 카드에서만 처리하므로 여기선 조회 전용이고, 카드를 탭하면
+                             Teams로 이동한다(OpenTeamsCommand, 우측 패널 버튼과 동일 동작). -->
+                        <ScrollView Padding="{OnIdiom Default='24,16', Phone='16,12'}" IsVisible="{Binding IsPendingApprovalTabSelected}">
+                            <VerticalStackLayout Spacing="14">
+                                <Label Text="승인/반려는 Teams 카드에서 처리됩니다. 아래 항목을 탭하면 Teams로 이동합니다."
+                                       FontSize="12" TextColor="{DynamicResource TextMuted}" Margin="0,0,0,4" />
+                                <CollectionView ItemsSource="{Binding PendingApprovals}">
+                                    <CollectionView.EmptyView>
+                                        <Label Text="대기 중인 승인 요청이 없습니다." FontSize="13" TextColor="{DynamicResource TextMuted}" Padding="4,20" />
+                                    </CollectionView.EmptyView>
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,4">
+                                                <Border.GestureRecognizers>
+                                                    <TapGestureRecognizer
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenTeamsCommand}" />
+                                                </Border.GestureRecognizers>
+                                                <VerticalStackLayout Spacing="8">
+                                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                                        <Label Grid.Column="0" Text="{Binding SkuCode}" FontSize="14" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                                                        <Label Grid.Column="1" Text="{Binding CreatedAt, StringFormat='{0:MM/dd HH:mm}'}" FontSize="11" TextColor="{DynamicResource TextMuted}" VerticalOptions="Start" />
+                                                    </Grid>
+                                                    <Label FontSize="12.5" TextColor="{DynamicResource TextMuted}">
+                                                        <Label.FormattedText>
+                                                            <FormattedString>
+                                                                <Span Text="예상수요 " />
+                                                                <Span Text="{Binding PredictedDemand}" />
+                                                                <Span Text="  ·  추천수량 " />
+                                                                <Span Text="{Binding RecommendedQty}" />
+                                                                <Span Text="  ·  위험도 " />
+                                                                <Span Text="{Binding RiskScore}" />
+                                                            </FormattedString>
+                                                        </Label.FormattedText>
+                                                    </Label>
+                                                    <Label Text="Teams에서 승인/반려 →" FontSize="11" TextColor="{DynamicResource Accent}" />
+                                                </VerticalStackLayout>
+                                            </Border>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </VerticalStackLayout>
+                        </ScrollView>
+                    </Grid>
 
                 </Grid>
 

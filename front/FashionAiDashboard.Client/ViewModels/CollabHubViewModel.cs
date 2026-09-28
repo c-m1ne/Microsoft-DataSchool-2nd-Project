@@ -12,6 +12,24 @@ public partial class CollabHubViewModel : ObservableObject
     public ObservableCollection<StaffMember> FilteredStaffList { get; } = new();
     public ObservableCollection<BoardPost> BoardPosts { get; } = new();
 
+    // ===== 협업 허브 가운데 패널 탭 ('게시물' / '승인 대기') =====
+    // '파일' 자리를 대체 — 대기 중인 위험재고 재발주 승인 요청을 Teams로 나가지 않고도
+    // 앱 안에서 바로 훑어볼 수 있게 한다 (2026-09-28, 상단 내비 배지와 별개).
+    public ObservableCollection<DataverseReorderRecommendation> PendingApprovals { get; } = new();
+
+    [ObservableProperty] private CollabHubBoardTab selectedBoardTab = CollabHubBoardTab.Posts;
+    public bool IsPostsTabSelected => SelectedBoardTab == CollabHubBoardTab.Posts;
+    public bool IsPendingApprovalTabSelected => SelectedBoardTab == CollabHubBoardTab.PendingApproval;
+
+    partial void OnSelectedBoardTabChanged(CollabHubBoardTab value)
+    {
+        OnPropertyChanged(nameof(IsPostsTabSelected));
+        OnPropertyChanged(nameof(IsPendingApprovalTabSelected));
+    }
+
+    [RelayCommand] private void SelectPostsTab() => SelectedBoardTab = CollabHubBoardTab.Posts;
+    [RelayCommand] private void SelectPendingApprovalTab() => SelectedBoardTab = CollabHubBoardTab.PendingApproval;
+
     public StaffMember CurrentUser { get; }
 
     [ObservableProperty] private StaffMember? selectedStaff;
@@ -131,8 +149,23 @@ public partial class CollabHubViewModel : ObservableObject
     private async Task LoadPendingApprovalCountAsync()
     {
         var all = await _reorderService.GetReorderRecommendationsAsync();
-        PendingApprovalCount = all.Count(r => r.Status == RecommendationStatus.Pending);
+        ApplyPendingApprovals(all);
         _pendingCountInitialized = true;
+    }
+
+    // Pending 건수 갱신 + '승인 대기' 탭 목록(PendingApprovals) 갱신을 한 곳에서 처리.
+    // 최신순(CreatedAt desc)으로 정렬 — 방금 도착한 Teams 카드가 맨 위에 오도록.
+    private void ApplyPendingApprovals(List<DataverseReorderRecommendation> all)
+    {
+        var pending = all.Where(r => r.Status == RecommendationStatus.Pending)
+                          .OrderByDescending(r => r.CreatedAt)
+                          .ToList();
+
+        PendingApprovals.Clear();
+        foreach (var r in pending)
+            PendingApprovals.Add(r);
+
+        PendingApprovalCount = pending.Count;
     }
 
     // 협업 허브 화면에 머무는 동안에만 폴링한다 — 페이지가 사라지면 CollabHubPage.xaml.cs의
@@ -146,7 +179,13 @@ public partial class CollabHubViewModel : ObservableObject
 
         _pendingPollTimer = dispatcher.CreateTimer();
         _pendingPollTimer.Interval = TimeSpan.FromSeconds(20);
-        _pendingPollTimer.Tick += async (_, _) => await PollPendingApprovalsAsync();
+        _pendingPollTimer.Tick += async (_, _) =>
+        {
+            // async void Tick — 서비스가 네트워크 예외만 잡으므로(JSON 파싱 오류 등은 그대로 올라옴)
+            // 여기서 막지 않으면 앱이 종료된다. 실패하면 다음 틱에 재시도.
+            try { await PollPendingApprovalsAsync(); }
+            catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[CollabHub] 승인 대기 폴링 실패: {ex.Message}"); }
+        };
         _pendingPollTimer.Start();
     }
 
@@ -168,7 +207,7 @@ public partial class CollabHubViewModel : ObservableObject
             IsNewOrderPopupVisible = true;
         }
 
-        PendingApprovalCount = newCount;
+        ApplyPendingApprovals(all);
         _pendingCountInitialized = true;
     }
 
@@ -187,20 +226,27 @@ public partial class CollabHubViewModel : ObservableObject
     [RelayCommand]
     private async Task OpenTeams()
     {
+        // Launcher.OpenAsync는 iOS/MacCatalyst에서 Teams 앱이 없으면 예외 대신 false를 반환한다
+        // — 예외만 잡으면 브라우저 폴백이 안 타서(시뮬레이터 등) 탭해도 아무 반응이 없었다.
+        bool opened;
         try
         {
-            await Launcher.Default.OpenAsync(new Uri("msteams://"));
+            opened = await Launcher.Default.OpenAsync(new Uri("msteams://"));
         }
         catch
         {
-            try
-            {
-                await Launcher.Default.OpenAsync(new Uri("https://teams.microsoft.com/"));
-            }
-            catch
-            {
-                // 열 수 있는 Teams 앱/브라우저가 없으면 조용히 무시 — 버튼은 그대로 남아있어 재시도 가능.
-            }
+            opened = false;
+        }
+
+        if (opened) return;
+
+        try
+        {
+            await Launcher.Default.OpenAsync(new Uri("https://teams.microsoft.com/"));
+        }
+        catch
+        {
+            // 열 수 있는 Teams 앱/브라우저가 없으면 조용히 무시 — 버튼은 그대로 남아있어 재시도 가능.
         }
     }
 

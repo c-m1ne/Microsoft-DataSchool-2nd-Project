@@ -6,6 +6,10 @@ public partial class AppShell : Shell
     {
         InitializeComponent();
 
+        // 협업 허브 탭 배지(위험재고 재발주 승인 Teams 카드 대기 건수)용 앱 전역 폴링 시작 —
+        // 로그인 성공 후 AppShell이 만들어질 때 1회만 시작되고, 화면 전환과 무관하게 계속 돈다.
+        Services.PendingApprovalNotificationService.Start();
+
         // 폰(아이폰)에서는 상단 폴더탭(TopNavBar)이 세로 화면에 안 들어가므로, 같은 5개 라우트를
         // 네이티브 하단 탭바(TabBar)로 다시 등록한다. 라우트 이름(home, collabhub...)은 그대로라
         // GoToAsync("//home") 등 기존 네비게이션 코드도 그대로 동작한다.

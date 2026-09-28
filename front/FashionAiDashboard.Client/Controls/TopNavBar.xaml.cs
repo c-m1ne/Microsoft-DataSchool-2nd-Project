@@ -84,6 +84,29 @@ public partial class TopNavBar : ContentView
         // 설정 팝업에서 테마를 바꾸면 리소스 사전은 즉시 갱신되지만,
         // 선택된 탭의 강조색은 코드비하인드에서 계산해 둔 값이라 직접 다시 계산해 줘야 함
         ThemeService.ThemeChanged += OnThemeChanged;
+
+        // 협업 허브 탭 배지 — 이 TopNavBar 인스턴스가 살아있는 동안(현재 페이지가 보이는 동안)
+        // 전역 폴링 서비스의 최신 값을 즉시 반영하고, 값이 바뀔 때마다 갱신한다. 페이지가
+        // 사라지면(Unloaded) 반드시 구독을 해제해야 한다 — static 이벤트라 안 끊으면 예전
+        // 페이지의 TopNavBar 인스턴스가 계속 메모리에 남아있게 된다.
+        // Shell 탭 페이지는 다른 탭으로 가면 Unloaded, 돌아오면 다시 Loaded된다 — 생성자에서 한 번만
+        // 구독하면 한 번 떠났다 돌아온 뒤로는 배지가 더 이상 갱신되지 않으므로 Loaded/Unloaded에 맞춰 짝을 맞춘다.
+        Loaded += (_, _) =>
+        {
+            UpdateCollabBadge(PendingApprovalNotificationService.PendingCount);
+            PendingApprovalNotificationService.PendingCountChanged -= OnPendingApprovalCountChanged;
+            PendingApprovalNotificationService.PendingCountChanged += OnPendingApprovalCountChanged;
+        };
+        Unloaded += (_, _) => PendingApprovalNotificationService.PendingCountChanged -= OnPendingApprovalCountChanged;
+    }
+
+    private void OnPendingApprovalCountChanged(int count) =>
+        MainThread.BeginInvokeOnMainThread(() => UpdateCollabBadge(count));
+
+    private void UpdateCollabBadge(int count)
+    {
+        NavCollabBadge.IsVisible = count > 0;
+        NavCollabBadgeLabel.Text = count > 99 ? "99+" : count.ToString();
     }
 
     // 각 페이지가 자신의 라우트 이름으로 현재 탭을 활성 표시하도록 호출한다.

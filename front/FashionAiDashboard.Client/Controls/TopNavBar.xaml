@@ -44,8 +44,21 @@
                     <shapes:Polygon Points="26,0 150,0 124,68 0,68" />
                 </Border.StrokeShape>
                 <Grid ColumnDefinitions="18,*" ColumnSpacing="9" VerticalOptions="Center">
-                    <Image Grid.Column="0" x:Name="NavCollabIcon" Source="nav_collab.png" WidthRequest="17" HeightRequest="17"
-                           Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <!-- 아이콘 + 배지(위험재고 재발주 승인 Teams 카드 대기 건수, PendingApprovalNotificationService) -->
+                    <Grid Grid.Column="0" WidthRequest="18" HeightRequest="18">
+                        <Image x:Name="NavCollabIcon" Source="nav_collab.png" WidthRequest="17" HeightRequest="17"
+                               Aspect="AspectFit" HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Border x:Name="NavCollabBadge" IsVisible="False"
+                                HorizontalOptions="End" VerticalOptions="Start"
+                                Margin="0,-7,-9,0" Padding="4,0"
+                                MinimumWidthRequest="16" HeightRequest="16"
+                                StrokeThickness="1.5" Stroke="{DynamicResource SidebarBg}"
+                                BackgroundColor="#DC2626" StrokeShape="RoundRectangle 8"
+                                InputTransparent="True">
+                            <Label x:Name="NavCollabBadgeLabel" Text="1" TextColor="White" FontSize="10" FontAttributes="Bold"
+                                   HorizontalOptions="Center" VerticalOptions="Center" LineBreakMode="NoWrap" />
+                        </Border>
+                    </Grid>
                     <Label Grid.Column="1" x:Name="NavCollabLabel" Text="협업 허브" TextColor="{DynamicResource TextMuted}" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" />
                 </Grid>
             </Border>
