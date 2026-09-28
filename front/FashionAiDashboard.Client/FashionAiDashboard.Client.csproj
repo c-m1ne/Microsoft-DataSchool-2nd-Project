@@ -36,6 +36,13 @@
 		<!-- iOS는 일단 Apple Silicon Mac의 시뮬레이터 테스트용으로 arm64 시뮬레이터 RID로 고정.
 		     (실기기 배포 시에는 -r ios-arm64 로 덮어쓰면 됨) -->
 		<RuntimeIdentifier Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">iossimulator-arm64</RuntimeIdentifier>
+		<!-- iOS 서명: MSAL 토큰 캐시가 키체인 그룹 entitlement(팀ID.com.microsoft.adalcache)를 요구한다.
+		     - 시뮬레이터: 프로비저닝 프로파일 없이 애드혹("-") 서명 + 팀 ID를 직접 적은 Entitlements.Simulator.plist
+		     - 실기기(-r ios-arm64): Apple Development 인증서(무료 Personal Team) + Entitlements.plist
+		       ($(AppIdentifierPrefix)는 프로비저닝 프로파일에서 채워짐 — 기기 등록 후 Xcode가 프로파일 생성) -->
+		<CodesignKey Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">-</CodesignKey>
+		<CodesignEntitlements Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">Platforms/iOS/Entitlements.Simulator.plist</CodesignEntitlements>
+		<CodesignKey Condition="'$(RuntimeIdentifier)' == 'ios-arm64'">Apple Development: proc0122@naver.com (66Q37BT9QW)</CodesignKey>
 	</PropertyGroup>
 
 	<ItemGroup>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- 시뮬레이터 전용 entitlements.
+     시뮬레이터 빌드는 프로비저닝 프로파일 없이 애드혹("-") 서명이라 $(AppIdentifierPrefix)가 빈 문자열로
+     치환된다. 그러면 MSAL이 팀 ID를 "com"으로 잘못 계산해서 'com.com.microsoft.adalcache' 그룹을 찾다가
+     missing_entitlements로 실패한다. 그래서 여기만 팀 ID(Personal Team CQ9T9SJT45)를 직접 적는다.
+     실기기 빌드는 Entitlements.plist($(AppIdentifierPrefix) + 프로비저닝 프로파일)를 쓴다. -->
+<dict>
+    <key>keychain-access-groups</key>
+    <array>
+        <string>CQ9T9SJT45.com.microsoft.adalcache</string>
+    </array>
+</dict>
+</plist>
