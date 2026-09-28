@@ -24,10 +24,14 @@ public static class MsalClientProvider
             .WithAuthority(AzureCloudInstance.AzurePublic, AuthConfig.TenantId)
             .WithRedirectUri(GetRedirectUri());
 
+        // iOS도 MacCatalyst와 마찬가지로, 로컬 시뮬레이터 개발 중에는 커스텀 키체인 그룹을
+        // 지정하지 않는다 — keychain-access-groups entitlement는 팀 ID(AppIdentifierPrefix)로
+        // 서명해야 유효한데, 지금은 서명 없이 시뮬레이터에서 돌리므로 MSAL 기본 키체인 항목을 쓴다.
+        // TODO: 실기기/배포용 프로비저닝 프로파일이 준비되면 Platforms/iOS/Entitlements.plist에
+        //       keychain-access-groups($(AppIdentifierPrefix)com.microsoft.adalcache)를 추가하고
+        //       아래 호출을 다시 켤 것.
 #if IOS
-        // iOS 키체인 공유 그룹 — Entitlements.plist의 keychain-access-groups 값과
-        // 정확히 일치해야 한다. (iOS 타깃 추가 시 해당 entitlement도 함께 설정할 것)
-        builder.WithIosKeychainSecurityGroup("com.microsoft.adalcache");
+        // builder.WithIosKeychainSecurityGroup("com.microsoft.adalcache");
 #endif
         // MacCatalyst: keychain-access-groups는 배포용 프로비저닝 프로파일이 있어야
         // 유효하므로, 로컬 개발 중에는 Entitlements.plist에서 비활성화해두고 여기서도
