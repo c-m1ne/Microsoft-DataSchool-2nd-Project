@@ -144,17 +144,23 @@ public partial class HomePage : ContentPage
         // 여기서 새 WebView로 완전히 교체되기 전까지만 잠깐 보이는 플레이스홀더용이라, XAML
         // 쪽 숫자만 고쳐서는 실제 렌더링 크기가 바뀌지 않는다 — 크기를 조정하려면 반드시
         // 이 아래 Replace(...) 호출들의 숫자를 고쳐야 한다.
-        Replace(KpiReturnRateContainer, vm.KpiReturnRateHtml, "KpiReturnRate", 160, 21);
-        Replace(KpiInventoryTurnContainer, vm.KpiInventoryTurnHtml, "KpiInventoryTurn", 160, 21);
-        Replace(KpiAvgOrderContainer, vm.KpiAvgOrderHtml, "KpiAvgOrder", 160, 21);
-        Replace(KpiSalesContainer, vm.KpiSalesHtml, "KpiSales", 160, 21);
+        //
+        // 폰(아이폰 세로 단일 컬럼 레이아웃)은 두 번째 값(phone)을 쓴다 — HomePage.xaml의
+        // {OnIdiom ... Phone=...} 값과 항상 같이 맞출 것. MacCatalyst(Idiom=Tablet)는 첫 번째 값 그대로.
+        var isPhone = DeviceInfo.Idiom == DeviceIdiom.Phone;
+        double H(double desktop, double phone) => isPhone ? phone : desktop;
 
-        Replace(SalesTrendContainer, vm.SalesTrendHtml, "SalesTrendChart", 420, 5);
-        Replace(CategoryInventoryContainer, vm.CategoryInventoryHtml, "CategoryInventoryChart", 440, 5);
+        Replace(KpiReturnRateContainer, vm.KpiReturnRateHtml, "KpiReturnRate", 160, H(21, 14));
+        Replace(KpiInventoryTurnContainer, vm.KpiInventoryTurnHtml, "KpiInventoryTurn", 160, H(21, 14));
+        Replace(KpiAvgOrderContainer, vm.KpiAvgOrderHtml, "KpiAvgOrder", 160, H(21, 14));
+        Replace(KpiSalesContainer, vm.KpiSalesHtml, "KpiSales", 160, H(21, 14));
 
-        Replace(ReturnReasonContainer, vm.ReturnReasonHtml, "ReturnReasonChart", 340, 5);
-        Replace(SalesPieContainer, vm.SalesPieHtml, "SalesPieChart", 340, 5);
-        Replace(StoreMapContainer, vm.StoreMapHtml, "StoreMapChart", 420, 5);
-        Replace(ActivityHeatmapContainer, vm.ActivityHeatmapHtml, "ActivityHeatmap", 420, 5);
+        Replace(SalesTrendContainer, vm.SalesTrendHtml, "SalesTrendChart", H(420, 300), 5);
+        Replace(CategoryInventoryContainer, vm.CategoryInventoryHtml, "CategoryInventoryChart", H(440, 360), 5);
+
+        Replace(ReturnReasonContainer, vm.ReturnReasonHtml, "ReturnReasonChart", H(340, 320), 5);
+        Replace(SalesPieContainer, vm.SalesPieHtml, "SalesPieChart", H(340, 320), 5);
+        Replace(StoreMapContainer, vm.StoreMapHtml, "StoreMapChart", H(420, 360), 5);
+        Replace(ActivityHeatmapContainer, vm.ActivityHeatmapHtml, "ActivityHeatmap", H(420, 300), 5);
     }
 }

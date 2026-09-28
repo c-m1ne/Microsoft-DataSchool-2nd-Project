@@ -41,6 +41,13 @@ public static class ThemeService
         var app = Application.Current;
         if (app is null) return;
 
+#if IOS
+        // 아이폰: 시스템이 라이트 모드면 Entry/Picker/탭바 같은 네이티브 컨트롤이 흰 배경으로 그려져
+        // 다크 대시보드와 안 맞는다. 앱 테마에 맞춰 네이티브 외형(UserInterfaceStyle)도 같이 고정한다.
+        // (MacCatalyst는 기존 동작 유지를 위해 건드리지 않음)
+        app.UserAppTheme = theme == Light ? AppTheme.Light : AppTheme.Dark;
+#endif
+
         var merged = app.Resources.MergedDictionaries;
 
         if (_lightOverlay is not null && merged.Contains(_lightOverlay))

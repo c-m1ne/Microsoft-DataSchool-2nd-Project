@@ -79,6 +79,8 @@ public partial class TopNavBar : ContentView
         LogButton.GestureRecognizers.Add(logTap);
         ToolTipProperties.SetText(LogButton, "이 화면이 호출한 API 로그 보기");
 
+        WirePhoneHeader();
+
         // 설정 팝업에서 테마를 바꾸면 리소스 사전은 즉시 갱신되지만,
         // 선택된 탭의 강조색은 코드비하인드에서 계산해 둔 값이라 직접 다시 계산해 줘야 함
         ThemeService.ThemeChanged += OnThemeChanged;
@@ -94,6 +96,34 @@ public partial class TopNavBar : ContentView
             SetSelected(match.Key);
     }
 
+    // 폰 전용 컴팩트 헤더(PhoneHeader) 버튼 연결 — 동작은 데스크톱 바의 로그조회/설정/로그아웃과 동일.
+    // 폰에서는 로그아웃 버튼을 따로 두지 않고, 프로필 원(이니셜)을 탭하면 액션시트로 확인받는다.
+    private void WirePhoneHeader()
+    {
+        var logTap = new TapGestureRecognizer();
+        logTap.Tapped += async (s, e) =>
+        {
+            var label = RouteScreenLabels.TryGetValue(_activeRoute, out var l) ? l : null;
+            await Shell.Current!.Navigation.PushModalAsync(new ApiLogPopupPage(label));
+        };
+        PhoneLogButton.GestureRecognizers.Add(logTap);
+
+        var settingsTap = new TapGestureRecognizer();
+        settingsTap.Tapped += async (s, e) => await Shell.Current!.Navigation.PushModalAsync(new SettingsPage());
+        PhoneSettingsButton.GestureRecognizers.Add(settingsTap);
+
+        var profileTap = new TapGestureRecognizer();
+        profileTap.Tapped += async (s, e) =>
+        {
+            var user = CurrentUserService.Current;
+            var title = user is null ? "계정" : $"{ProfileIdLabel.Text} · {user.Title}";
+            var choice = await Shell.Current!.DisplayActionSheet(title, "취소", "로그아웃");
+            if (choice == "로그아웃")
+                OnLogoutTapped(s, e);
+        };
+        PhoneProfileButton.GestureRecognizers.Add(profileTap);
+    }
+
     private void OnThemeChanged()
     {
         if (_selectedBorder is null) return;
@@ -107,6 +137,7 @@ public partial class TopNavBar : ContentView
 
         ProfileIdLabel.Text = string.IsNullOrWhiteSpace(user.DisplayName) ? user.Username : user.DisplayName;
         ProfileTitleLabel.Text = user.Title;
+        PhoneProfileInitialLabel.Text = string.IsNullOrWhiteSpace(user.Initial) ? "?" : user.Initial;
         ToolTipProperties.SetText(LogoutButton, $"{ProfileIdLabel.Text} · {user.Title} (로그아웃)");
     }
 

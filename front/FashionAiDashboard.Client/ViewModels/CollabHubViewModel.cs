@@ -23,11 +23,15 @@ public partial class CollabHubViewModel : ObservableObject
     [ObservableProperty] private string staffSearchText = "";
 
     // ===== 좌/우 패널 열고 닫기 =====
-    [ObservableProperty] private bool isLeftPanelOpen = true;
-    [ObservableProperty] private bool isRightPanelOpen = true;
+    // 폰(아이폰)에서는 좌/우 패널이 컬럼이 아니라 전체 화면 오버레이 드로어(CollabHubPage.xaml의
+    // OnIdiom Phone 값 참고)라 기본은 닫힌 상태로 시작하고, 컬럼 폭은 항상 0으로 둔다.
+    private static readonly bool IsPhone = DeviceInfo.Idiom == DeviceIdiom.Phone;
 
-    public GridLength LeftColumnWidth => IsLeftPanelOpen ? new GridLength(260) : new GridLength(0);
-    public GridLength RightColumnWidth => IsRightPanelOpen ? new GridLength(240) : new GridLength(0);
+    [ObservableProperty] private bool isLeftPanelOpen = !IsPhone;
+    [ObservableProperty] private bool isRightPanelOpen = !IsPhone;
+
+    public GridLength LeftColumnWidth => IsLeftPanelOpen && !IsPhone ? new GridLength(260) : new GridLength(0);
+    public GridLength RightColumnWidth => IsRightPanelOpen && !IsPhone ? new GridLength(240) : new GridLength(0);
 
     partial void OnIsLeftPanelOpenChanged(bool value) => OnPropertyChanged(nameof(LeftColumnWidth));
     partial void OnIsRightPanelOpenChanged(bool value) => OnPropertyChanged(nameof(RightColumnWidth));
@@ -363,6 +367,9 @@ public partial class CollabHubViewModel : ObservableObject
         NewMessageText = "";
         ChatErrorText = "";
         if (value is null) return;
+
+        // 폰: 드로어에서 대화 상대를 고르면 드로어를 닫아 바로 채팅 화면이 보이게 한다.
+        if (IsPhone) IsLeftPanelOpen = false;
 
         _ = LoadThreadAsync(value);
     }

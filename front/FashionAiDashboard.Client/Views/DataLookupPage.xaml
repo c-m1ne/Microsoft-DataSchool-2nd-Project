@@ -20,7 +20,7 @@
         <controls:TopNavBar Grid.Row="0" x:Name="TopNav" />
 
     <ScrollView Grid.Row="1">
-        <VerticalStackLayout Padding="24" Spacing="20">
+        <VerticalStackLayout Padding="{OnIdiom Default=24, Phone=16}" Spacing="{OnIdiom Default=20, Phone=16}">
 
             <VerticalStackLayout Spacing="2">
                 <Label Text="데이터 조회" Style="{StaticResource PageTitleStyle}" />
@@ -28,7 +28,7 @@
             </VerticalStackLayout>
 
             <!-- 좌: 숫자 질문 · 질문 칩 / 우: 정책 질문 · 채팅 -->
-            <Grid ColumnDefinitions="1.1*,0.9*" ColumnSpacing="20" RowDefinitions="Auto">
+            <Grid ColumnDefinitions="{OnIdiom Default='1.1*,0.9*', Phone='*'}" ColumnSpacing="20" RowDefinitions="{OnIdiom Default='Auto', Phone='Auto,Auto'}" RowSpacing="16">
 
                 <!-- ===== 좌측: 숫자 질문 · 질문 칩 패널 ===== -->
                 <Border Grid.Column="0" Style="{StaticResource ChartCardStyle}">
@@ -39,13 +39,13 @@
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate>
                                     <Border BackgroundColor="{DynamicResource Surface}" Stroke="{DynamicResource Accent}" StrokeThickness="1.5"
-                                            StrokeShape="RoundRectangle 20" Padding="16,10" Margin="0,0,10,10">
+                                            StrokeShape="RoundRectangle 20" Padding="{OnIdiom Default='16,10', Phone='12,8'}" Margin="{OnIdiom Default='0,0,10,10', Phone='0,0,8,8'}">
                                         <Border.GestureRecognizers>
                                             <TapGestureRecognizer
                                                 Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.AskQuestionCommand}"
                                                 CommandParameter="{Binding .}" />
                                         </Border.GestureRecognizers>
-                                        <Label Text="{Binding Title}" FontSize="14" TextColor="{DynamicResource Accent}" />
+                                        <Label Text="{Binding Title}" FontSize="{OnIdiom Default=14, Phone=13}" TextColor="{DynamicResource Accent}" />
                                     </Border>
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
@@ -54,7 +54,7 @@
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                             <Border Grid.Column="0" BackgroundColor="{DynamicResource Bg}" Stroke="{DynamicResource BorderDefault}"
                                     StrokeThickness="1" StrokeShape="RoundRectangle 14" Padding="12,4">
-                                <Entry Placeholder="숫자로 답할 수 있는 질문을 입력하세요 (예: 지난달 대비 매출 증감은?)"
+                                <Entry Placeholder="{OnIdiom Default='숫자로 답할 수 있는 질문을 입력하세요 (예: 지난달 대비 매출 증감은?)', Phone='숫자 질문 입력 (예: 지난달 대비 매출 증감은?)'}"
                                        Text="{Binding FreeTextQuestion}"
                                        TextColor="{DynamicResource TextPrimary}" PlaceholderColor="{DynamicResource TextMuted}"
                                        ReturnCommand="{Binding AskFreeTextQuestionCommand}" />
@@ -84,8 +84,8 @@
                 </Border>
 
                 <!-- ===== 우측: 정책 질문 · 채팅 패널 ===== -->
-                <Border Grid.Column="1" Style="{StaticResource ChartCardStyle}" Padding="0" HeightRequest="580">
-                    <Grid RowDefinitions="Auto,*,Auto" Padding="20" RowSpacing="12">
+                <Border Grid.Column="{OnIdiom Default=1, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" Style="{StaticResource ChartCardStyle}" Padding="0" HeightRequest="{OnIdiom Default=580, Phone=480}">
+                    <Grid RowDefinitions="Auto,*,Auto" Padding="{OnIdiom Default=20, Phone=16}" RowSpacing="12">
 
                         <Label Grid.Row="0" Text="정책 질문 · 채팅" Style="{StaticResource SectionTitleStyle}" />
 
@@ -140,12 +140,12 @@
 
             <!-- ===== 이용 가이드 안내 (버튼 → 가운데 팝업) ===== -->
             <Border Style="{StaticResource ChartCardStyle}">
-                <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                <Grid ColumnDefinitions="{OnIdiom Default='*,Auto', Phone='*'}" RowDefinitions="{OnIdiom Default='*', Phone='Auto,Auto'}" RowSpacing="12" VerticalOptions="Center">
                     <VerticalStackLayout Grid.Column="0" Spacing="2">
                         <Label Text="이용 가이드" Style="{StaticResource SectionTitleStyle}" />
                         <Label Text="숫자 질문 · 정책 질문을 어떻게 물어보면 좋은지 예시와 함께 확인하세요." Style="{StaticResource CaptionStyle}" />
                     </VerticalStackLayout>
-                    <Button Grid.Column="1" x:Name="GuideOpenButton" Text="정책문서 가이드 보기"
+                    <Button Grid.Column="{OnIdiom Default=1, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" x:Name="GuideOpenButton" Text="정책문서 가이드 보기"
                             Clicked="OnGuideOpenClicked" Style="{StaticResource SecondaryButtonStyle}" />
                 </Grid>
             </Border>
@@ -159,7 +159,7 @@
             <TapGestureRecognizer Tapped="OnGuideOverlayBackgroundTapped" />
         </Grid.GestureRecognizers>
 
-        <Border MaximumWidthRequest="880" MaximumHeightRequest="720" Padding="32" BackgroundColor="{DynamicResource Surface}"
+        <Border MaximumWidthRequest="880" MaximumHeightRequest="{OnIdiom Default=720, Phone=640}" Padding="{OnIdiom Default=32, Phone=20}" Margin="{OnIdiom Default=0, Phone=16}" BackgroundColor="{DynamicResource Surface}"
                 Stroke="{DynamicResource BorderSubtle}" StrokeThickness="1" StrokeShape="RoundRectangle 18"
                 HorizontalOptions="Center" VerticalOptions="Center">
             <Border.GestureRecognizers>
@@ -175,7 +175,7 @@
                 </Grid>
 
                 <!-- 아코디언: 섹션 헤더를 누르면 해당 섹션만 펼치고/접는다. -->
-                <ScrollView MaximumHeightRequest="560">
+                <ScrollView MaximumHeightRequest="{OnIdiom Default=560, Phone=500}">
                     <VerticalStackLayout Spacing="12">
 
                         <!-- 섹션 1: 숫자 질문 -->

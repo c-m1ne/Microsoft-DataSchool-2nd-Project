@@ -18,15 +18,16 @@
     <Grid RowDefinitions="Auto,*">
         <controls:TopNavBar Grid.Row="0" x:Name="TopNav" />
 
-        <Grid Grid.Row="1" RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="24" RowSpacing="16">
+        <Grid Grid.Row="1" RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="{OnIdiom Default=24, Phone=16}" RowSpacing="{OnIdiom Default=16, Phone=12}">
 
             <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
-                <Label Grid.Column="0" Text="승인이력 (Dataverse)" Style="{StaticResource PageTitleStyle}" />
+                <Label Grid.Column="0" Text="승인이력 (Dataverse)" Style="{StaticResource PageTitleStyle}" FontSize="{OnIdiom Default=26, Phone=22}" VerticalOptions="Center" />
                 <Button Grid.Column="1" Text="새로고침" Command="{Binding RefreshCommand}"
                         Style="{StaticResource SecondaryButtonStyle}" IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}" />
             </Grid>
 
-            <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
+            <Grid Grid.Row="1" ColumnDefinitions="{OnIdiom Default='*,*,*,*', Phone='*,*'}" RowDefinitions="{OnIdiom Default='*', Phone='Auto,Auto'}"
+                  ColumnSpacing="12" RowSpacing="12">
                 <Border Grid.Column="0" Style="{StaticResource ChartCardStyle}">
                     <VerticalStackLayout Spacing="4">
                         <Label Text="대기중 발주추천" Style="{StaticResource CaptionStyle}" />
@@ -39,13 +40,13 @@
                         <Label Text="{Binding TodayApprovedCount}" Style="{StaticResource StatValueStyle}" TextColor="{DynamicResource StatusApproved}" />
                     </VerticalStackLayout>
                 </Border>
-                <Border Grid.Column="2" Style="{StaticResource ChartCardStyle}">
+                <Border Grid.Column="{OnIdiom Default=2, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" Style="{StaticResource ChartCardStyle}">
                     <VerticalStackLayout Spacing="4">
                         <Label Text="반려율" Style="{StaticResource CaptionStyle}" />
                         <Label Text="{Binding RejectionRateText}" Style="{StaticResource StatValueStyle}" TextColor="{DynamicResource StatusRejected}" />
                     </VerticalStackLayout>
                 </Border>
-                <Border Grid.Column="3" Style="{StaticResource ChartCardStyle}">
+                <Border Grid.Column="{OnIdiom Default=3, Phone=1}" Grid.Row="{OnIdiom Default=0, Phone=1}" Style="{StaticResource ChartCardStyle}">
                     <VerticalStackLayout Spacing="4">
                         <Label Text="평균 처리시간" Style="{StaticResource CaptionStyle}" />
                         <Label Text="{Binding AvgProcessingTimeText}" Style="{StaticResource StatValueStyle}" TextColor="{DynamicResource Accent}" />
@@ -53,14 +54,15 @@
                 </Border>
             </Grid>
 
-            <Grid Grid.Row="2" ColumnDefinitions="*,1.4*,*" ColumnSpacing="10">
-                <Picker Grid.Column="0" Title="상태" ItemsSource="{Binding StatusOptions}" SelectedItem="{Binding SelectedStatus}" HorizontalOptions="Fill" />
-                <Entry Grid.Column="1" Placeholder="SKU 코드 검색" Text="{Binding SearchText}" HorizontalOptions="Fill" />
-                <Picker Grid.Column="2" Title="정렬" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}" HorizontalOptions="Fill" />
+            <Grid Grid.Row="2" ColumnDefinitions="{OnIdiom Default='*,1.4*,*', Phone='*,*'}" RowDefinitions="{OnIdiom Default='*', Phone='Auto,Auto'}" ColumnSpacing="10">
+                <Picker Grid.Column="0" Grid.Row="{OnIdiom Default=0, Phone=1}" Title="상태" ItemsSource="{Binding StatusOptions}" SelectedItem="{Binding SelectedStatus}" HorizontalOptions="Fill" />
+                <Entry Grid.Column="{OnIdiom Default=1, Phone=0}" Grid.ColumnSpan="{OnIdiom Default=1, Phone=2}" Placeholder="SKU 코드 검색" Text="{Binding SearchText}" HorizontalOptions="Fill" />
+                <Picker Grid.Column="{OnIdiom Default=2, Phone=1}" Grid.Row="{OnIdiom Default=0, Phone=1}" Title="정렬" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}" HorizontalOptions="Fill" />
             </Grid>
 
             <Grid Grid.Row="3" RowDefinitions="Auto,*">
-                <Grid Grid.Row="0" ColumnDefinitions="1.1*,0.8*,0.9*,0.9*,0.8*,0.9*,1.2*" BackgroundColor="{DynamicResource Surface}" Padding="12,8">
+                <Grid Grid.Row="0" ColumnDefinitions="1.1*,0.8*,0.9*,0.9*,0.8*,0.9*,1.2*" BackgroundColor="{DynamicResource Surface}" Padding="12,8"
+                      IsVisible="{OnIdiom Default=True, Phone=False}">
                     <Label Grid.Column="0" Text="SKU" FontAttributes="Bold" FontSize="12" TextColor="{DynamicResource TextPrimary}" />
                     <Label Grid.Column="1" Text="risk_score" FontAttributes="Bold" FontSize="12" TextColor="{DynamicResource TextPrimary}" />
                     <Label Grid.Column="2" Text="예측수요" FontAttributes="Bold" FontSize="12" TextColor="{DynamicResource TextPrimary}" />
@@ -73,7 +75,7 @@
                 <Label Grid.Row="1" Text="대기중인 발주추천이 없습니다" IsVisible="{Binding IsEmpty}"
                        TextColor="{DynamicResource TextMuted}" HorizontalOptions="Center" Margin="0,40,0,0" />
 
-                <CollectionView Grid.Row="1" ItemsSource="{Binding PagedItems}" SelectionMode="Single">
+                <CollectionView Grid.Row="1" ItemsSource="{Binding PagedItems}" SelectionMode="Single" IsVisible="{OnIdiom Default=True, Phone=False}">
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
                             <Grid ColumnDefinitions="1.1*,0.8*,0.9*,0.9*,0.8*,0.9*,1.2*" Padding="12,10">
@@ -94,6 +96,53 @@
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
+
+                <!-- ===== 폰 전용: 7컬럼 표 대신 카드 목록 (탭하면 같은 상세 드로어) ===== -->
+                <CollectionView Grid.Row="1" ItemsSource="{Binding PagedItems}" IsVisible="{OnIdiom Default=False, Phone=True}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="{DynamicResource Surface}" Stroke="{DynamicResource BorderSubtle}" StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 14" Padding="14,12" Margin="0,0,0,10">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenDrawerCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <VerticalStackLayout Spacing="8">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Grid.Column="0" Text="{Binding SkuCode}" FontFamily="Courier" FontSize="14" FontAttributes="Bold"
+                                               TextColor="{DynamicResource TextPrimary}" VerticalOptions="Center" />
+                                        <Label Grid.Column="1" Text="{Binding Status, Converter={StaticResource StatusToText}}" FontSize="13" FontAttributes="Bold"
+                                               TextColor="{Binding Status, Converter={StaticResource StatusToColor}}" VerticalOptions="Center" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                                        <VerticalStackLayout Grid.Column="0" Spacing="1">
+                                            <Label Text="risk_score" FontSize="10.5" TextColor="{DynamicResource TextMuted}" />
+                                            <Label Text="{Binding RiskScore}" FontSize="14" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout Grid.Column="1" Spacing="1">
+                                            <Label Text="예측수요" FontSize="10.5" TextColor="{DynamicResource TextMuted}" />
+                                            <Label Text="{Binding PredictedDemand}" FontSize="14" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout Grid.Column="2" Spacing="1">
+                                            <Label Text="추천수량" FontSize="10.5" TextColor="{DynamicResource TextMuted}" />
+                                            <Label Text="{Binding RecommendedQty}" FontSize="14" FontAttributes="Bold" TextColor="{DynamicResource Accent}" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                    <Label FontSize="11.5" TextColor="{DynamicResource TextMuted}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding ApprovedBy}" />
+                                                <Span Text="  ·  " />
+                                                <Span Text="{Binding CreatedAt, Converter={StaticResource RelativeTime}}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
             </Grid>
 
             <HorizontalStackLayout Grid.Row="4" Spacing="12" HorizontalOptions="Center">
@@ -104,7 +153,7 @@
 
         </Grid>
 
-        <BoxView Color="Black" Opacity="0.5" IsVisible="{Binding IsDrawerOpen}">
+        <BoxView Color="Black" Opacity="0.5" IsVisible="{Binding IsDrawerOpen}" Grid.RowSpan="{OnIdiom Default=1, Phone=2}">
             <BoxView.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding CloseDrawerCommand}" />
             </BoxView.GestureRecognizers>
@@ -112,8 +161,9 @@
 
         <Border IsVisible="{Binding IsDrawerOpen}"
                 BackgroundColor="{DynamicResource Surface}"
-                HorizontalOptions="End"
-                WidthRequest="380"
+                HorizontalOptions="{OnIdiom Default=End, Phone=Fill}"
+                WidthRequest="{OnIdiom Default=380, Phone=-1}"
+                Grid.RowSpan="{OnIdiom Default=1, Phone=2}"
                 StrokeThickness="0">
             <ScrollView>
                 <VerticalStackLayout Padding="20" Spacing="16" BindingContext="{Binding SelectedItem}">

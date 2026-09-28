@@ -22,11 +22,16 @@
         </Grid.ColumnDefinitions>
 
         <!-- ===== 좌측: 인원 목록 ===== -->
+        <!-- 폰: 컬럼 폭 대신 ColumnSpan=3 + ZIndex로 가운데 영역 위에 전체 화면 드로어로 띄운다. -->
         <Border Grid.Column="0" BackgroundColor="{DynamicResource Surface}" StrokeThickness="0"
+                Grid.ColumnSpan="{OnIdiom Default=1, Phone=3}" ZIndex="{OnIdiom Default=0, Phone=10}"
                 IsVisible="{Binding IsLeftPanelOpen}">
             <Grid RowDefinitions="Auto,Auto,*" Padding="0">
                 <Label Grid.Row="0" Text="채팅" FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}"
                        Padding="18,18,18,10" />
+                <Button Grid.Row="0" Text="✕" Command="{Binding ToggleLeftPanelCommand}" IsVisible="{OnIdiom Default=False, Phone=True}"
+                        BackgroundColor="Transparent" TextColor="{DynamicResource TextMuted}" FontSize="18"
+                        HorizontalOptions="End" VerticalOptions="Center" Padding="14,8" />
 
                 <Border Grid.Row="1" BackgroundColor="{DynamicResource Bg}" Stroke="{DynamicResource BorderSubtle}"
                         StrokeThickness="1" StrokeShape="RoundRectangle 10" Margin="14,0,14,12" Padding="10,0">
@@ -91,19 +96,19 @@
                 <Grid IsVisible="{Binding IsBoardView}" RowDefinitions="Auto,Auto,*">
 
                     <!-- 탭 (Teams 채널 스타일, '게시물'만 활성) + 새 게시물 버튼 -->
-                    <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,Auto,*,Auto" Padding="24,18,24,10" ColumnSpacing="28">
+                    <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,Auto,*,Auto" Padding="{OnIdiom Default='24,18,24,10', Phone='16,14,16,10'}" ColumnSpacing="{OnIdiom Default=28, Phone=14}">
                         <VerticalStackLayout Grid.Column="0" Spacing="8">
                             <Label Text="게시물" FontSize="15" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
                             <BoxView HeightRequest="2.5" BackgroundColor="{DynamicResource Accent}" />
                         </VerticalStackLayout>
                         <Label Grid.Column="1" Text="공지사항" FontSize="15" TextColor="{DynamicResource TextMuted}" VerticalOptions="Start" Margin="0,0,0,8" />
                         <Label Grid.Column="2" Text="파일" FontSize="15" TextColor="{DynamicResource TextMuted}" VerticalOptions="Start" Margin="0,0,0,8" />
-                        <Button Grid.Column="4" Text="+ 새 게시물 작성" Command="{Binding OpenComposerCommand}"
-                                Style="{StaticResource PrimaryButtonStyle}" FontSize="13" Padding="16,9" VerticalOptions="Center" />
+                        <Button Grid.Column="4" Text="{OnIdiom Default='+ 새 게시물 작성', Phone='+ 새 글'}" Command="{Binding OpenComposerCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}" FontSize="13" Padding="{OnIdiom Default='16,9', Phone='12,8'}" VerticalOptions="Center" />
                     </Grid>
-                    <BoxView Grid.Row="1" HeightRequest="1" BackgroundColor="{DynamicResource BorderSubtle}" Margin="24,0,24,0" />
+                    <BoxView Grid.Row="1" HeightRequest="1" BackgroundColor="{DynamicResource BorderSubtle}" Margin="{OnIdiom Default='24,0,24,0', Phone='16,0'}" />
 
-                    <ScrollView Grid.Row="2" Padding="24,16">
+                    <ScrollView Grid.Row="2" Padding="{OnIdiom Default='24,16', Phone='16,12'}">
                         <VerticalStackLayout Spacing="14">
                             <CollectionView ItemsSource="{Binding BoardPosts}">
                                 <CollectionView.ItemTemplate>
@@ -168,7 +173,7 @@
                     </Grid>
 
                     <!-- 메시지 목록 -->
-                    <ScrollView Grid.Row="1" Padding="20">
+                    <ScrollView Grid.Row="1" Padding="{OnIdiom Default=20, Phone=12}">
                         <CollectionView ItemsSource="{Binding ChatMessages}" ItemsUpdatingScrollMode="KeepLastItemInView">
                             <CollectionView.ItemTemplate>
                                 <DataTemplate>
@@ -186,7 +191,7 @@
                                             <!-- 말풍선 안에는 메시지 텍스트만 — 시간은 아래 바깥으로 뺐다.
                                                  (시간까지 같은 색 풍선 안에 같이 쌓이면 풍선이 불필요하게
                                                  길쭉해져서 비율이 이상해 보였음) -->
-                                            <Border MaximumWidthRequest="680" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="16,11" HorizontalOptions="Fill">
+                                            <Border MaximumWidthRequest="{OnIdiom Default=680, Phone=280}" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="16,11" HorizontalOptions="Fill">
                                                 <Border.Triggers>
                                                     <DataTrigger TargetType="Border" Binding="{Binding IsFromMe}" Value="True">
                                                         <Setter Property="BackgroundColor" Value="{DynamicResource Accent}" />
@@ -230,7 +235,7 @@
 
                     <!-- 메시지 입력창 -->
                     <Border Grid.Row="3" BackgroundColor="{DynamicResource Surface}" Stroke="{DynamicResource BorderSubtle}"
-                            StrokeShape="RoundRectangle 24" Padding="20,10" Margin="20,0,20,20">
+                            StrokeShape="RoundRectangle 24" Padding="{OnIdiom Default='20,10', Phone='14,6'}" Margin="{OnIdiom Default='20,0,20,20', Phone='12,0,12,12'}">
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                             <Entry Grid.Column="0" Placeholder="메시지를 입력하세요" Text="{Binding NewMessageText}"
                                    ReturnCommand="{Binding SendMessageCommand}" FontSize="15" />
@@ -251,8 +256,9 @@
                     </BoxView.GestureRecognizers>
                 </BoxView>
 
-                <ScrollView HorizontalOptions="Center" VerticalOptions="Center" MaximumHeightRequest="760">
-                    <Border Style="{StaticResource CardStyle}" WidthRequest="680">
+                <ScrollView HorizontalOptions="{OnIdiom Default=Center, Phone=Fill}" VerticalOptions="Center" MaximumHeightRequest="{OnIdiom Default=760, Phone=620}"
+                            Margin="{OnIdiom Default=0, Phone=12}">
+                    <Border Style="{StaticResource CardStyle}" WidthRequest="{OnIdiom Default=680, Phone=-1}">
                         <VerticalStackLayout Spacing="14">
 
                             <Grid ColumnDefinitions="*,Auto">
@@ -327,7 +333,7 @@
                             </HorizontalStackLayout>
 
                             <Editor Placeholder="메시지를 입력하세요." Text="{Binding NewPostContent}" AutoSize="TextChanges"
-                                    MinimumHeightRequest="220" MaximumHeightRequest="420"
+                                    MinimumHeightRequest="{OnIdiom Default=220, Phone=160}" MaximumHeightRequest="{OnIdiom Default=420, Phone=300}"
                                     FontAttributes="{Binding ComposerFontAttributes}" />
 
                             <HorizontalStackLayout HorizontalOptions="End" Spacing="10">
@@ -343,9 +349,14 @@
         </Grid>
 
         <!-- ===== 우측: 내 계정 ===== -->
-        <Border Grid.Column="2" BackgroundColor="{DynamicResource Surface}" StrokeThickness="0"
+        <Border Grid.Column="{OnIdiom Default=2, Phone=0}" BackgroundColor="{DynamicResource Surface}" StrokeThickness="0"
+                Grid.ColumnSpan="{OnIdiom Default=1, Phone=3}" ZIndex="{OnIdiom Default=0, Phone=10}"
                 IsVisible="{Binding IsRightPanelOpen}">
             <VerticalStackLayout Padding="20" Spacing="18">
+
+                <Button Text="✕" Command="{Binding ToggleRightPanelCommand}" IsVisible="{OnIdiom Default=False, Phone=True}"
+                        BackgroundColor="Transparent" TextColor="{DynamicResource TextMuted}" FontSize="18"
+                        HorizontalOptions="End" Padding="6,0" />
 
                 <VerticalStackLayout Spacing="10" HorizontalOptions="Center" VerticalOptions="Start"
                                      BindingContext="{Binding CurrentUser}">
@@ -392,7 +403,7 @@
              일이 생겼을 때만 보이는 알림이라, 3번째 컬럼과 별개로 루트 Grid의 Row 1 전체 위에
              떠 있도록 별도 Grid.Row="1" 자식으로 얹었다(항상 최상단에 그려짐). -->
         <Border Grid.Row="1" IsVisible="{Binding IsNewOrderPopupVisible}"
-                HorizontalOptions="End" VerticalOptions="Start" Margin="0,20,20,0"
+                HorizontalOptions="End" VerticalOptions="Start" Margin="{OnIdiom Default='0,20,20,0', Phone='0,12,12,0'}"
                 Style="{StaticResource ChartCardStyle}" Padding="16" WidthRequest="280"
                 Stroke="{DynamicResource Accent}" StrokeThickness="1.5">
             <Border.Shadow>

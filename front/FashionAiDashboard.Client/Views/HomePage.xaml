@@ -12,7 +12,7 @@
         <Grid Grid.Row="1">
 
         <ScrollView>
-            <VerticalStackLayout Padding="32" Spacing="28">
+            <VerticalStackLayout Padding="{OnIdiom Default=32, Phone=16}" Spacing="{OnIdiom Default=28, Phone=20}">
 
                 <!-- 헤더 바: 인사말 + 새로고침, 그 아래 "대시보드 기간" 캘린더(좌) + 활동 히트맵(우).
                      "오늘의 대시보드" 제목 텍스트 자리를 캘린더 UI로 완전히 대체했다 — 날짜 하나를
@@ -31,11 +31,13 @@
                      빈 공간이 남는 문제(Power BI 임베드 SDK의 single-visual FitToPage/pageSize로는
                      완전히 해결이 안 됨)를 붙들고 있느니, 그 남는 공간에 "매장 별 매출" 지도를
                      옮겨 배치하는 쪽으로 방향을 바꿨다 (사용자 결정). 캘린더 + 히트맵 + 지도 3컬럼. -->
-                <Grid ColumnDefinitions="Auto,*,*" ColumnSpacing="20">
+                <Grid ColumnDefinitions="{OnIdiom Default='Auto,*,*', Phone='*'}" RowDefinitions="{OnIdiom Default='*', Phone='Auto,Auto,Auto'}"
+                      ColumnSpacing="20" RowSpacing="20">
                     <controls:DashboardRangeCalendar x:Name="DashboardCalendarControl" Grid.Column="0"
-                        RangeStart="{Binding RangeStart}" RangeEnd="{Binding RangeEnd}" WidthRequest="300" />
+                        RangeStart="{Binding RangeStart}" RangeEnd="{Binding RangeEnd}" WidthRequest="{OnIdiom Default=300, Phone=-1}" />
 
-                    <Grid x:Name="ActivityHeatmapContainer" Grid.Column="1" HeightRequest="420">
+                    <Grid x:Name="ActivityHeatmapContainer" Grid.Column="{OnIdiom Default=1, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}"
+                          HeightRequest="{OnIdiom Default=420, Phone=300}">
                         <Border x:Name="ActivityHeatmapCard" Style="{StaticResource ChartCardStyle}" Padding="16" InputTransparent="True" />
                         <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="6" InputTransparent="True">
                             <Label Text="🔥 활동 히트맵" FontSize="14" FontAttributes="Bold"
@@ -45,9 +47,9 @@
                         </VerticalStackLayout>
                     </Grid>
 
-                    <VerticalStackLayout Grid.Column="2" Spacing="14">
+                    <VerticalStackLayout Grid.Column="{OnIdiom Default=2, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=2}" Spacing="14">
                         <Label Text="매장 별 매출" Style="{StaticResource SectionTitleStyle}" />
-                        <Grid x:Name="StoreMapContainer" HeightRequest="420">
+                        <Grid x:Name="StoreMapContainer" HeightRequest="{OnIdiom Default=420, Phone=360}">
                             <Border x:Name="StoreMapCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
                             <WebView x:Name="StoreMapWebView" Margin="5" BackgroundColor="{DynamicResource Surface}" />
                         </Grid>
@@ -58,27 +60,28 @@
                        FontSize="12" TextColor="{DynamicResource TextMuted}" />
 
                 <!-- ===== KPI 2x2 + 반품현황 + 매출액 + 매출추이/재고현황 + 매장별매출 (v3 레이아웃) ===== -->
-                <Grid ColumnDefinitions="4*,6*" ColumnSpacing="24">
+                <Grid ColumnDefinitions="{OnIdiom Default='4*,6*', Phone='*'}" RowDefinitions="{OnIdiom Default='*', Phone='Auto,Auto'}"
+                      ColumnSpacing="24" RowSpacing="24">
 
                     <!-- 좌측: KPI 2x2 + 매출추이 + 카테고리별 재고현황 -->
                     <VerticalStackLayout Grid.Column="0" Spacing="24">
 
-                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="16">
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="{OnIdiom Default=16, Phone=12}" RowSpacing="{OnIdiom Default=16, Phone=12}">
                             <Grid x:Name="KpiReturnRateContainer" Grid.Row="0" Grid.Column="0">
                                 <Border x:Name="KpiReturnRateCard" Style="{StaticResource ChartCardStyle}" HeightRequest="160" InputTransparent="True" />
-                                <WebView x:Name="KpiReturnRateWebView" HeightRequest="160" Margin="21" BackgroundColor="{DynamicResource Surface}" />
+                                <WebView x:Name="KpiReturnRateWebView" HeightRequest="160" Margin="{OnIdiom Default=21, Phone=14}" BackgroundColor="{DynamicResource Surface}" />
                             </Grid>
                             <Grid x:Name="KpiInventoryTurnContainer" Grid.Row="0" Grid.Column="1">
                                 <Border x:Name="KpiInventoryTurnCard" Style="{StaticResource ChartCardStyle}" HeightRequest="160" InputTransparent="True" />
-                                <WebView x:Name="KpiInventoryTurnWebView" HeightRequest="160" Margin="21" BackgroundColor="{DynamicResource Surface}" />
+                                <WebView x:Name="KpiInventoryTurnWebView" HeightRequest="160" Margin="{OnIdiom Default=21, Phone=14}" BackgroundColor="{DynamicResource Surface}" />
                             </Grid>
                             <Grid x:Name="KpiAvgOrderContainer" Grid.Row="1" Grid.Column="0">
                                 <Border x:Name="KpiAvgOrderCard" Style="{StaticResource ChartCardStyle}" HeightRequest="160" InputTransparent="True" />
-                                <WebView x:Name="KpiAvgOrderWebView" HeightRequest="160" Margin="21" BackgroundColor="{DynamicResource Surface}" />
+                                <WebView x:Name="KpiAvgOrderWebView" HeightRequest="160" Margin="{OnIdiom Default=21, Phone=14}" BackgroundColor="{DynamicResource Surface}" />
                             </Grid>
                             <Grid x:Name="KpiSalesContainer" Grid.Row="1" Grid.Column="1">
                                 <Border x:Name="KpiSalesCard" Style="{StaticResource ChartCardStyle}" HeightRequest="160" InputTransparent="True" />
-                                <WebView x:Name="KpiSalesWebView" HeightRequest="160" Margin="21" BackgroundColor="{DynamicResource Surface}" />
+                                <WebView x:Name="KpiSalesWebView" HeightRequest="160" Margin="{OnIdiom Default=21, Phone=14}" BackgroundColor="{DynamicResource Surface}" />
                             </Grid>
                         </Grid>
 
@@ -87,20 +90,21 @@
                     <!-- 우측: 반품 현황 + 매출액. 2026-09-29: 매장 별 매출 지도를 헤더 행(히트맵 옆)으로
                          옮기면서, 그 지도 높이를 좌측 컬럼에 맞춰 늘리던 Grid Auto,* 트릭은 더 이상 필요
                          없어져 제거하고 반품현황/매출액 행만 남겼다. -->
-                    <VerticalStackLayout Grid.Column="1" Spacing="24" VerticalOptions="Start">
-                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                    <VerticalStackLayout Grid.Column="{OnIdiom Default=1, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" Spacing="24" VerticalOptions="Start">
+                        <Grid ColumnDefinitions="{OnIdiom Default='*,*', Phone='*'}" RowDefinitions="{OnIdiom Default='*', Phone='Auto,Auto'}"
+                              ColumnSpacing="16" RowSpacing="24">
                             <VerticalStackLayout Grid.Column="0" Spacing="14">
                                 <Label Text="반품 현황" Style="{StaticResource SectionTitleStyle}" />
                                 <Grid x:Name="ReturnReasonContainer">
                                     <Border x:Name="ReturnReasonCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
-                                    <WebView x:Name="ReturnReasonWebView" HeightRequest="340" Margin="5" BackgroundColor="{DynamicResource Surface}" />
+                                    <WebView x:Name="ReturnReasonWebView" HeightRequest="{OnIdiom Default=340, Phone=320}" Margin="5" BackgroundColor="{DynamicResource Surface}" />
                                 </Grid>
                             </VerticalStackLayout>
-                            <VerticalStackLayout Grid.Column="1" Spacing="14">
+                            <VerticalStackLayout Grid.Column="{OnIdiom Default=1, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" Spacing="14">
                                 <Label Text="매출액" Style="{StaticResource SectionTitleStyle}" />
                                 <Grid x:Name="SalesPieContainer">
                                     <Border x:Name="SalesPieCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
-                                    <WebView x:Name="SalesPieWebView" HeightRequest="340" Margin="5" BackgroundColor="{DynamicResource Surface}" />
+                                    <WebView x:Name="SalesPieWebView" HeightRequest="{OnIdiom Default=340, Phone=320}" Margin="5" BackgroundColor="{DynamicResource Surface}" />
                                 </Grid>
                             </VerticalStackLayout>
                         </Grid>
@@ -111,14 +115,14 @@
                 <!-- 2026-09-29: 14일 매출 추이 / 카테고리별 재고 현황을 좌측 40% 컬럼(4*,6* 그리드 안)에서
                      꺼내 페이지 전체 폭을 쓰도록 이동. 세로 높이는 늘었는데 가로 폭은 그대로였던 문제 해결. -->
                 <VerticalStackLayout Spacing="14">
-                    <Grid ColumnDefinitions="*,Auto">
+                    <Grid ColumnDefinitions="{OnIdiom Default='*,Auto', Phone='*'}" RowDefinitions="{OnIdiom Default='*', Phone='Auto,Auto'}" RowSpacing="4">
                         <Label Grid.Column="0" Text="최근 14일 매출 추이" Style="{StaticResource SectionTitleStyle}" VerticalOptions="Center" />
-                        <Label Grid.Column="1" Text="↑ 상단 '대시보드 기간' 필터 적용" FontSize="11"
+                        <Label Grid.Column="{OnIdiom Default=1, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" Text="↑ 상단 '대시보드 기간' 필터 적용" FontSize="11"
                                TextColor="{DynamicResource TextMuted}" VerticalOptions="Center" />
                     </Grid>
                     <Grid x:Name="SalesTrendContainer">
                         <Border x:Name="SalesTrendCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
-                        <WebView x:Name="SalesTrendWebView" HeightRequest="420" Margin="5" BackgroundColor="{DynamicResource Surface}" />
+                        <WebView x:Name="SalesTrendWebView" HeightRequest="{OnIdiom Default=420, Phone=300}" Margin="5" BackgroundColor="{DynamicResource Surface}" />
                     </Grid>
                 </VerticalStackLayout>
 
@@ -126,7 +130,7 @@
                     <Label Text="카테고리별 재고 현황" Style="{StaticResource SectionTitleStyle}" />
                     <Grid x:Name="CategoryInventoryContainer">
                         <Border x:Name="CategoryInventoryCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
-                        <WebView x:Name="CategoryInventoryWebView" HeightRequest="440" Margin="5" BackgroundColor="{DynamicResource Surface}" />
+                        <WebView x:Name="CategoryInventoryWebView" HeightRequest="{OnIdiom Default=440, Phone=360}" Margin="5" BackgroundColor="{DynamicResource Surface}" />
                     </Grid>
                 </VerticalStackLayout>
 
@@ -155,14 +159,14 @@
                                 <Label Grid.Column="6" Text="토" FontSize="13" FontAttributes="Bold" TextColor="{DynamicResource TextMuted}" HorizontalOptions="Center" />
                             </Grid>
 
-                            <CollectionView ItemsSource="{Binding CalendarDays}" HeightRequest="860">
+                            <CollectionView ItemsSource="{Binding CalendarDays}" HeightRequest="{OnIdiom Default=860, Phone=366}">
                                 <CollectionView.ItemsLayout>
-                                    <GridItemsLayout Orientation="Vertical" Span="7" HorizontalItemSpacing="5" VerticalItemSpacing="5" />
+                                    <GridItemsLayout Orientation="Vertical" Span="7" HorizontalItemSpacing="{OnIdiom Default=5, Phone=3}" VerticalItemSpacing="{OnIdiom Default=5, Phone=3}" />
                                 </CollectionView.ItemsLayout>
                                 <CollectionView.ItemTemplate>
                                     <DataTemplate>
                                         <Border StrokeThickness="1.5" Stroke="{DynamicResource BorderSubtle}"
-                                                StrokeShape="RoundRectangle 12" HeightRequest="138" Padding="8">
+                                                StrokeShape="{OnIdiom Default='RoundRectangle 12', Phone='RoundRectangle 8'}" HeightRequest="{OnIdiom Default=138, Phone=58}" Padding="{OnIdiom Default=8, Phone=4}">
                                             <Border.Triggers>
                                                 <DataTrigger TargetType="Border" Binding="{Binding HasEvents}" Value="True">
                                                     <Setter Property="BackgroundColor" Value="#26F33283" />
@@ -179,8 +183,8 @@
 
                                             <Grid RowDefinitions="Auto,*">
 
-                                                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
-                                                    <Label Grid.Column="0" Text="{Binding Day}" FontSize="15" FontAttributes="Bold">
+                                                <Grid Grid.Row="0" ColumnDefinitions="{OnIdiom Default='*,Auto', Phone='*'}" RowDefinitions="{OnIdiom Default='*', Phone='Auto,Auto'}" RowSpacing="2">
+                                                    <Label Grid.Column="0" Text="{Binding Day}" FontSize="{OnIdiom Default=15, Phone=12}" FontAttributes="Bold">
                                                         <Label.Triggers>
                                                             <DataTrigger TargetType="Label" Binding="{Binding IsCurrentMonth}" Value="False">
                                                                 <Setter Property="TextColor" Value="{DynamicResource TextDisabled}" />
@@ -190,14 +194,15 @@
                                                             </DataTrigger>
                                                         </Label.Triggers>
                                                     </Label>
-                                                    <Border Grid.Column="1" IsVisible="{Binding IsToday}"
+                                                    <Border Grid.Column="{OnIdiom Default=1, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" IsVisible="{Binding IsToday}"
                                                             BackgroundColor="{DynamicResource Accent}" StrokeThickness="0"
-                                                            StrokeShape="RoundRectangle 8" Padding="6,2">
-                                                        <Label Text="오늘" FontSize="9.5" FontAttributes="Bold" TextColor="White" />
+                                                            StrokeShape="RoundRectangle 8" Padding="{OnIdiom Default='6,2', Phone='3,1'}"
+                                                            HorizontalOptions="{OnIdiom Default=Fill, Phone=Start}">
+                                                        <Label Text="오늘" FontSize="{OnIdiom Default=9.5, Phone=8}" FontAttributes="Bold" TextColor="White" />
                                                     </Border>
                                                 </Grid>
 
-                                                <VerticalStackLayout Grid.Row="1" Spacing="3" Margin="0,5,0,0">
+                                                <VerticalStackLayout Grid.Row="1" Spacing="3" Margin="0,5,0,0" IsVisible="{OnIdiom Default=True, Phone=False}">
                                                     <CollectionView ItemsSource="{Binding EventSummaries}">
                                                         <CollectionView.ItemTemplate>
                                                             <DataTemplate>
@@ -234,7 +239,8 @@
                 </BoxView.GestureRecognizers>
             </BoxView>
 
-            <Border Style="{StaticResource CardStyle}" WidthRequest="480" HorizontalOptions="Center" VerticalOptions="Center">
+            <Border Style="{StaticResource CardStyle}" WidthRequest="{OnIdiom Default=480, Phone=-1}" Margin="{OnIdiom Default=0, Phone=16}"
+                    HorizontalOptions="{OnIdiom Default=Center, Phone=Fill}" VerticalOptions="Center">
                 <VerticalStackLayout Spacing="16">
                     <Label Text="{Binding SelectedDate, StringFormat='{0:yyyy년 M월 d일} 일정'}"
                            FontSize="21" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
@@ -287,8 +293,9 @@
                 </BoxView.GestureRecognizers>
             </BoxView>
 
-            <ScrollView HorizontalOptions="Center" VerticalOptions="Center" MaximumHeightRequest="880">
-                <Border Style="{StaticResource CardStyle}" WidthRequest="840">
+            <ScrollView HorizontalOptions="{OnIdiom Default=Center, Phone=Fill}" VerticalOptions="Center" MaximumHeightRequest="{OnIdiom Default=880, Phone=640}"
+                        Margin="{OnIdiom Default=0, Phone=16}">
+                <Border Style="{StaticResource CardStyle}" WidthRequest="{OnIdiom Default=840, Phone=-1}">
                     <VerticalStackLayout Spacing="18">
 
                         <Label Text="일정 추가" FontSize="21" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
@@ -334,8 +341,8 @@
                         <Label Text="{Binding FormErrorText}" TextColor="{DynamicResource StatusRejected}" FontSize="13" />
 
                         <HorizontalStackLayout Spacing="14" HorizontalOptions="Center">
-                            <Button Text="저장" Command="{Binding SaveEventCommand}" Style="{StaticResource PrimaryButtonStyle}" WidthRequest="160" FontSize="15" />
-                            <Button Text="취소" Command="{Binding CloseAddFormCommand}" Style="{StaticResource SecondaryButtonStyle}" WidthRequest="160" FontSize="15" />
+                            <Button Text="저장" Command="{Binding SaveEventCommand}" Style="{StaticResource PrimaryButtonStyle}" WidthRequest="{OnIdiom Default=160, Phone=130}" FontSize="15" />
+                            <Button Text="취소" Command="{Binding CloseAddFormCommand}" Style="{StaticResource SecondaryButtonStyle}" WidthRequest="{OnIdiom Default=160, Phone=130}" FontSize="15" />
                         </HorizontalStackLayout>
 
                     </VerticalStackLayout>

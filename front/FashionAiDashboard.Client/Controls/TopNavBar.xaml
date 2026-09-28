@@ -7,10 +7,14 @@
     <!-- 좌측 사이드바를 대체하는 상단 내비게이션 바. Shell.TitleView는 MacCatalyst에서
          네이티브 내비게이션 바 높이에 눌려 원하는 높이를 못 낸다는 게 실제 빌드로 확인돼서,
          각 페이지 콘텐츠 맨 위에 이 ContentView를 직접 얹는 방식으로 바꿨다 (완전한 높이 제어).
-         탭 모양은 위쪽이 오른쪽으로 살짝 기운 평행사변형(Polygon)이라 폴더 탭처럼 보인다. -->
+         탭 모양은 위쪽이 오른쪽으로 살짝 기운 평행사변형(Polygon)이라 폴더 탭처럼 보인다.
+         폰(아이폰)에서는 이 데스크톱 바를 숨기고 아래 PhoneHeader(컴팩트 헤더)만 보여준다 —
+         화면 전환은 AppShell이 폰에서만 등록하는 하단 TabBar가 맡는다. -->
+    <Grid>
     <Grid BackgroundColor="{DynamicResource SidebarBg}"
           ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="24"
-          Padding="28,0" HeightRequest="96">
+          Padding="28,0" HeightRequest="96"
+          IsVisible="{OnIdiom Default=True, Phone=False}">
 
         <!-- 로고 + 타이틀 -->
         <HorizontalStackLayout Grid.Column="0" Spacing="10" VerticalOptions="Center">
@@ -110,5 +114,38 @@
             </HorizontalStackLayout>
         </HorizontalStackLayout>
 
+    </Grid>
+
+    <!-- ===== 폰 전용 컴팩트 헤더: 로고/타이틀 + 로그조회 · 설정 · 프로필(탭 → 로그아웃) ===== -->
+    <Grid x:Name="PhoneHeader" IsVisible="{OnIdiom Default=False, Phone=True}"
+          BackgroundColor="{DynamicResource SidebarBg}"
+          ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10"
+          Padding="16,0" HeightRequest="52">
+
+        <HorizontalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
+            <Image Source="brand_logo.png" WidthRequest="26" HeightRequest="26" Aspect="AspectFit" />
+            <Label Text="Solar Team" TextColor="{DynamicResource TextPrimary}" FontAttributes="Bold" FontSize="16" VerticalOptions="Center" />
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
+            <Border x:Name="PhoneLogButton" Padding="10,6" StrokeThickness="1" Stroke="{DynamicResource BorderSubtle}"
+                    StrokeShape="RoundRectangle 8" BackgroundColor="Transparent" VerticalOptions="Center">
+                <Label Text="로그" FontSize="12" TextColor="{DynamicResource TextMuted}" />
+            </Border>
+
+            <Border x:Name="PhoneSettingsButton" WidthRequest="34" HeightRequest="34" Padding="0"
+                    StrokeThickness="1" Stroke="{DynamicResource BorderSubtle}" StrokeShape="RoundRectangle 8"
+                    BackgroundColor="Transparent" VerticalOptions="Center">
+                <Image Source="nav_settings.png" WidthRequest="16" HeightRequest="16" Aspect="AspectFit"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+
+            <Border x:Name="PhoneProfileButton" WidthRequest="34" HeightRequest="34" Padding="0"
+                    StrokeThickness="0" StrokeShape="Ellipse" BackgroundColor="{DynamicResource Accent}" VerticalOptions="Center">
+                <Label x:Name="PhoneProfileInitialLabel" Text="?" TextColor="White" FontSize="14" FontAttributes="Bold"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+            </Border>
+        </HorizontalStackLayout>
+    </Grid>
     </Grid>
 </ContentView>
