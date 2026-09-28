@@ -127,8 +127,11 @@ public class PowerBiApiService
 
     // KPI 카드/차트를 각자 자리에 하나씩 그리기 위한 개별 비주얼 임베드.
     // 리포트 전체가 아니라 pageName+visualName으로 지정한 시각적 개체 하나만 렌더링한다.
-    // isCard: true면 카드(숫자 하나)라서 잘리지 않게 FitToPage로 맞추고,
-    //         false(차트)면 가로 폭에 맞추는 FitToWidth를 쓴다.
+    // isCard: 지금은 레이아웃 분기에 안 쓰지만(2026-09-29, 아래 참고) 호출부 시그니처 호환을
+    //         위해 남겨둠. 카드/차트 모두 customLayout.pageSize를 WebView 컨테이너의 실제
+    //         픽셀 크기(clientWidth/clientHeight)로 지정해서 FitToPage로 맞춘다 — 그래야
+    //         리포트 "페이지" 원래 종횡비 기준으로 레터박싱(빈 여백)이 남는 문제 없이
+    //         컨테이너를 꽉 채운다.
     // filterTable/filterColumn: 캘린더로 고른 조회 기간이 걸릴 기준 테이블/컬럼
     //         (매출·주문 계열은 orders/order_date, 반품 사유 분포는 return_request/request_date).
     // rangeStart/rangeEnd: 로드 직후('loaded' 이벤트) 자동으로 걸어 줄 초기 날짜 범위.
@@ -143,7 +146,6 @@ public class PowerBiApiService
         DateTime? rangeStart = null,
         DateTime? rangeEnd = null)
     {
-        var displayOption = isCard ? "FitToPage" : "FitToWidth";
         var initialStartIso = (rangeStart ?? DateTime.Today.AddDays(-13)).ToString("yyyy-MM-dd");
         var initialEndIso = (rangeEnd ?? DateTime.Today).ToString("yyyy-MM-dd");
 
@@ -199,6 +201,15 @@ public class PowerBiApiService
                         showError('powerbi-client SDK 로드 실패 (CDN 접근 불가?)');
                     } else {
                         var models = window['powerbi-client'].models;
+                        var container = document.getElementById('vc');
+                        // 2026-09-29: FitToWidth/FitToPage만 쓰면 리포트 "페이지" 전체의 원래 종횡비를
+                        // 기준으로 스케일링돼서, 컨테이너가 그 비율과 다르면 위아래(or 좌우)에 빈 여백이
+                        // 남는다 — 지금까지는 HeightRequest 숫자를 눈대중으로 줄여서 대응했었는데,
+                        // 컨테이너가 실제로 받은 픽셀 크기를 그대로 "가상 페이지 크기(pageSize)"로 넘겨주면
+                        // Power BI가 그 크기에 맞춰 다시 계산하기 때문에 레터박싱 없이 꽉 채울 수 있다.
+                        // (컨테이너 크기가 0일 만큼 레이아웃이 안 끝난 극히 드문 경우를 대비해 최소값 폴백)
+                        var vcWidth = Math.max(container.clientWidth || 0, 100);
+                        var vcHeight = Math.max(container.clientHeight || 0, 100);
                         var config = {
                             type: 'visual',
                             tokenType: models.TokenType.Embed,
@@ -214,7 +225,14 @@ public class PowerBiApiService
                                 // — "PowerBI 사각 테두리가 그대로 노출된다"는 문제의 원인이었다 (2026-09-27).
                                 background: models.BackgroundType.Transparent,
                                 layoutType: models.LayoutType.Custom,
-                                customLayout: { displayOption: models.DisplayOption["{{displayOption}}"] },
+                                customLayout: {
+                                    displayOption: models.DisplayOption.FitToPage,
+                                    pageSize: {
+                                        type: models.PageSizeType.Custom,
+                                        width: vcWidth,
+                                        height: vcHeight
+                                    }
+                                },
                                 visualSettings: {
                                     visualHeaders: [
                                         { settings: { visible: false } }
@@ -222,7 +240,6 @@ public class PowerBiApiService
                                 }
                             }
                         };
-                        var container = document.getElementById('vc');
                         var embedded = window.powerbi.embed(container, config);
                         var visualRendered = false;
                         embedded.on('rendered', function () { visualRendered = true; });
