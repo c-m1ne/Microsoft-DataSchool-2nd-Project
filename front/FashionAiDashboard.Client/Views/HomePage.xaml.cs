@@ -139,17 +139,22 @@ public partial class HomePage : ContentPage
             container.Children.Add(fresh);
         }
 
+        // 주의(2026-09-29): 각 Replace() 호출의 4번째 인자(heightRequest)가 실제로 화면에
+        // 보이는 WebView 크기를 결정한다. HomePage.xaml에 있는 WebView의 HeightRequest는
+        // 여기서 새 WebView로 완전히 교체되기 전까지만 잠깐 보이는 플레이스홀더용이라, XAML
+        // 쪽 숫자만 고쳐서는 실제 렌더링 크기가 바뀌지 않는다 — 크기를 조정하려면 반드시
+        // 이 아래 Replace(...) 호출들의 숫자를 고쳐야 한다.
         Replace(KpiReturnRateContainer, vm.KpiReturnRateHtml, "KpiReturnRate", 160, 21);
         Replace(KpiInventoryTurnContainer, vm.KpiInventoryTurnHtml, "KpiInventoryTurn", 160, 21);
         Replace(KpiAvgOrderContainer, vm.KpiAvgOrderHtml, "KpiAvgOrder", 160, 21);
         Replace(KpiSalesContainer, vm.KpiSalesHtml, "KpiSales", 160, 21);
 
-        Replace(SalesTrendContainer, vm.SalesTrendHtml, "SalesTrendChart", 280, 5);
-        Replace(CategoryInventoryContainer, vm.CategoryInventoryHtml, "CategoryInventoryChart", 300, 5);
+        Replace(SalesTrendContainer, vm.SalesTrendHtml, "SalesTrendChart", 420, 5);
+        Replace(CategoryInventoryContainer, vm.CategoryInventoryHtml, "CategoryInventoryChart", 440, 5);
 
         Replace(ReturnReasonContainer, vm.ReturnReasonHtml, "ReturnReasonChart", 340, 5);
         Replace(SalesPieContainer, vm.SalesPieHtml, "SalesPieChart", 340, 5);
-        Replace(StoreMapContainer, vm.StoreMapHtml, "StoreMapChart", 380, 5);
-        Replace(ActivityHeatmapContainer, vm.ActivityHeatmapHtml, "ActivityHeatmap", 340, 5);
+        Replace(StoreMapContainer, vm.StoreMapHtml, "StoreMapChart", 260, 5);
+        Replace(ActivityHeatmapContainer, vm.ActivityHeatmapHtml, "ActivityHeatmap", 260, 5);
     }
 }
