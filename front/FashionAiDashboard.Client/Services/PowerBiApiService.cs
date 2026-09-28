@@ -75,6 +75,9 @@ public class PowerBiApiService
         <html>
         <head>
             <meta charset="utf-8" />
+            <!-- iOS(아이폰) WKWebView는 viewport 메타가 없으면 980px 데스크톱 폭으로 배치한 뒤 축소해서
+                 Power BI 비주얼이 아주 작게 보인다. MacCatalyst WKWebView는 이 태그를 무시하므로 영향 없음. -->
+            <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
             <script src="https://cdn.jsdelivr.net/npm/powerbi-client@2.23.1/dist/powerbi.min.js"></script>
             <style>
                 html, body, #reportContainer { margin:0; padding:0; width:100%; height:100%; background:transparent; }
@@ -155,6 +158,9 @@ public class PowerBiApiService
         <html>
         <head>
             <meta charset="utf-8" />
+            <!-- iOS(아이폰) WKWebView는 viewport 메타가 없으면 980px 데스크톱 폭으로 배치한 뒤 축소해서
+                 Power BI 비주얼이 아주 작게 보인다. MacCatalyst WKWebView는 이 태그를 무시하므로 영향 없음. -->
+            <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
             <script src="https://cdn.jsdelivr.net/npm/powerbi-client@2.23.1/dist/powerbi.min.js"></script>
             <style>
                 html, body { margin:0; padding:0; width:100%; height:100%; background:#1B1B20; overflow:hidden; position:relative; }

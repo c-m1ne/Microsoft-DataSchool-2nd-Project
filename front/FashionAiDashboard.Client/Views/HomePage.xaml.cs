@@ -25,6 +25,14 @@ public partial class HomePage : ContentPage
         HoverEffect.Attach(StoreMapCard);
         HoverEffect.Attach(ActivityHeatmapCard);
 
+        // 폰: Power BI 로드 전 플레이스홀더 WebView도 스와이프를 가로채지 않게 (ApplyPowerBiVisuals의 폰 처리 참고)
+        if (DeviceInfo.Idiom == DeviceIdiom.Phone)
+        {
+            foreach (var wv in new[] { StoreMapWebView, KpiReturnRateWebView, KpiInventoryTurnWebView, KpiAvgOrderWebView,
+                                       KpiSalesWebView, ReturnReasonWebView, SalesPieWebView, SalesTrendWebView, CategoryInventoryWebView })
+                wv.InputTransparent = true;
+        }
+
         // HTML이 준비되면 vm이 이 이벤트를 발행 — 그때 각 카드의 WebView를 새로 만들어 교체한다.
         vm.PowerBiVisualsReady += () => ApplyPowerBiVisuals(vm);
 
@@ -127,6 +135,18 @@ public partial class HomePage : ContentPage
                 {
                     native.Layer.CornerRadius = 16f;
                     native.Layer.MasksToBounds = true;
+
+#if IOS
+                    // 폰: 홈은 화면 대부분이 Power BI WebView라, 손가락이 차트 위에 있으면 세로 스와이프를
+                    // WKWebView 자체 스크롤/Power BI 터치 핸들러가 가져가서 페이지(ScrollView)가 안 움직인다.
+                    // 폰에서는 차트를 보기 전용으로 두고 터치를 받지 않게 해서 스와이프가 항상 페이지 스크롤로 가게 한다.
+                    if (DeviceInfo.Idiom == DeviceIdiom.Phone)
+                    {
+                        native.ScrollView.ScrollEnabled = false;
+                        native.ScrollView.Bounces = false;
+                        native.UserInteractionEnabled = false;
+                    }
+#endif
                 }
 #endif
             };

@@ -36,7 +36,7 @@
                     <controls:DashboardRangeCalendar x:Name="DashboardCalendarControl" Grid.Column="0"
                         RangeStart="{Binding RangeStart}" RangeEnd="{Binding RangeEnd}" WidthRequest="{OnIdiom Default=300, Phone=-1}" />
 
-                    <Grid x:Name="ActivityHeatmapContainer" Grid.Column="{OnIdiom Default=1, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}"
+                    <Grid x:Name="ActivityHeatmapContainer" Grid.Column="{OnIdiom Default=1, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=2}"
                           HeightRequest="{OnIdiom Default=420, Phone=300}">
                         <Border x:Name="ActivityHeatmapCard" Style="{StaticResource ChartCardStyle}" Padding="16" InputTransparent="True" />
                         <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="6" InputTransparent="True">
@@ -47,7 +47,8 @@
                         </VerticalStackLayout>
                     </Grid>
 
-                    <VerticalStackLayout Grid.Column="{OnIdiom Default=2, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=2}" Spacing="14">
+                    <!-- 폰: 캘린더 바로 아래(히트맵 자리)에 매장 별 매출 지도, 히트맵은 그 아래로 -->
+                    <VerticalStackLayout Grid.Column="{OnIdiom Default=2, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" Spacing="14">
                         <Label Text="매장 별 매출" Style="{StaticResource SectionTitleStyle}" />
                         <Grid x:Name="StoreMapContainer" HeightRequest="{OnIdiom Default=420, Phone=360}">
                             <Border x:Name="StoreMapCard" Style="{StaticResource ChartCardStyle}" Padding="4" InputTransparent="True" />
