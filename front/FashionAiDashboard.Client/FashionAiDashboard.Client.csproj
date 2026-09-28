@@ -36,6 +36,10 @@
 		<!-- iOS는 일단 Apple Silicon Mac의 시뮬레이터 테스트용으로 arm64 시뮬레이터 RID로 고정.
 		     (실기기 배포 시에는 -r ios-arm64 로 덮어쓰면 됨) -->
 		<RuntimeIdentifier Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">iossimulator-arm64</RuntimeIdentifier>
+		<!-- iOS Entitlements.plist(keychain-access-groups)가 있으면 빌드가 서명 인증서를 요구한다.
+		     시뮬레이터는 애드혹 서명("-")으로 충분하므로 시뮬레이터 빌드에서만 지정한다.
+		     (실기기 빌드 시에는 Apple ID 개발 인증서로 서명해야 함) -->
+		<CodesignKey Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">-</CodesignKey>
 	</PropertyGroup>
 
 	<ItemGroup>
