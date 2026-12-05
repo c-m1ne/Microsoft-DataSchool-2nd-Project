@@ -3,10 +3,8 @@
 
 name: Build and deploy ASP.Net Core app to Azure Web App - Solar-backend-api
 
+# 2026-12-06(일) [교육 테넌트의 Azure 앱 등록이 없어져 push마다 로그인이 실패해] 자동 배포를 끄고 수동 실행만 남김
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 jobs:
