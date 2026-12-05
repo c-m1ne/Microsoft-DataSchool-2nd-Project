@@ -25,8 +25,11 @@ public static class MsalClientProvider
             .WithRedirectUri(GetRedirectUri());
 
 #if IOS
-        // iOS 키체인 공유 그룹 — Entitlements.plist의 keychain-access-groups 값과
-        // 정확히 일치해야 한다. (iOS 타깃 추가 시 해당 entitlement도 함께 설정할 것)
+        // iOS 키체인 공유 그룹 — Platforms/iOS/Entitlements.plist의 keychain-access-groups
+        // ($(AppIdentifierPrefix)com.microsoft.adalcache)와 일치해야 한다.
+        // 주의: 이 호출을 빼도 MSAL은 기본값으로 같은 그룹(팀ID.com.microsoft.adalcache)을 쓰기 때문에
+        // entitlement 없이는 "missing_entitlements" 에러가 난다(2026-09-28 확인) — 그래서 iOS는
+        // 반드시 Apple Development 인증서(팀 ID)로 서명해야 한다 (csproj CodesignKey 참고).
         builder.WithIosKeychainSecurityGroup("com.microsoft.adalcache");
 #endif
         // MacCatalyst: keychain-access-groups는 배포용 프로비저닝 프로파일이 있어야
@@ -41,6 +44,17 @@ public static class MsalClientProvider
 #endif
 
         return builder.Build();
+    }
+
+    // 로그아웃: MSAL 토큰 캐시(iOS는 키체인)에서 모든 계정을 지운다. 이걸 안 하면 다음 로그인 때
+    // EntraAuthService가 캐시된 계정으로 AcquireTokenSilent에 성공해서 로그인 창 없이 바로 들어간다.
+    public static async Task SignOutAsync()
+    {
+        var pca = Instance;
+        foreach (var account in await pca.GetAccountsAsync())
+            await pca.RemoveAsync(account);
+
+        TokenProvider.Clear();
     }
 
     private static string GetRedirectUri()

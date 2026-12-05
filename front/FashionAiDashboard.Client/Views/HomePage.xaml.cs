@@ -25,6 +25,21 @@ public partial class HomePage : ContentPage
         HoverEffect.Attach(StoreMapCard);
         HoverEffect.Attach(ActivityHeatmapCard);
 
+        // 폰: Power BI 로드 전 플레이스홀더 WebView도 스와이프를 가로채지 않게 (ApplyPowerBiVisuals의 폰 처리 참고)
+        if (DeviceInfo.Idiom == DeviceIdiom.Phone)
+        {
+            ArrangePhoneSections();
+
+            // 팀 일정 달력(CollectionView)은 iOS에서 그 자체가 스크롤 뷰(UICollectionView)라, 폰 첫 화면
+            // 대부분을 차지하는 이 달력 위에서 세로로 밀면 달력이 바운스만 하고 페이지는 안 내려간다.
+            // 높이가 고정(366)이라 내부 스크롤이 필요 없으므로 폰에서는 꺼서 스와이프가 페이지로 가게 한다.
+            TeamCalendarDaysView.Loaded += (_, _) => DisableNativeScrolling(TeamCalendarDaysView);
+
+            foreach (var wv in new[] { StoreMapWebView, KpiReturnRateWebView, KpiInventoryTurnWebView, KpiAvgOrderWebView,
+                                       KpiSalesWebView, ReturnReasonWebView, SalesPieWebView, SalesTrendWebView, CategoryInventoryWebView })
+                wv.InputTransparent = true;
+        }
+
         // HTML이 준비되면 vm이 이 이벤트를 발행 — 그때 각 카드의 WebView를 새로 만들어 교체한다.
         vm.PowerBiVisualsReady += () => ApplyPowerBiVisuals(vm);
 
@@ -40,6 +55,59 @@ public partial class HomePage : ContentPage
 
         // 구독을 먼저 끝낸 뒤에 로딩을 시작해야 완료 이벤트를 놓치지 않는다.
         _ = vm.LoadPowerBiCommand.ExecuteAsync(null);
+    }
+
+    // 폰 전용 섹션 순서 (사용자 지정, 2026-09-28). 맥 레이아웃은 XAML의 여러 Grid(3컬럼 헤더,
+    // KPI|반품+매출액 2컬럼 등)에 섹션이 나뉘어 있어서 OnIdiom Grid.Row만으로는 순서를 자유롭게 못 바꾼다.
+    // 그래서 폰에서만 각 섹션을 원래 부모에서 떼어내 MainStack 한 줄에 원하는 순서로 다시 쌓는다.
+    // 컨테이너(x:Name)는 그대로 옮겨지므로 ApplyPowerBiVisuals/PushDateFilter는 수정 없이 동작한다.
+    private void ArrangePhoneSections()
+    {
+        var heatmapSection = new VerticalStackLayout { Spacing = 14 };
+        heatmapSection.Children.Add(new Label { Text = "활동 히트맵", Style = (Style)Application.Current!.Resources["SectionTitleStyle"] });
+
+        var order = new View[]
+        {
+            GreetingRow,
+            PowerBiStatusLabel,
+            TeamScheduleSection,        // 1. 팀 일정
+            SalesPieSection,            // 2. 매출액 (도넛/파이)
+            StoreMapSection,            //    매장 별 매출 지도 (매출액과 캘린더 사이)
+            DashboardCalendarControl,   // 3. 대시보드 기간 캘린더
+            SalesTrendSection,          // 4. 최근 14일 매출 추이
+            CategoryInventorySection,   // 5. 카테고리별 재고 현황
+            KpiGrid,                    // 6. KPI 2x2
+            ReturnReasonSection,        // 7. 반품 현황
+            heatmapSection,             // 8. 활동 히트맵 (매트릭스)
+        };
+
+        foreach (var view in order)
+            (view.Parent as Layout)?.Remove(view);
+
+        ((Layout?)ActivityHeatmapContainer.Parent)?.Remove(ActivityHeatmapContainer);
+        heatmapSection.Children.Add(ActivityHeatmapContainer);
+
+        MainStack.Children.Clear();
+        foreach (var view in order)
+            MainStack.Children.Add(view);
+    }
+
+    private static void DisableNativeScrolling(VisualElement view)
+    {
+#if IOS
+        static void Walk(UIKit.UIView v)
+        {
+            if (v is UIKit.UIScrollView sv)
+            {
+                sv.ScrollEnabled = false;
+                sv.Bounces = false;
+            }
+            foreach (var child in v.Subviews)
+                Walk(child);
+        }
+        if (view.Handler?.PlatformView is UIKit.UIView root)
+            Walk(root);
+#endif
     }
 
     // table/column을 생략하면 각 비주얼이 임베드될 때 정해둔 기본 기준(orders/order_date, 반품
@@ -113,6 +181,8 @@ public partial class HomePage : ContentPage
             {
                 Source = new UrlWebViewSource { Url = localUrl },
                 BackgroundColor = GetResource("Surface", Colors.Black),
+                // 폰: 히트맵 외 차트는 터치를 받지 않게(페이지 스크롤 우선) — 아래 HandlerChanged의 네이티브 처리와 같은 목적
+                InputTransparent = DeviceInfo.Idiom == DeviceIdiom.Phone && label != "ActivityHeatmap",
                 HeightRequest = heightRequest,
                 Margin = new Thickness(margin)
             };
@@ -127,6 +197,27 @@ public partial class HomePage : ContentPage
                 {
                     native.Layer.CornerRadius = 16f;
                     native.Layer.MasksToBounds = true;
+
+#if IOS
+                    // 폰: 홈은 화면 대부분이 Power BI WebView라, 손가락이 차트 위에 있으면 세로 스와이프를
+                    // WKWebView 자체 스크롤/Power BI 터치 핸들러가 가져가서 페이지(ScrollView)가 안 움직인다.
+                    // 폰에서는 차트를 보기 전용으로 두고 터치를 받지 않게 해서 스와이프가 항상 페이지 스크롤로 가게 한다.
+                    // 예외: 활동 히트맵(매트릭스)은 시간 컬럼이 많아 폰 폭에 다 안 들어가므로, 매트릭스 안에서
+                    // 가로로 밀어 볼 수 있게 터치를 살려둔다.
+                    if (DeviceInfo.Idiom == DeviceIdiom.Phone)
+                    {
+                        // 모든 WebView 공통: WKWebView 자체 스크롤 뷰의 PanGestureRecognizer를 꺼서, WebView 위에서
+                        // 세로로 밀어도 이 제스처가 먼저 잡아 부모 ScrollView(페이지) 스크롤을 막지 않게 한다.
+                        // (Power BI 비주얼은 WebView 크기에 딱 맞게 그려져서 WebView 자체 스크롤은 원래 필요 없음.
+                        //  매트릭스 가로 스크롤은 Power BI가 iframe 안에서 JS로 처리하므로 이걸 꺼도 동작한다.)
+                        native.ScrollView.ScrollEnabled = false;
+                        native.ScrollView.Bounces = false;
+                        native.ScrollView.PanGestureRecognizer.Enabled = false;
+
+                        if (label != "ActivityHeatmap")
+                            native.UserInteractionEnabled = false;
+                    }
+#endif
                 }
 #endif
             };
@@ -144,17 +235,23 @@ public partial class HomePage : ContentPage
         // 여기서 새 WebView로 완전히 교체되기 전까지만 잠깐 보이는 플레이스홀더용이라, XAML
         // 쪽 숫자만 고쳐서는 실제 렌더링 크기가 바뀌지 않는다 — 크기를 조정하려면 반드시
         // 이 아래 Replace(...) 호출들의 숫자를 고쳐야 한다.
-        Replace(KpiReturnRateContainer, vm.KpiReturnRateHtml, "KpiReturnRate", 160, 21);
-        Replace(KpiInventoryTurnContainer, vm.KpiInventoryTurnHtml, "KpiInventoryTurn", 160, 21);
-        Replace(KpiAvgOrderContainer, vm.KpiAvgOrderHtml, "KpiAvgOrder", 160, 21);
-        Replace(KpiSalesContainer, vm.KpiSalesHtml, "KpiSales", 160, 21);
+        //
+        // 폰(아이폰 세로 단일 컬럼 레이아웃)은 두 번째 값(phone)을 쓴다 — HomePage.xaml의
+        // {OnIdiom ... Phone=...} 값과 항상 같이 맞출 것. MacCatalyst(Idiom=Tablet)는 첫 번째 값 그대로.
+        var isPhone = DeviceInfo.Idiom == DeviceIdiom.Phone;
+        double H(double desktop, double phone) => isPhone ? phone : desktop;
 
-        Replace(SalesTrendContainer, vm.SalesTrendHtml, "SalesTrendChart", 420, 5);
-        Replace(CategoryInventoryContainer, vm.CategoryInventoryHtml, "CategoryInventoryChart", 440, 5);
+        Replace(KpiReturnRateContainer, vm.KpiReturnRateHtml, "KpiReturnRate", 160, H(21, 14));
+        Replace(KpiInventoryTurnContainer, vm.KpiInventoryTurnHtml, "KpiInventoryTurn", 160, H(21, 14));
+        Replace(KpiAvgOrderContainer, vm.KpiAvgOrderHtml, "KpiAvgOrder", 160, H(21, 14));
+        Replace(KpiSalesContainer, vm.KpiSalesHtml, "KpiSales", 160, H(21, 14));
 
-        Replace(ReturnReasonContainer, vm.ReturnReasonHtml, "ReturnReasonChart", 340, 5);
-        Replace(SalesPieContainer, vm.SalesPieHtml, "SalesPieChart", 340, 5);
-        Replace(StoreMapContainer, vm.StoreMapHtml, "StoreMapChart", 420, 5);
-        Replace(ActivityHeatmapContainer, vm.ActivityHeatmapHtml, "ActivityHeatmap", 420, 5);
+        Replace(SalesTrendContainer, vm.SalesTrendHtml, "SalesTrendChart", H(420, 300), 5);
+        Replace(CategoryInventoryContainer, vm.CategoryInventoryHtml, "CategoryInventoryChart", H(440, 360), 5);
+
+        Replace(ReturnReasonContainer, vm.ReturnReasonHtml, "ReturnReasonChart", H(340, 320), 5);
+        Replace(SalesPieContainer, vm.SalesPieHtml, "SalesPieChart", H(340, 320), 5);
+        Replace(StoreMapContainer, vm.StoreMapHtml, "StoreMapChart", H(420, 360), 5);
+        Replace(ActivityHeatmapContainer, vm.ActivityHeatmapHtml, "ActivityHeatmap", H(420, 300), 5);
     }
 }

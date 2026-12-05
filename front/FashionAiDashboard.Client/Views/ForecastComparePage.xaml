@@ -15,27 +15,27 @@
         <controls:TopNavBar Grid.Row="0" x:Name="TopNav" />
 
     <ScrollView Grid.Row="1">
-        <VerticalStackLayout Padding="24" Spacing="20">
+        <VerticalStackLayout Padding="{OnIdiom Default=24, Phone=16}" Spacing="{OnIdiom Default=20, Phone=16}">
 
             <VerticalStackLayout Spacing="2">
                 <Label Text="예측 대조" Style="{StaticResource PageTitleStyle}" />
                 <Label Text="AI 수요 예측치와 held-out 실측 판매를 비교합니다" Style="{StaticResource CaptionStyle}" />
             </VerticalStackLayout>
 
-            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
-                <Border Grid.Column="0" Style="{StaticResource ChartCardStyle}">
+            <Grid ColumnDefinitions="{OnIdiom Default='*,*,*', Phone='*,*'}" RowDefinitions="{OnIdiom Default='*', Phone='Auto,Auto'}" ColumnSpacing="12" RowSpacing="12">
+                <Border Grid.Column="0" Grid.ColumnSpan="{OnIdiom Default=1, Phone=2}" Style="{StaticResource ChartCardStyle}">
                     <VerticalStackLayout Spacing="4">
                         <Label Text="검증 기간" Style="{StaticResource CaptionStyle}" />
                         <Label Text="{Binding ValidationPeriodText}" FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource TextPrimary}" />
                     </VerticalStackLayout>
                 </Border>
-                <Border Grid.Column="1" Style="{StaticResource ChartCardStyle}">
+                <Border Grid.Column="{OnIdiom Default=1, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" Style="{StaticResource ChartCardStyle}">
                     <VerticalStackLayout Spacing="4">
                         <Label Text="평균 오차율 (MAPE)" Style="{StaticResource CaptionStyle}" />
                         <Label Text="{Binding MapeText}" Style="{StaticResource StatValueStyle}" TextColor="{DynamicResource Accent}" />
                     </VerticalStackLayout>
                 </Border>
-                <Border Grid.Column="2" Style="{StaticResource ChartCardStyle}">
+                <Border Grid.Column="{OnIdiom Default=2, Phone=1}" Grid.Row="{OnIdiom Default=0, Phone=1}" Style="{StaticResource ChartCardStyle}">
                     <VerticalStackLayout Spacing="4">
                         <Label Text="목표 정확도 대비 달성률" Style="{StaticResource CaptionStyle}" />
                         <Label Text="{Binding AchievementRateText}" Style="{StaticResource StatValueStyle}" TextColor="{Binding AchievementRateColor}" />
@@ -47,11 +47,11 @@
             <FlexLayout x:Name="PeriodPillsLayout" Wrap="Wrap" JustifyContent="Start" AlignItems="Center" />
             <FlexLayout x:Name="CategoryPillsLayout" Wrap="Wrap" JustifyContent="Start" AlignItems="Center" Margin="0,-8,0,0" />
 
-            <Grid ColumnDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="10" IsVisible="{Binding IsCustomPeriod}">
+            <Grid ColumnDefinitions="{OnIdiom Default='Auto,Auto,Auto,Auto', Phone='Auto,*'}" RowDefinitions="{OnIdiom Default='*', Phone='Auto,Auto'}" ColumnSpacing="10" IsVisible="{Binding IsCustomPeriod}">
                 <Label Grid.Column="0" Text="시작일" VerticalOptions="Center" TextColor="{DynamicResource TextMuted}" FontSize="13" />
                 <DatePicker Grid.Column="1" Date="{Binding CustomStartDate}" />
-                <Label Grid.Column="2" Text="종료일" VerticalOptions="Center" TextColor="{DynamicResource TextMuted}" FontSize="13" />
-                <DatePicker Grid.Column="3" Date="{Binding CustomEndDate}" />
+                <Label Grid.Column="{OnIdiom Default=2, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" Text="종료일" VerticalOptions="Center" TextColor="{DynamicResource TextMuted}" FontSize="13" />
+                <DatePicker Grid.Column="{OnIdiom Default=3, Phone=1}" Grid.Row="{OnIdiom Default=0, Phone=1}" Date="{Binding CustomEndDate}" />
             </Grid>
 
             <Border Style="{StaticResource ChartCardStyle}">
@@ -71,7 +71,7 @@
                 </VerticalStackLayout>
             </Border>
 
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+            <Grid ColumnDefinitions="{OnIdiom Default='*,*', Phone='*'}" RowDefinitions="{OnIdiom Default='*', Phone='Auto,Auto'}" ColumnSpacing="16" RowSpacing="16">
                 <Border Grid.Column="0" Style="{StaticResource ChartCardStyle}">
                     <VerticalStackLayout Spacing="8">
                         <Label Text="카테고리별 오차율 (MAPE)" Style="{StaticResource SectionTitleStyle}" />
@@ -80,9 +80,9 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <Border Grid.Column="1" Style="{StaticResource ChartCardStyle}" Padding="16">
+                <Border Grid.Column="{OnIdiom Default=1, Phone=0}" Grid.Row="{OnIdiom Default=0, Phone=1}" Style="{StaticResource ChartCardStyle}" Padding="16">
                     <VerticalStackLayout Spacing="8">
-                        <Label Text="SKU별 오차 · 클릭 시 상단 차트 하이라이트" Style="{StaticResource SectionTitleStyle}" />
+                        <Label Text="{OnIdiom Default='SKU별 오차 · 클릭 시 상단 차트 하이라이트', Phone='SKU별 오차 · 탭하면 상단 차트 하이라이트'}" Style="{StaticResource SectionTitleStyle}" />
                         <Grid ColumnDefinitions="0.9*,1.3*,0.9*,0.9*,0.8*" Padding="0,4">
                             <Label Grid.Column="0" Text="SKU" FontAttributes="Bold" FontSize="11.5" TextColor="{DynamicResource TextMuted}" />
                             <Label Grid.Column="1" Text="스타일명" FontAttributes="Bold" FontSize="11.5" TextColor="{DynamicResource TextMuted}" />

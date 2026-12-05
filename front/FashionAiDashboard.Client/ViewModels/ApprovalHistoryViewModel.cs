@@ -18,6 +18,7 @@ namespace FashionAiDashboard.Client.ViewModels;
 public partial class ApprovalHistoryViewModel : ObservableObject
 {
     private const int PageSize = 20;
+    private const double MaxReasonableProcessingHours = 24 * 30; // 30일 — 이보다 길면 이상치(시드/테스트 데이터)로 간주
     private readonly IDataverseReorderService _dataService;
     private List<DataverseReorderRecommendation> _all = new();
 
@@ -82,8 +83,19 @@ public partial class ApprovalHistoryViewModel : ObservableObject
         var rejectionRate = (approved + rejected) == 0 ? 0 : (double)rejected / (approved + rejected) * 100;
         RejectionRateText = $"{rejectionRate:F1}%";
 
-        var decided = _all.Where(r => r.ResolvedAt.HasValue && r.CreatedAt.HasValue).ToList();
-        var avgHours = decided.Count == 0 ? 0 : decided.Average(r => (r.ResolvedAt!.Value - r.CreatedAt!.Value).TotalHours);
+        // 평균 처리시간(생성~해결) 계산. Dataverse에 남아있는 초기 시드/테스트 레코드 중
+        // CreatedAt이 비정상적으로 오래된 건(예: 실제 운영 시작 전에 만들어진 샘플 데이터)이
+        // 섞여 있으면 단 한 건만으로도 평균이 "39855.1시간" 같은 터무니없는 값으로 튀어버린다
+        // (승인/반려 건수가 적은 개발/테스트 환경일수록 이런 이상치 하나의 영향이 더 커진다).
+        // Teams 승인 프로세스는 보통 며칠 내로 끝나므로, 생성~해결 간격이 음수(데이터 오류)이거나
+        // MaxReasonableProcessingHours(30일)를 넘는 건 정상적인 처리시간이 아닌 이상치로 보고
+        // 평균 계산에서 제외한다.
+        var decidedHours = _all
+            .Where(r => r.ResolvedAt.HasValue && r.CreatedAt.HasValue)
+            .Select(r => (r.ResolvedAt!.Value - r.CreatedAt!.Value).TotalHours)
+            .Where(hours => hours >= 0 && hours <= MaxReasonableProcessingHours)
+            .ToList();
+        var avgHours = decidedHours.Count == 0 ? 0 : decidedHours.Average();
         AvgProcessingTimeText = $"{avgHours:F1}시간";
     }
 

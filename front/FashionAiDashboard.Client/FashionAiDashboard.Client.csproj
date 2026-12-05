@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net10.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks>net10.0-maccatalyst;net10.0-ios</TargetFrameworks>
 		<!-- 팀원 PC는 Windows라서, Windows에서 빌드할 때만 net10.0-windows 타겟을 추가한다.
 		     내(Mac) 환경에서 아무 -f 없이 dotnet build를 돌려도 maccatalyst만 잡히도록
 		     조건부로 붙인다 (안 그러면 Mac에서 기본 빌드 시 windows 타겟까지 같이 시도돼서 실패함). -->
@@ -33,11 +33,28 @@
 		     "have the same architectures (arm64) and can't be in the same fat output file"
 		     에러로 실패했다. arm64 단일 아키텍처로 고정해서 애초에 lipo 합치기 자체를 건너뛴다. -->
 		<RuntimeIdentifier Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">maccatalyst-arm64</RuntimeIdentifier>
+		<!-- iOS는 일단 Apple Silicon Mac의 시뮬레이터 테스트용으로 arm64 시뮬레이터 RID로 고정.
+		     (실기기 배포 시에는 -r ios-arm64 로 덮어쓰면 됨) -->
+		<RuntimeIdentifier Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">iossimulator-arm64</RuntimeIdentifier>
+		<!-- iOS 서명: MSAL 토큰 캐시가 키체인 그룹 entitlement(팀ID.com.microsoft.adalcache)를 요구한다.
+		     - 시뮬레이터: 프로비저닝 프로파일 없이 애드혹("-") 서명 + 팀 ID를 직접 적은 Entitlements.Simulator.plist
+		     - 실기기(-r ios-arm64): Apple Development 인증서(무료 Personal Team) + Entitlements.plist
+		       ($(AppIdentifierPrefix)는 프로비저닝 프로파일에서 채워짐 — 기기 등록 후 Xcode가 프로파일 생성) -->
+		<CodesignKey Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">-</CodesignKey>
+		<CodesignEntitlements Condition="$(RuntimeIdentifier.StartsWith('iossimulator'))">Platforms/iOS/Entitlements.Simulator.plist</CodesignEntitlements>
+		<CodesignKey Condition="'$(RuntimeIdentifier)' == 'ios-arm64'">Apple Development: proc0122@naver.com (66Q37BT9QW)</CodesignKey>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<!-- App Icon -->
-		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4"
+		          Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'ios'" />
+		<!-- iOS 홈 화면 아이콘: 브랜드 로고(핑크 소용돌이) + 앱 다크 테마 배경(#0a0a0c).
+		     배경 SVG 안의 fill 색이 그대로 쓰이고 Color 속성으로는 안 덮어써져서(빌드 결과 #512BD4 확인),
+		     iOS 전용 배경 SVG(Resources/AppIcon/iOS/appicon.svg, fill #0a0a0c)를 따로 둔다.
+		     파일명(appicon)은 Info.plist의 XSAppIconAssets(appicon.appiconset)와 맞아야 해서 같은 이름을 쓴다. -->
+		<MauiIcon Include="Resources\AppIcon\iOS\appicon.svg" ForegroundFile="Resources\Images\brand_logo.png" ForegroundScale="0.65" Color="#0a0a0c"
+		          Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'" />
 		<!-- Splash Screen -->
 		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#1A1A1A" BaseSize="200,200" />
 		<!-- Images -->
@@ -52,7 +69,10 @@
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="Microsoft.Identity.Client" Version="4.89.0" />
-		<PackageReference Include="Microsoft.Identity.Client.Broker" Version="4.89.0" />
+		<!-- Broker 패키지의 msalruntime 네이티브 라이브러리는 macOS용 dylib이라 iOS(시뮬레이터 포함)에
+		     링크하면 "built for 'macOS'" 링커 에러가 난다. iOS 브로커(WithBroker)는 코어
+		     Microsoft.Identity.Client에 들어 있으므로 iOS 타깃에서는 이 패키지를 빼도 된다. -->
+		<PackageReference Include="Microsoft.Identity.Client.Broker" Version="4.89.0" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'ios'" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.101" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
 	</ItemGroup>

@@ -79,9 +79,34 @@ public partial class TopNavBar : ContentView
         LogButton.GestureRecognizers.Add(logTap);
         ToolTipProperties.SetText(LogButton, "이 화면이 호출한 API 로그 보기");
 
+        WirePhoneHeader();
+
         // 설정 팝업에서 테마를 바꾸면 리소스 사전은 즉시 갱신되지만,
         // 선택된 탭의 강조색은 코드비하인드에서 계산해 둔 값이라 직접 다시 계산해 줘야 함
         ThemeService.ThemeChanged += OnThemeChanged;
+
+        // 협업 허브 탭 배지 — 이 TopNavBar 인스턴스가 살아있는 동안(현재 페이지가 보이는 동안)
+        // 전역 폴링 서비스의 최신 값을 즉시 반영하고, 값이 바뀔 때마다 갱신한다. 페이지가
+        // 사라지면(Unloaded) 반드시 구독을 해제해야 한다 — static 이벤트라 안 끊으면 예전
+        // 페이지의 TopNavBar 인스턴스가 계속 메모리에 남아있게 된다.
+        // Shell 탭 페이지는 다른 탭으로 가면 Unloaded, 돌아오면 다시 Loaded된다 — 생성자에서 한 번만
+        // 구독하면 한 번 떠났다 돌아온 뒤로는 배지가 더 이상 갱신되지 않으므로 Loaded/Unloaded에 맞춰 짝을 맞춘다.
+        Loaded += (_, _) =>
+        {
+            UpdateCollabBadge(PendingApprovalNotificationService.PendingCount);
+            PendingApprovalNotificationService.PendingCountChanged -= OnPendingApprovalCountChanged;
+            PendingApprovalNotificationService.PendingCountChanged += OnPendingApprovalCountChanged;
+        };
+        Unloaded += (_, _) => PendingApprovalNotificationService.PendingCountChanged -= OnPendingApprovalCountChanged;
+    }
+
+    private void OnPendingApprovalCountChanged(int count) =>
+        MainThread.BeginInvokeOnMainThread(() => UpdateCollabBadge(count));
+
+    private void UpdateCollabBadge(int count)
+    {
+        NavCollabBadge.IsVisible = count > 0;
+        NavCollabBadgeLabel.Text = count > 99 ? "99+" : count.ToString();
     }
 
     // 각 페이지가 자신의 라우트 이름으로 현재 탭을 활성 표시하도록 호출한다.
@@ -92,6 +117,34 @@ public partial class TopNavBar : ContentView
         var match = _routes.FirstOrDefault(p => p.Value == route);
         if (match.Key is not null)
             SetSelected(match.Key);
+    }
+
+    // 폰 전용 컴팩트 헤더(PhoneHeader) 버튼 연결 — 동작은 데스크톱 바의 로그조회/설정/로그아웃과 동일.
+    // 폰에서는 로그아웃 버튼을 따로 두지 않고, 프로필 원(이니셜)을 탭하면 액션시트로 확인받는다.
+    private void WirePhoneHeader()
+    {
+        var logTap = new TapGestureRecognizer();
+        logTap.Tapped += async (s, e) =>
+        {
+            var label = RouteScreenLabels.TryGetValue(_activeRoute, out var l) ? l : null;
+            await Shell.Current!.Navigation.PushModalAsync(new ApiLogPopupPage(label));
+        };
+        PhoneLogButton.GestureRecognizers.Add(logTap);
+
+        var settingsTap = new TapGestureRecognizer();
+        settingsTap.Tapped += async (s, e) => await Shell.Current!.Navigation.PushModalAsync(new SettingsPage());
+        PhoneSettingsButton.GestureRecognizers.Add(settingsTap);
+
+        var profileTap = new TapGestureRecognizer();
+        profileTap.Tapped += async (s, e) =>
+        {
+            var user = CurrentUserService.Current;
+            var title = user is null ? "계정" : $"{ProfileIdLabel.Text} · {user.Title}";
+            var choice = await Shell.Current!.DisplayActionSheet(title, "취소", "로그아웃");
+            if (choice == "로그아웃")
+                OnLogoutTapped(s, e);
+        };
+        PhoneProfileButton.GestureRecognizers.Add(profileTap);
     }
 
     private void OnThemeChanged()
@@ -107,12 +160,24 @@ public partial class TopNavBar : ContentView
 
         ProfileIdLabel.Text = string.IsNullOrWhiteSpace(user.DisplayName) ? user.Username : user.DisplayName;
         ProfileTitleLabel.Text = user.Title;
+        PhoneProfileInitialLabel.Text = string.IsNullOrWhiteSpace(user.Initial) ? "?" : user.Initial;
         ToolTipProperties.SetText(LogoutButton, $"{ProfileIdLabel.Text} · {user.Title} (로그아웃)");
     }
 
-    private void OnLogoutTapped(object? sender, TappedEventArgs e)
+    private async void OnLogoutTapped(object? sender, TappedEventArgs e)
     {
         CurrentUserService.Current = null;
+
+        // 앱 안의 사용자 정보만 지우면 MSAL 토큰 캐시(키체인)가 남아서, 다음에 로그인 버튼을 누르면
+        // 로그인 창 없이 바로 홈으로 들어갔다(2026-09-28). 캐시된 계정/토큰까지 실제로 삭제한다.
+        try
+        {
+            await MsalClientProvider.SignOutAsync();
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Logout] MSAL 캐시 삭제 실패: {ex.Message}");
+        }
 
         if (Application.Current?.Windows.Count > 0)
         {

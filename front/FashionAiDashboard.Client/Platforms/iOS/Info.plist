@@ -26,6 +26,22 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<!-- MSAL: 로그인 후 브라우저가 msauth.{번들ID}://auth 로 앱에 되돌아오기 위한 URL 스킴 -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>msauth.com.companyname.fashionaidashboard.client</string>
+			</array>
+		</dict>
+	</array>
+	<!-- MSAL: Microsoft Authenticator(브로커) 앱 설치 여부 확인용 -->
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>msauthv2</string>
+		<string>msauthv3</string>
+	</array>
 	<key>XSAppIconAssets</key>
 	<string>Assets.xcassets/appicon.appiconset</string>
 </dict>
