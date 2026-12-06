@@ -1,7 +1,7 @@
 <!-- 2026-12-05(토) [GitHub에서 2차 프로젝트를 소개하려고] 3차 프로젝트 README와 같은 구성으로 README 추가, 2026-12-06(일) [README에서 포트폴리오 덱도 보게 하려고] PDF 링크 추가, 2026-12-06(일) [GitHub에서는 PDF 안의 시연 영상이 재생되지 않아서] 영상 포함 PPTX 다운로드 링크 추가, 2026-12-06(일) [최종 PPTX 하나로 맞추려고] PDF 링크와 파일 제거, 2026-12-06(일) [PDF도 최신으로 보게 하려고] 최종 29장 PDF로 다시 추가, 2026-12-06(일) [홈 화면에 Power BI 개체가 더 보이게] 홈 스크린샷 교체 -->
 <div align="center">
 
-# Solar for Microsoft - 24절기 시즌에 맞춰 재발주를 돕는 스마트 MD 협업툴
+# Solar for Microsoft - Azure Databricks와 Dataverse를 활용한 수요예측 기반 재발주 협업 앱
 
 <img src="docs/assets/award.svg" alt="Microsoft Data School 5기 2차 프로젝트 최우수상" width="580">
 
