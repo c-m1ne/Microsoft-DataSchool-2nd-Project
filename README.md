@@ -1,4 +1,4 @@
-<!-- 2026-12-05(토) [GitHub에서 2차 프로젝트를 소개하려고] 3차 프로젝트 README와 같은 구성으로 README 추가, 2026-12-06(일) [README에서 포트폴리오 덱도 보게 하려고] PDF 링크 추가 -->
+<!-- 2026-12-05(토) [GitHub에서 2차 프로젝트를 소개하려고] 3차 프로젝트 README와 같은 구성으로 README 추가, 2026-12-06(일) [README에서 포트폴리오 덱도 보게 하려고] PDF 링크 추가, 2026-12-06(일) [GitHub에서는 PDF 안의 시연 영상이 재생되지 않아서] 영상 포함 PPTX 다운로드 링크 추가 -->
 <div align="center">
 
 # Solar for Microsoft - 24절기 시즌에 맞춰 재발주를 돕는 스마트 MD 협업툴
@@ -8,6 +8,10 @@
 Microsoft Data School 5기 5팀 · 2026.09.11 – 09.28
 
 [포트폴리오 보기 (PDF)](docs/Solar_for_Microsoft_포트폴리오.pdf)
+
+[포트폴리오 다운로드 (PPTX, 시연 영상 포함)](docs/Solar_for_Microsoft_포트폴리오_영상포함.pptx?raw=true)
+
+<sub>GitHub에서는 시연 영상을 재생할 수 없어요. 영상은 PPTX를 내려받아 슬라이드 쇼로 확인해 주세요.</sub>
 
 <img src="docs/assets/intro.gif" alt="Solar for Microsoft 앱 시작 화면, 로고가 돌며 로딩한 뒤 Solar for Microsoft 글자가 타이핑되는 모습" width="720">
 
