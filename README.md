@@ -9,7 +9,7 @@ Microsoft Data School 5기 5팀 · 2026.09.11 – 09.28
 
 [포트폴리오 보기 (PDF)](docs/Solar_for_Microsoft_포트폴리오.pdf)
 
-[포트폴리오 다운로드 (PPTX, 시연 영상 포함)](docs/Solar_for_Microsoft_포트폴리오_영상포함.pptx?raw=true)
+[포트폴리오 다운로드 (PPTX, 시연 영상 포함)](docs/Solar_for_Microsoft_포트폴리오_영상포함_최민.pptx?raw=true)
 
 <sub>GitHub에서는 시연 영상을 재생할 수 없어요. 영상은 PPTX를 내려받아 슬라이드 쇼로 확인해 주세요.</sub>
 
