@@ -1,4 +1,4 @@
-<!-- 2026-12-05(토) [GitHub에서 2차 프로젝트를 소개하려고] 3차 프로젝트 README와 같은 구성으로 README 추가, 2026-12-06(일) [README에서 포트폴리오 덱도 보게 하려고] PDF 링크 추가, 2026-12-06(일) [GitHub에서는 PDF 안의 시연 영상이 재생되지 않아서] 영상 포함 PPTX 다운로드 링크 추가, 2026-12-06(일) [최종 PPTX 하나로 맞추려고] PDF 링크와 파일 제거 -->
+<!-- 2026-12-05(토) [GitHub에서 2차 프로젝트를 소개하려고] 3차 프로젝트 README와 같은 구성으로 README 추가, 2026-12-06(일) [README에서 포트폴리오 덱도 보게 하려고] PDF 링크 추가, 2026-12-06(일) [GitHub에서는 PDF 안의 시연 영상이 재생되지 않아서] 영상 포함 PPTX 다운로드 링크 추가, 2026-12-06(일) [최종 PPTX 하나로 맞추려고] PDF 링크와 파일 제거, 2026-12-06(일) [PDF도 최신으로 보게 하려고] 최종 29장 PDF로 다시 추가, 2026-12-06(일) [홈 화면에 Power BI 개체가 더 보이게] 홈 스크린샷 교체 -->
 <div align="center">
 
 # Solar for Microsoft - 24절기 시즌에 맞춰 재발주를 돕는 스마트 MD 협업툴
@@ -7,9 +7,11 @@
 
 Microsoft Data School 5기 5팀 · 2026.09.11 – 09.28
 
+[포트폴리오 보기 (PDF)](docs/Solar_for_Microsoft_포트폴리오_최민.pdf)
+
 [포트폴리오 다운로드 (PPTX, 시연 영상 포함)](docs/Solar_for_Microsoft_포트폴리오_영상포함_최민.pptx?raw=true)
 
-<sub>GitHub에서는 시연 영상을 재생할 수 없어요. 영상은 PPTX를 내려받아 슬라이드 쇼로 확인해 주세요.</sub>
+<sub>GitHub와 PDF에서는 시연 영상을 재생할 수 없어요. 영상은 PPTX를 내려받아 슬라이드 쇼로 확인해 주세요.</sub>
 
 <img src="docs/assets/intro.gif" alt="Solar for Microsoft 앱 시작 화면, 로고가 돌며 로딩한 뒤 Solar for Microsoft 글자가 타이핑되는 모습" width="720">
 
@@ -36,7 +38,7 @@ Databricks가 올린 재발주 추천을 승인하고, 결과를 확인하는 �
 
 <table>
 <tr>
-<td colspan="2" align="center"><img src="docs/assets/screens/web-home.jpg" alt="홈 대시보드, 팀 일정 캘린더와 시간대별 주문 히트맵, 매장별 매출 지도"><br><sub><b>홈</b><br>팀 일정과 시간대별 주문 히트맵, 매장별 매출 지도를 한 화면에 두었습니다. 차트는 Power BI 시각적 개체를 하나씩 임베드했습니다.</sub></td>
+<td colspan="2" align="center"><img src="docs/assets/screens/web-home.jpg" alt="홈 대시보드를 아래로 스크롤한 화면, 달력과 히트맵과 매장별 매출 지도, KPI 카드, 반품 현황, 매출액, 최근 14일 매출 추이, 카테고리별 재고"><br><sub><b>홈</b><br>달력, 시간대별 주문 히트맵, 매장별 매출 지도, KPI 카드, 반품 현황, 매출액, 14일 매출 추이, 카테고리별 재고를 한 화면에 두었습니다. 모두 Power BI 시각적 개체를 하나씩 임베드했습니다.</sub></td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/assets/screens/web-collab-hub.jpg" alt="협업 허브 승인 대기 목록"><br><sub><b>협업 허브</b><br>Databricks가 올린 재발주 추천이 승인 대기로 쌓입니다. 승인과 반려는 Teams 카드에서 합니다.</sub></td>
